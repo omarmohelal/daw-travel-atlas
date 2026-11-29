@@ -1,0 +1,67 @@
+import type { Metadata } from "next";
+import { cities, getEdition, timeNames } from "@/content/atlas";
+import type { CityId, EditionKey, Locale, TimeId } from "@/content/types";
+import { editionTitle } from "@/lib/meta";
+import { atlasPath } from "@/lib/paths";
+import { atlasView, photoView } from "@/lib/view";
+import { Atlas } from "./Atlas";
+import { EditionIndex } from "./EditionIndex";
+
+/** Shared by the home page (Istanbul at dawn) and every /[city]/[time] address. */
+export function AtlasPage({ locale }: { locale: Locale }) {
+  const view = atlasView(locale);
+  return (
+    <Atlas locale={locale} view={view}>
+      <EditionIndex locale={locale} view={view} />
+    </Atlas>
+  );
+}
+
+export function atlasMetadata(locale: Locale, city: CityId, time: TimeId): Metadata {
+  const e = getEdition(city, time);
+  const title = editionTitle(locale, e.headline[locale], cities[city].name[locale], timeNames[time][locale]);
+  const other: Locale = locale === "en" ? "ar" : "en";
+  return {
+    title,
+    description: e.excerpt[locale],
+    alternates: {
+      canonical: atlasPath(locale, city, time),
+      languages: { [locale]: atlasPath(locale, city, time), [other]: atlasPath(other, city, time) },
+    },
+    openGraph: {
+      title,
+      description: e.excerpt[locale],
+      url: atlasPath(locale, city, time),
+      images: [{ url: `/photos/${city}-${time}-og.jpg`, width: 1200, height: 630, alt: e.caption[locale] }],
+    },
+  };
+}
+
+/** Preloads the correct hero crop for the first paint (phone crop below 700px, landscape above). */
+export function HeroPreload({ city, time }: { city: CityId; time: TimeId }) {
+  const id = `${city}-${time}`;
+  // Same widths as the <picture> sources, read from the same manifest, so the preload always matches the image.
+  const { wide, tall } = photoView(id as EditionKey);
+  return (
+    <>
+      <link
+        rel="preload"
+        as="image"
+        type="image/avif"
+        media="(max-width: 699px)"
+        imageSrcSet={tall.widths.map((w) => `/photos/${id}-tall-${w}.avif ${w}w`).join(", ")}
+        imageSizes="100vw"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        type="image/avif"
+        media="(min-width: 700px)"
+        imageSrcSet={wide.widths.map((w) => `/photos/${id}-wide-${w}.avif ${w}w`).join(", ")}
+        imageSizes="(max-width: 1099px) 100vw, 62vw"
+        fetchPriority="high"
+      />
+    </>
+  );
+}

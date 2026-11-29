@@ -1,0 +1,191 @@
+{
+  "istanbul-dawn": {
+    "wide": {
+      "widths": [
+        640,
+        1024,
+        1536,
+        1920
+      ],
+      "color": "#938889",
+      "dominant": "rgb(232 200 200)"
+    },
+    "tall": {
+      "widths": [
+        480,
+        828,
+        1080
+      ],
+      "color": "#9e9090",
+      "dominant": "rgb(232 200 200)"
+    }
+  },
+  "istanbul-afternoon": {
+    "wide": {
+      "widths": [
+        640,
+        1024,
+        1536,
+        1920
+      ],
+      "color": "#8f8574",
+      "dominant": "rgb(8 8 8)"
+    },
+    "tall": {
+      "widths": [
+        480,
+        828,
+        1080
+      ],
+      "color": "#906d57",
+      "dominant": "rgb(8 8 8)"
+    }
+  },
+  "istanbul-dusk": {
+    "wide": {
+      "widths": [
+        640,
+        1024,
+        1536,
+        1920
+      ],
+      "color": "#645555",
+      "dominant": "rgb(40 40 40)"
+    },
+    "tall": {
+      "widths": [
+        480,
+        828,
+        1080
+      ],
+      "color": "#85746f",
+      "dominant": "rgb(40 40 40)"
+    }
+  },
+  "cairo-dawn": {
+    "wide": {
+      "widths": [
+        640,
+        1024,
+        1536,
+        1920
+      ],
+      "color": "#65615c",
+      "dominant": "rgb(8 8 8)"
+    },
+    "tall": {
+      "widths": [
+        480,
+        828,
+        1080
+      ],
+      "color": "#6e6a64",
+      "dominant": "rgb(8 8 8)"
+    }
+  },
+  "cairo-afternoon": {
+    "wide": {
+      "widths": [
+        640,
+        1024,
+        1536,
+        1920
+      ],
+      "color": "#b7b8b4",
+      "dominant": "rgb(200 216 216)"
+    },
+    "tall": {
+      "widths": [
+        480,
+        828,
+        1080
+      ],
+      "color": "#adaaa3",
+      "dominant": "rgb(200 216 216)"
+    }
+  },
+  "cairo-dusk": {
+    "wide": {
+      "widths": [
+        640,
+        1024,
+        1536,
+        1920
+      ],
+      "color": "#615547",
+      "dominant": "rgb(56 56 40)"
+    },
+    "tall": {
+      "widths": [
+        480,
+        828,
+        1080
+      ],
+      "color": "#625749",
+      "dominant": "rgb(56 56 40)"
+    }
+  },
+  "siwa-dawn": {
+    "wide": {
+      "widths": [
+        640,
+        1024,
+        1536,
+        1920
+      ],
+      "color": "#988266",
+      "dominant": "rgb(120 104 88)"
+    },
+    "tall": {
+      "widths": [
+        480,
+        828,
+        1080
+      ],
+      "color": "#8e7e69",
+      "dominant": "rgb(120 104 88)"
+    }
+  },
+  "siwa-afternoon": {
+    "wide": {
+      "widths": [
+        640,
+        1024,
+        1536,
+        1920
+      ],
+      "color": "#5c5846",
+      "dominant": "rgb(40 40 40)"
+    },
+    "tall": {
+      "widths": [
+        480,
+        828,
+        1080
+      ],
+      "color": "#5b574a",
+      "dominant": "rgb(40 40 40)"
+    }
+  },
+  "siwa-dusk": {
+    "wide": {
+      "widths": [
+        640,
+        1024,
+        1536,
+        1920
+      ],
+      "color": "#737476",
+      "dominant": "rgb(248 248 248)"
+    },
+    "tall": {
+      "widths": [
+        480,
+        828,
+        1080
+      ],
+      "color": "#7e7e7e",
+      "dominant": "rgb(248 248 248)"
+    }
+  }
+}

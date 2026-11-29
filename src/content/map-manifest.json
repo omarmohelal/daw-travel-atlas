@@ -1,0 +1,156 @@
+{
+  "istanbul-dawn": {
+    "zoom": 16,
+    "metersPerPx": 1.8022,
+    "stops": {
+      "eminonu-pier": {
+        "x": 56.57,
+        "y": 68.47
+      },
+      "galata-bridge": {
+        "x": 41.28,
+        "y": 43.76
+      },
+      "karakoy-pier": {
+        "x": 58.8,
+        "y": 31.58
+      }
+    }
+  },
+  "istanbul-afternoon": {
+    "zoom": 17,
+    "metersPerPx": 0.901,
+    "stops": {
+      "st-stephen": {
+        "x": 59.97,
+        "y": 28.06
+      },
+      "phanar-college": {
+        "x": 57.05,
+        "y": 71.99
+      },
+      "kiremit-street": {
+        "x": 40.06,
+        "y": 66.67
+      }
+    }
+  },
+  "istanbul-dusk": {
+    "zoom": 15,
+    "metersPerPx": 3.6041,
+    "stops": {
+      "mihrimah-uskudar": {
+        "x": 64.39,
+        "y": 37.67
+      },
+      "semsi-pasha": {
+        "x": 53.17,
+        "y": 41.44
+      },
+      "maidens-tower": {
+        "x": 35.65,
+        "y": 62.42
+      }
+    }
+  },
+  "cairo-dawn": {
+    "zoom": 16,
+    "metersPerPx": 2.0675,
+    "stops": {
+      "bab-al-futuh": {
+        "x": 53.83,
+        "y": 27.58
+      },
+      "al-hakim": {
+        "x": 58.73,
+        "y": 34.76
+      },
+      "qalawun": {
+        "x": 41.35,
+        "y": 72.53
+      }
+    }
+  },
+  "cairo-afternoon": {
+    "zoom": 16,
+    "metersPerPx": 2.068,
+    "stops": {
+      "ibn-tulun": {
+        "x": 35.44,
+        "y": 62.54
+      },
+      "gayer-anderson": {
+        "x": 37.77,
+        "y": 65
+      },
+      "sultan-hassan": {
+        "x": 64.52,
+        "y": 34.87
+      }
+    }
+  },
+  "cairo-dusk": {
+    "zoom": 17,
+    "metersPerPx": 1.0339,
+    "stops": {
+      "azhar-hill": {
+        "x": 55.98,
+        "y": 33.28
+      },
+      "ayyubid-wall": {
+        "x": 52.97,
+        "y": 41.21
+      },
+      "azhar-lake": {
+        "x": 44.04,
+        "y": 66.78
+      }
+    }
+  },
+  "siwa-dawn": {
+    "zoom": 15,
+    "metersPerPx": 4.17,
+    "stops": {
+      "shali": {
+        "x": 41.81,
+        "y": 69.27
+      },
+      "gebel-al-mawta": {
+        "x": 58.19,
+        "y": 30.82
+      }
+    }
+  },
+  "siwa-afternoon": {
+    "zoom": 15,
+    "metersPerPx": 4.1702,
+    "stops": {
+      "oracle-temple": {
+        "x": 41.88,
+        "y": 34.87
+      },
+      "umm-ubayda": {
+        "x": 45.18,
+        "y": 47.55
+      },
+      "cleopatra-spring": {
+        "x": 58.07,
+        "y": 65.2
+      }
+    }
+  },
+  "siwa-dusk": {
+    "zoom": 14,
+    "metersPerPx": 8.3407,
+    "stops": {
+      "shali": {
+        "x": 73.72,
+        "y": 42.13
+      },
+      "fatnas": {
+        "x": 26.38,
+        "y": 57.93
+      }
+    }
+  }
+}

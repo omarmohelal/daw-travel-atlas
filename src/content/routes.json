@@ -1,0 +1,11 @@
+{
+  "istanbul-dawn": ["eminonu-pier", "galata-bridge", "karakoy-pier"],
+  "istanbul-afternoon": ["st-stephen", "phanar-college", "kiremit-street"],
+  "istanbul-dusk": ["mihrimah-uskudar", "semsi-pasha", "maidens-tower"],
+  "cairo-dawn": ["bab-al-futuh", "al-hakim", "qalawun"],
+  "cairo-afternoon": ["ibn-tulun", "gayer-anderson", "sultan-hassan"],
+  "cairo-dusk": ["azhar-hill", "ayyubid-wall", "azhar-lake"],
+  "siwa-dawn": ["shali", "gebel-al-mawta"],
+  "siwa-afternoon": ["oracle-temple", "umm-ubayda", "cleopatra-spring"],
+  "siwa-dusk": ["shali", "fatnas"]
+}
