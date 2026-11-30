@@ -1,4 +1,4 @@
-:HL["/daw-travel-atlas/_next/static/chunks/3gwizf_bj0uhv.css","style"]
+:HL["/daw-travel-atlas/_next/static/chunks/19dacm3m3e993.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"APEqCO0FM11T2NLYV4z61","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"bFWNDV1c1N_rB3bguyKwQ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

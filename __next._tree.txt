@@ -4,4 +4,4 @@
 :HL["/daw-travel-atlas/_next/static/media/faf223fcebdab05f-s.p.0rrr4v4rsoo3q.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"(root)","h":112,"c":"$Q2"}]]
-0:{"b":"APEqCO0FM11T2NLYV4z61","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"bFWNDV1c1N_rB3bguyKwQ","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
