@@ -1,4 +1,0 @@
-:HL["/daw-travel-atlas/hours/_next/static/chunks/242ya3aczl6-t.css","style"]
-2:[["children",{"s":"__PAGE__","h":160}]]
-1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"WDsC0dRi84hLL5t-VEc75","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
