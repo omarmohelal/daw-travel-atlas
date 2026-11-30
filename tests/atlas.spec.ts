@@ -120,6 +120,8 @@ test("fieldbook: a saved stop survives refresh and the language switch", async (
 
   await go(page, "/ar/fieldbook/");
   await expect(page.locator(".saved")).toHaveCount(1);
+  // Visible means seen: a scroll reveal once left saved stops at zero opacity, which a plain visibility check misses.
+  await expect(page.locator(".saved")).toHaveCSS("opacity", "1");
   await page.locator(".saved .link-arrow").click();
   await expect(page).toHaveURL(/\/ar\/cairo\/dusk\/route\/\?stop=/);
   await expect(page.locator(".stop").first()).toHaveAttribute("data-selected", "true");

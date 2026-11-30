@@ -30,7 +30,8 @@ export function Masthead({ locale }: { locale: Locale }) {
         <Link href={fieldbookPath(locale)} aria-current={onFieldbook ? "page" : undefined} className="nav-link nav-link--book">
           <BookmarkIcon filled={saved > 0} />
           <span>{t.navFieldbook}</span>
-          <span className="count" aria-label={t.savedCount(saved)}>
+          {/* Keyed on the number, so the count pops each time a stop is saved or removed. */}
+          <span className="count" key={saved} aria-label={t.savedCount(saved)}>
             {saved}
           </span>
         </Link>

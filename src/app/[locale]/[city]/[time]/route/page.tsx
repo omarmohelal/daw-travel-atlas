@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { ArrowIcon, SunIcon } from "@/components/Icons";
 import { RouteExplorer } from "@/components/RouteExplorer";
 import { SafePhoto } from "@/components/SafePhoto";
 import { ShareBar } from "@/components/ShareBar";
-import { LOCALES, isCity, isLocale, isTime, type Locale } from "@/content/types";
+import { LOCALES, isCity, isLocale, isTime, type EditionKey, type Locale } from "@/content/types";
 import { ui } from "@/content/ui";
+import { CROP } from "@/lib/crop";
 import { editionTitle } from "@/lib/meta";
 import { allEditionParams, asset, atlasPath, routePath } from "@/lib/paths";
 import { routeView } from "@/lib/view";
@@ -42,17 +44,18 @@ export default async function RoutePage({ params }: PageProps<"/[locale]/[city]/
   const t = ui[locale];
   const m = routeView(locale, city, time);
   const sep = locale === "ar" ? "، " : ", ";
+  const key: EditionKey = `${city}-${time}`;
+  const word = locale === "ar" ? [m.cityName] : [...m.cityName.toLocaleUpperCase("en")];
+  const [lead, ...rest] = m.story;
 
   return (
     <article className="theme edition" data-city={city} data-time={time}>
-      <header className="opening">
-        <div className="opening__text">
-          <p className="kicker">
-            <Link href={atlasPath(locale, city, time)} className="kicker__back">
-              <ArrowIcon />
-              {t.backToAtlas}
-            </Link>
-          </p>
+      <header className="rt-open">
+        <div className="rt-top">
+          <Link href={atlasPath(locale, city, time)} className="kicker__back">
+            <ArrowIcon />
+            {t.backToAtlas}
+          </Link>
           <p className="kicker">
             <SunIcon time={time} />
             <span>
@@ -63,14 +66,27 @@ export default async function RoutePage({ params }: PageProps<"/[locale]/[city]/
             <span className="kicker__dot" aria-hidden="true" />
             <span>{t.edition(m.timeName)}</span>
           </p>
-          <h1 className="display opening__headline">{m.headline}</h1>
-          <p className="opening__standfirst">{m.excerpt}</p>
-          <ShareBar locale={locale} title={m.headline} />
         </div>
-        <figure className="opening__figure">
-          <div className="frame frame--opening" style={{ backgroundColor: m.photo.wide.color }}>
-            <SafePhoto photo={m.photo} alt={m.caption} sizes="(max-width: 1099px) 100vw, 58vw" priority label={m.cityName} />
+        <p className="rt-word" aria-hidden="true">
+          {word.map((ch, i) => (
+            <span key={i} style={{ "--i": i } as React.CSSProperties}>
+              {ch}
+            </span>
+          ))}
+        </p>
+        <div className="rt-copy">
+          <h1 className="display opening__headline">{m.headline}</h1>
+          <div className="rt-aside">
+            <p className="opening__standfirst">{m.excerpt}</p>
+            <ShareBar locale={locale} title={m.headline} />
           </div>
+        </div>
+        <figure className="rt-figure">
+          <ViewTransition name={`photo-${key}`} share="morph" default="none">
+            <div className="rt-photo" style={{ backgroundColor: m.photo.wide.color, "--pd": CROP[key].d, "--pm": CROP[key].m } as React.CSSProperties}>
+              <SafePhoto photo={m.photo} alt={m.caption} sizes="100vw" priority label={m.cityName} />
+            </div>
+          </ViewTransition>
           <figcaption className="caption">
             <span>{m.caption}</span>{" "}
             <span className="caption__credit">
@@ -78,7 +94,7 @@ export default async function RoutePage({ params }: PageProps<"/[locale]/[city]/
               <a href={m.credit.source} rel="noreferrer">
                 <bdi>{m.credit.creator}</bdi>
               </a>
-              {locale === "ar" ? "، " : ", "}
+              {sep}
               <bdi>{m.credit.license}</bdi>
             </span>
           </figcaption>
@@ -86,7 +102,15 @@ export default async function RoutePage({ params }: PageProps<"/[locale]/[city]/
       </header>
 
       <div className="story">
-        {m.story.map((p) => (
+        {/* The lead is set word by word so the scroll can bring it up to full ink. */}
+        <p className="story__lead">
+          {lead.split(" ").map((w, i) => (
+            <span key={i} className="w">
+              {w}{" "}
+            </span>
+          ))}
+        </p>
+        {rest.map((p) => (
           <p key={p}>{p}</p>
         ))}
       </div>
@@ -116,11 +140,19 @@ export default async function RoutePage({ params }: PageProps<"/[locale]/[city]/
           {m.others.map((o) => (
             <li key={o.time}>
               <Link className="index__card" href={o.href}>
-                <span className="frame frame--thumb">
+                <span className="index__photo">
                   <SafePhoto photo={o.photo} alt="" mode="wide" sizes="(max-width: 699px) 92vw, 44vw" label={m.cityName} />
                 </span>
-                <span className="label">{o.timeName}</span>
-                <span className="index__headline">{o.headline}</span>
+                <span className="index__text">
+                  <span className="label">
+                    <SunIcon time={o.time} />
+                    {o.timeName}
+                  </span>
+                  <span className="index__headline">{o.headline}</span>
+                </span>
+                <i className="index__go" aria-hidden="true">
+                  <ArrowIcon />
+                </i>
               </Link>
             </li>
           ))}

@@ -6,7 +6,7 @@ import { useEffect } from "react";
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * Day only. Eased wheel scrolling on desktop pointers. Touch screens keep their native scroll, and nothing runs
+ * Eased wheel scrolling on desktop pointers. Touch screens keep their native scroll, and nothing runs
  * under reduced motion. Loaded after the first paint.
  */
 export function SmoothScroll() {
@@ -39,7 +39,7 @@ export function SmoothScroll() {
 }
 
 /**
- * Day only. Motion for the pages that are not the opening: on a route the line on the map draws itself as the
+ * Motion for the pages that are not the opening: on a route the line on the map draws itself as the
  * list of stops scrolls past and each pin lands when the line reaches it; elsewhere blocks rise in once as they
  * enter the screen. Everything is reverted on navigation.
  */
@@ -98,8 +98,20 @@ export function PageMotion() {
             },
           );
         }
-        const rise = gsap.utils.toArray<HTMLElement>(".stop, .saved, .starter, .index__card, .credits > *, .others a");
-        rise.forEach((node) => gsap.from(node, { y: 46, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: node, start: "top 92%", once: true } }));
+        // The route photograph widens from the page measure to the whole screen as it rises.
+        const fig = document.querySelector<HTMLElement>(".rt-figure");
+        if (fig) {
+          gsap.fromTo(fig, { "--open": 0 }, { "--open": 1, ease: "none", scrollTrigger: { trigger: fig, start: "top 80%", end: "top 12%", scrub: true } });
+        }
+        // The first line of the story comes up to full ink word by word as it is read.
+        const words = gsap.utils.toArray<HTMLElement>(".story__lead .w");
+        if (words.length) {
+          gsap.fromTo(words, { opacity: 0.16 }, { opacity: 1, ease: "none", stagger: 0.1, scrollTrigger: { trigger: ".story__lead", start: "top 82%", end: "bottom 48%", scrub: true } });
+        }
+        const rise = gsap.utils.toArray<HTMLElement>(".stop, .saved, .starter, .credits > *, .others li, .rise");
+        // fromTo, not from: an element still inside a CSS entrance would otherwise hand its first frame to the tween
+        // as the end state and stay invisible.
+        rise.forEach((node) => gsap.fromTo(node, { y: 46, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: node, start: "top 92%", once: true } }));
       });
       ScrollTrigger.refresh();
       revert = () => ctx.revert();

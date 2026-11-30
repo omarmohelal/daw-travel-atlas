@@ -33,7 +33,7 @@ const en = {
   routeHelp: "Choose a stop on the map or in the list. Both show the same places in the same order.",
   mapLabel: (city: string) => `Schematic map of the route in ${city}`,
   mapNote:
-    "Stops are plotted at their real coordinates. The dashed line shows the order of the stops, not a walking path, and distances are straight line approximations.",
+    "Stops are plotted at their real coordinates. The coloured line shows the order of the stops, not a walking path, and distances are straight line approximations.",
   mapSpread: "Markers that would overlap are moved apart. The small dot marks the real spot.",
   mapAttribution: "Map data © OpenStreetMap contributors",
   mapFailed: "Map background unavailable. Stop positions are still accurate.",
@@ -127,7 +127,7 @@ const ar: Strings = {
   routeHelp: "اختر محطة من الخريطة أو من القائمة. كلتاهما تعرضان الأماكن نفسها بالترتيب نفسه.",
   mapLabel: (city) => `خريطة تخطيطية للمسار في ${city}`,
   mapNote:
-    "المحطات مرسومة عند إحداثياتها الحقيقية. الخط المتقطّع يبيّن ترتيب المحطات لا طريق السير، والمسافات تقريبية على خط مستقيم.",
+    "المحطات مرسومة عند إحداثياتها الحقيقية. الخط الملوّن يبيّن ترتيب المحطات لا طريق السير، والمسافات تقريبية على خط مستقيم.",
   mapSpread: "العلامات المتقاربة جدًا أُبعدت قليلًا عن بعضها، والنقطة الصغيرة تدل على الموضع الحقيقي.",
   mapAttribution: "بيانات الخريطة © المساهمون في OpenStreetMap",
   mapFailed: "تعذّر تحميل خلفية الخريطة. مواقع المحطات ما زالت دقيقة.",

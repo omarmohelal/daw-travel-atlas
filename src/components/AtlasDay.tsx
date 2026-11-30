@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { ViewTransition, useEffect, useRef } from "react";
 import { TIMES, type CityId, type EditionKey, type Locale, type TimeId } from "@/content/types";
 import { ui } from "@/content/ui";
 import { atlasPath, routePath, withBase } from "@/lib/paths";
@@ -277,16 +277,19 @@ export function AtlasDay({ locale, view }: { locale: Locale; view: AtlasView; ch
                   <h2 className="dy-city__name">{c.name}</h2>
                   <p className="dy-city__headline">{e.headline}</p>
                   <p className="dy-city__excerpt">{e.excerpt}</p>
-                  <Link className="dy-go dy-go--ink" href={routePath(locale, c.id, time)} prefetch={false}>
+                  <Link className="dy-go dy-go--ink" href={routePath(locale, c.id, time)}>
                     <span>{t.explore}</span>
                     <i aria-hidden="true">
                       <ArrowIcon />
                     </i>
                   </Link>
                 </div>
-                <div className="dy-city__photo" style={{ backgroundColor: e.photo.wide.color }}>
-                  <Photo photo={e.photo} alt={e.caption} sizes="(min-width: 900px) 50vw, 100vw" />
-                </div>
+                {/* The same photograph opens the route page, so it carries across the navigation. */}
+                <ViewTransition name={`photo-${k}`} share="morph" default="none">
+                  <div className="dy-city__photo" style={{ backgroundColor: e.photo.wide.color }}>
+                    <Photo photo={e.photo} alt={e.caption} sizes="(min-width: 900px) 50vw, 100vw" />
+                  </div>
+                </ViewTransition>
               </div>
             </article>
           );

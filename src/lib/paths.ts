@@ -31,7 +31,7 @@ const segments = (pathname: string) => pathname.split("/").filter(Boolean);
 
 /** The language an address is in. usePathname never includes the base path. */
 export function localeOf(pathname: string): Locale {
-  // Addresses of the retired art directions (/table/en/..., /cinema/ar/...) still reach the not-found page.
+  // Addresses of earlier versions of the site (/table/en/..., /cinema/ar/...) still reach the not-found page, which sends them on.
   const parts = segments(pathname);
   const first = ["day", "cinema", "hours", "guide", "horizon", "table"].includes(parts[0]) ? parts[1] : parts[0];
   return first && isLocale(first) ? first : "en";
