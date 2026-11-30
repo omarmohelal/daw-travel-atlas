@@ -37,7 +37,7 @@ npm ci
 npm run dev                  # http://localhost:3000/en/
 
 # the static export, as published
-NEXT_PUBLIC_BASE_PATH=/daw-travel-atlas npm run build
+NEXT_PUBLIC_BASE_PATH=/daw-travel-atlas NEXT_PUBLIC_SITE_URL=https://omarmohelal.github.io npm run build
 npm start                    # serves out/ at http://localhost:3211/daw-travel-atlas/
 npm test                     # Playwright, desktop and phone, against that server
 BASE_URL=https://omarmohelal.github.io/daw-travel-atlas/ npm test   # the same checks on the live site
@@ -47,7 +47,9 @@ BASE_URL=https://omarmohelal.github.io/daw-travel-atlas/ npm test   # the same c
 (slow 4G, 4x CPU). Playwright uses the installed Chrome locally (`PW_CHANNEL` to change it).
 
 Stack: Next.js 16 (App Router, static export), React 19, TypeScript, plain CSS custom properties.
-Deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`.
+Published to GitHub Pages from the `gh-pages` branch: build with the base path and site URL, then
+`node scripts/deploy-pages.mjs` adds the export as one commit there. `.github/workflows/pages.yml` does
+the same build and deploy from Actions when run by hand.
 
 ## Layout
 

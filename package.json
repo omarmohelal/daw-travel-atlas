@@ -15,7 +15,8 @@
     "maps:build": "node scripts/build-maps.mjs",
     "check": "npm run lint && npm run typecheck && npm run build",
     "shot": "node scripts/shot.mjs",
-    "test": "playwright test"
+    "test": "playwright test",
+    "deploy": "node scripts/deploy-pages.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
