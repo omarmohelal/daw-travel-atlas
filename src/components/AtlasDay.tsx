@@ -118,7 +118,7 @@ export function AtlasDay({ locale, view }: { locale: Locale; view: AtlasView; ch
           const plate = card.querySelector(".dy-city__photo");
           gsap.fromTo(plate, { clipPath: "inset(14% 10% 14% 10% round 26px)" }, { clipPath: "inset(0% 0% 0% 0% round 26px)", ease: "none", scrollTrigger: { trigger: card, start: "top 90%", end: "top 10%", scrub: 0.4 } });
           gsap.fromTo(card.querySelector(".dy-city__photo img"), { scale: 1.22 }, { scale: 1, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true } });
-          if (cards[i + 1]) gsap.to(card.querySelector(".dy-city__in"), { scale: 0.9, filter: "brightness(0.6)", ease: "none", scrollTrigger: { trigger: cards[i + 1], start: "top bottom", end: "top top", scrub: true } });
+          if (cards[i + 1]) gsap.fromTo(card.querySelector(".dy-city__in"), { scale: 1, filter: "brightness(1)" }, { scale: 0.92, filter: "brightness(0.62)", ease: "none", scrollTrigger: { trigger: cards[i + 1], start: "top bottom", end: "top top", scrub: true } });
         });
       }, el);
 
