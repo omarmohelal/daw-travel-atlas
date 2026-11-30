@@ -6,29 +6,31 @@ Arabic are written and art-directed as two editions of the same atlas, not as a 
 
 **Live:** https://omarmohelal.github.io/daw-travel-atlas/
 
-![The opening on desktop: Üsküdar at dusk, with the light arc panel](docs/screenshots/01-hero-desktop-en.png)
+![The opening on desktop: Istanbul at dusk, glass controls over the photograph](docs/screenshots/01-hero-desktop-en.jpg)
 
 | Arabic, phone | Route: map, list and the stop up close | Fieldbook |
 |---|---|---|
-| ![](docs/screenshots/02-hero-phone-ar.png) | ![](docs/screenshots/03-route-detail.png) | ![](docs/screenshots/04-fieldbook-saved.png) |
+| ![](docs/screenshots/02-hero-phone-ar.jpg) | ![](docs/screenshots/03-route-detail.jpg) | ![](docs/screenshots/04-fieldbook.jpg) |
 
 ## How it works
 
-- **The light arc.** The hour control is the sun's path: three native radio buttons placed on an arc.
-  The bead travels along the arc to the chosen hour (it jumps when reduced motion is on), and the
-  dotted line past dusk leads to the route. In Arabic the drawing is mirrored so dawn sits at the
-  reading start.
+- **The photograph is the first screen.** Controls float on it as glass: city chips with a live
+  thumbnail of each city at the current hour, an hour dock, and the route card.
+- **The hour dock.** Three native radio buttons; a white bead travels to the chosen hour, and the new
+  photograph opens as a circle of light from the control that was used (an instant swap when reduced
+  motion is on). In Arabic the dock is mirrored so dawn sits at the reading start.
 - **Every state is an address.** `/ar/cairo/dusk/` is a real page; choosing a city or an hour pushes
   a new address, so back, forward, refresh and sharing work. On a route, `?stop=` names the chosen stop.
 - **The last choice wins.** The photograph being replaced stays until its successor has loaded, then
-  crossfades; a newer choice cancels an older one at any point, so rapid switching never flashes back.
+  opens over it; a newer choice cancels an older one at any point, so rapid switching never flashes back.
 - **Route.** The map and the ordered list are two views of one selection, and the close-up beside the
   map shows it. On phones the map and the close-up stay pinned while the list scrolls.
 - **Fieldbook.** Saved stops live in `localStorage` (`daw:fieldbook:v1`), survive refresh and the
   language switch, and link back to the stop on its route.
 - **One drawing per city**, taken from its route: a ferry, a wall's shade, a palm edge by the lake.
-- **Hour themes.** Each hour sets the page ramp; dusk is a true dark theme. Photographs are only ever
-  cropped, never recoloured or filtered.
+- **Hour themes.** Every hour is a dark, warm page with its own hue (rose, amber, violet), so the
+  photographs carry the light. Photographs are cropped, never recoloured; on the opening, glass panels
+  blur what is behind them and a veil darkens the edges.
 
 ## Run it
 
@@ -55,7 +57,7 @@ the same build and deploy from Actions when run by hand.
 
 ```
 src/app/            routes: /[locale], /[locale]/[city]/[time], .../route, /fieldbook, /colophon
-src/components/     Atlas (opening), ArcControl, RouteExplorer, FieldbookView, CityMark, Brand
+src/components/     Atlas (opening), HourDock, RouteExplorer, FieldbookView, CityMark, Brand
 src/content/        editions, interface strings (EN + AR), photo and map manifests
 scripts/            image, map and stop-photo builds; screenshot, perf and static-server helpers
 mockups/            the four opening concepts (A was built) and the shared tokens they used
@@ -67,6 +69,6 @@ tests/              end-to-end checks of the acceptance list
 Photographs are from Wikimedia Commons under their own licences; every photograph names its author,
 licence and source where it is shown, and the full list is on the
 [colophon](https://omarmohelal.github.io/daw-travel-atlas/en/colophon/). Map data © OpenStreetMap
-contributors. Fonts: Instrument Serif, Instrument Sans, Aref Ruqaa, IBM Plex Sans Arabic (SIL OFL).
+contributors. Fonts: Bodoni Moda, Geist, Aref Ruqaa, IBM Plex Sans Arabic (SIL OFL).
 
 Design and build: Omar Mohamed Helal.

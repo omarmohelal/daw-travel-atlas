@@ -20,10 +20,10 @@ export function Masthead({ locale }: { locale: Locale }) {
 
   return (
     <header className="masthead">
-      <Link className="masthead__home" href={`/${locale}`}>
+      <Link className="masthead__home glass" href={`/${locale}`}>
         <Lockup locale={locale} />
       </Link>
-      <nav className="masthead__nav" aria-label={t.navLabel}>
+      <nav className="masthead__nav glass" aria-label={t.navLabel}>
         <Link href={`/${locale}`} aria-current={!onFieldbook && !onColophon ? "true" : undefined} className="nav-link nav-link--wide">
           {t.navAtlas}
         </Link>

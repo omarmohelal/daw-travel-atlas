@@ -10,7 +10,7 @@ import "../globals.css";
 
 export const generateStaticParams = () => LOCALES.map((locale) => ({ locale }));
 
-export const viewport: Viewport = { themeColor: "#f4eee3", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#1a1412", width: "device-width", initialScale: 1 };
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale: raw } = await params;

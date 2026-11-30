@@ -1,8 +1,8 @@
 import type { Locale, TimeId } from "@/content/types";
 
 /**
- * The DAW / ضَوّ brand: one baseline carries both words, one arc of light rises over them and ends in a sun bead.
- * The same arc geometry is the hour control on the opening screen and the start of every route line.
+ * The DAW / ضَوّ brand: one baseline carries both words, the Latin one in italic Bodoni, the Arabic one in Ruqaa.
+ * ARC is the older arc drawing, still used by the route page marks.
  * Source and measurements: mockups/shared (brand.js, specimen.html).
  */
 export const ARC = {
@@ -34,23 +34,19 @@ export function Lockup({ locale, className }: { locale: Locale; className?: stri
             ضَوّ
           </span>
           <span className="lockup__en" lang="en" dir="ltr" aria-hidden="true">
-            DAW
+            Daw
           </span>
         </>
       ) : (
         <>
           <span className="lockup__en" lang="en" aria-hidden="true">
-            DAW
+            Daw
           </span>
           <span className="lockup__ar" lang="ar" dir="rtl" aria-hidden="true">
             ضَوّ
           </span>
         </>
       )}
-      <svg className="lockup__arc" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 50A50 50 0 0 1 100 50" />
-      </svg>
-      <span className="lockup__bead" aria-hidden="true" />
     </span>
   );
 }

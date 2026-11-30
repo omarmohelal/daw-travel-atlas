@@ -80,7 +80,7 @@ export interface AtlasEditionView {
   caption: string;
   credit: CreditView;
   photo: PhotoView;
-  stops: string[];
+  stops: { place: string; name: string; photo?: StopPhotoView }[];
   total: string;
 }
 export interface AtlasView {
@@ -103,7 +103,7 @@ export function atlasView(locale: Locale): AtlasView {
         caption: e.caption[locale],
         credit: creditView(key),
         photo: photoView(key),
-        stops: e.stops.map((s) => s.name[locale]),
+        stops: e.stops.map((s) => ({ place: s.place, name: s.name[locale], photo: stopPhoto(key, s.place, locale) })),
         total: formatDistance(
           legs(key).reduce((a, b) => a + b, 0),
           locale,

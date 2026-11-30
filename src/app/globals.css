@@ -38,8 +38,17 @@
   --mast: 4rem;
 
   /* shape and motion */
-  --r-sm: 2px;
-  --r-md: 4px;
+  --r-sm: 12px;
+  --r-md: 20px;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* glass over a photograph */
+  --glass: rgb(24 20 18 / 0.3);
+  --glass-strong: rgb(20 16 14 / 0.46);
+  --glass-edge: rgb(255 255 255 / 0.22);
+  --glass-lip: rgb(255 255 255 / 0.46);
+  --solid: #fff;
+  --on-solid: #17130f;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --fast: 160ms;
@@ -54,94 +63,77 @@
   }
 }
 
-/* Hour ramps. surface-0 page, -1 raised, -2 sunken; ink-0 text, -1 secondary, -2 tertiary (4.5:1 on every surface);
-   line is decoration, edge the 3:1 boundary of controls; text over a photograph sits on --scrim in --on-photo. */
+/* Hour ramps. Every hour is a dark, warm page so the photographs carry the light: Dawn leans rose, Afternoon
+   amber, Dusk violet. surface-0 page, -1 raised, -2 sunken; ink-0 text, -1 secondary, -2 tertiary;
+   line is decoration, edge the 3:1 boundary of controls; --warm is the hour's light (dots, numbers, glow). */
 :root,
 [data-time="dawn"],
 body:has(.theme[data-time="dawn"]) {
-  color-scheme: light;
-  --surface-0: oklch(0.968 0.012 35);
-  --surface-1: oklch(0.94 0.02 33);
-  --surface-2: oklch(0.905 0.03 32);
-  --ink-0: oklch(0.25 0.02 330);
-  --ink-1: oklch(0.36 0.02 332);
-  --ink-2: oklch(0.45 0.02 335);
-  --line: oklch(0.84 0.025 30);
-  --edge: oklch(0.58 0.03 330);
+  color-scheme: dark;
+  --surface-0: oklch(0.185 0.018 35);
+  --surface-1: oklch(0.235 0.022 35);
+  --surface-2: oklch(0.285 0.026 35);
+  --ink-0: oklch(0.96 0.01 50);
+  --ink-1: oklch(0.87 0.014 45);
+  --ink-2: oklch(0.77 0.02 40);
+  --line: oklch(0.35 0.03 35);
+  --edge: oklch(0.6 0.035 35);
   --on-photo: oklch(0.985 0.006 60);
-  --scrim: oklch(0.2 0.025 330 / 0.66);
-  --stage: oklch(0.2 0.025 330);
+  --scrim: oklch(0.14 0.02 35 / 0.66);
+  --stage: oklch(0.14 0.02 35);
+  --warm: #ffc7a6;
 }
 [data-time="afternoon"],
 body:has(.theme[data-time="afternoon"]) {
-  color-scheme: light;
-  --surface-0: oklch(0.976 0.014 95);
-  --surface-1: oklch(0.947 0.024 92);
-  --surface-2: oklch(0.912 0.034 88);
-  --ink-0: oklch(0.24 0.03 205);
-  --ink-1: oklch(0.36 0.03 205);
-  --ink-2: oklch(0.45 0.03 200);
-  --line: oklch(0.85 0.028 92);
-  --edge: oklch(0.58 0.04 200);
+  color-scheme: dark;
+  --surface-0: oklch(0.185 0.016 85);
+  --surface-1: oklch(0.235 0.02 85);
+  --surface-2: oklch(0.285 0.024 85);
+  --ink-0: oklch(0.96 0.012 95);
+  --ink-1: oklch(0.87 0.016 92);
+  --ink-2: oklch(0.77 0.02 90);
+  --line: oklch(0.35 0.028 85);
+  --edge: oklch(0.6 0.035 88);
   --on-photo: oklch(0.985 0.008 95);
-  --scrim: oklch(0.2 0.03 205 / 0.66);
-  --stage: oklch(0.2 0.03 205);
+  --scrim: oklch(0.14 0.018 85 / 0.66);
+  --stage: oklch(0.14 0.018 85);
+  --warm: #ffe39a;
 }
 [data-time="dusk"],
 body:has(.theme[data-time="dusk"]) {
   color-scheme: dark;
-  --surface-0: oklch(0.2 0.018 300);
-  --surface-1: oklch(0.245 0.022 300);
-  --surface-2: oklch(0.295 0.026 300);
-  --ink-0: oklch(0.955 0.01 300);
-  --ink-1: oklch(0.87 0.014 300);
-  --ink-2: oklch(0.77 0.02 295);
-  --line: oklch(0.36 0.03 300);
-  --edge: oklch(0.6 0.035 300);
-  --on-photo: oklch(0.975 0.01 300);
-  --scrim: oklch(0.14 0.02 295 / 0.66);
-  --stage: oklch(0.14 0.02 295);
+  --surface-0: oklch(0.185 0.02 320);
+  --surface-1: oklch(0.235 0.024 320);
+  --surface-2: oklch(0.285 0.028 320);
+  --ink-0: oklch(0.955 0.01 320);
+  --ink-1: oklch(0.87 0.014 320);
+  --ink-2: oklch(0.77 0.02 315);
+  --line: oklch(0.36 0.03 320);
+  --edge: oklch(0.6 0.035 320);
+  --on-photo: oklch(0.975 0.01 320);
+  --scrim: oklch(0.14 0.02 315 / 0.66);
+  --stage: oklch(0.14 0.02 315);
+  --warm: #ff9d6c;
 }
 
-/* City accents: accent for buttons and links, on-accent for text on it, detail for the sun bead and small marks. */
+/* City accents on the dark pages: accent for links and marks, on-accent for text on it, detail for small marks. */
 :root,
 [data-city="istanbul"] {
-  --accent: oklch(0.42 0.09 245);
-  --on-accent: oklch(0.985 0.004 90);
-  --detail: oklch(0.58 0.19 35);
+  --accent: oklch(0.78 0.085 240);
+  --on-accent: oklch(0.2 0.02 300);
+  --detail: oklch(0.72 0.17 38);
 }
 [data-city="cairo"],
 body:has(.theme[data-city="cairo"]) {
-  --accent: oklch(0.38 0.11 355);
-  --on-accent: oklch(0.985 0.004 90);
-  --detail: oklch(0.5 0.15 355);
+  --accent: oklch(0.78 0.085 352);
+  --on-accent: oklch(0.2 0.02 300);
+  --detail: oklch(0.74 0.13 350);
 }
 [data-city="siwa"],
 body:has(.theme[data-city="siwa"]) {
-  --accent: oklch(0.43 0.085 125);
-  --on-accent: oklch(0.985 0.004 90);
-  --detail: oklch(0.44 0.1 262);
-}
-[data-time="dusk"][data-city="istanbul"],
-[data-time="dusk"] [data-city="istanbul"],
-body:has(.theme[data-time="dusk"][data-city="istanbul"]) {
-  --accent: oklch(0.75 0.085 240);
+  --accent: oklch(0.79 0.085 125);
   --on-accent: oklch(0.2 0.02 300);
-  --detail: oklch(0.7 0.17 38);
-}
-[data-time="dusk"][data-city="cairo"],
-[data-time="dusk"] [data-city="cairo"],
-body:has(.theme[data-time="dusk"][data-city="cairo"]) {
-  --accent: oklch(0.75 0.085 352);
-  --on-accent: oklch(0.2 0.02 300);
-  --detail: oklch(0.72 0.13 350);
-}
-[data-time="dusk"][data-city="siwa"],
-[data-time="dusk"] [data-city="siwa"],
-body:has(.theme[data-time="dusk"][data-city="siwa"]) {
-  --accent: oklch(0.76 0.085 125);
-  --on-accent: oklch(0.2 0.02 300);
-  --detail: oklch(0.72 0.1 250);
+  --detail: oklch(0.74 0.1 250);
 }
 
 /* Aliases used across the components. They are computed where the ramp is set, so they follow it. */
@@ -353,7 +345,7 @@ main:focus {
   min-block-size: 48px;
   padding: var(--s-2) var(--s-5);
   border: 1px solid transparent;
-  border-radius: var(--r-sm);
+  border-radius: 999px;
   background: transparent;
   font-size: var(--t-base);
   font-weight: 600;
@@ -367,11 +359,13 @@ main:focus {
   transform: translateY(1px);
 }
 .btn--primary {
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--solid);
+  color: var(--on-solid);
+  box-shadow: 0 14px 30px -14px rgb(0 0 0 / 0.6);
 }
 .btn--primary:hover {
-  background: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 36px -14px rgb(0 0 0 / 0.7);
 }
 .btn--primary .icon-dir {
   transition: transform var(--base) var(--ease);
@@ -476,37 +470,64 @@ main:focus {
 
 /* ---------- 3. Components ---------- */
 
-/* Masthead */
+/* Glass: painted on a layer under the host, so the host can move without breaking the blur. On the opening
+   it sits over the photograph; on the other pages it falls back to the raised surface of the hour. */
+.glass {
+  position: relative;
+  isolation: isolate;
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--surface-1);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), inset 0 0 0 1px var(--line);
+}
+.atlas .glass::before,
+body:has(.atlas) .masthead .glass::before {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(26px) saturate(1.5);
+  backdrop-filter: blur(26px) saturate(1.5);
+  box-shadow: inset 0 1px 0 var(--glass-lip), inset 0 -1px 0 rgb(255 255 255 / 0.08), inset 0 0 0 1px var(--glass-edge),
+    0 30px 70px -34px rgb(20 12 6 / 0.75);
+}
+
+/* Masthead: two pills. On the opening they float over the photograph. */
 .masthead {
   position: relative;
   z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--s-4);
-  min-block-size: var(--mast);
-  background: var(--page);
-  padding-inline: var(--gutter);
-  border-block-end: 1px solid var(--line);
+  gap: var(--s-3);
+  padding: var(--s-4) var(--gutter);
+}
+body:has(.atlas) .masthead {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  pointer-events: none;
+}
+body:has(.atlas) .masthead > * {
+  pointer-events: auto;
 }
 .masthead__home {
   display: inline-flex;
   align-items: center;
-  min-block-size: 44px;
+  min-block-size: 52px;
+  padding-inline: 1.35rem;
+  border-radius: 999px;
   text-decoration: none;
 }
-/* The lockup: DAW and ضَوّ on one baseline under one arc that ends in the sun bead (mockups/shared/brand.js). */
+/* The lockup: Daw in italic Bodoni and ضَوّ in Ruqaa on one baseline. */
 .lockup {
-  --ar-k: 0.9;
-  --bead-right: calc(var(--ar-k) * 0.2em);
-  --arc-rise: 0.52em;
-  --bead-d: 0.16em;
-  position: relative;
   display: inline-flex;
   align-items: baseline;
-  gap: 0.2em;
-  padding-block-start: calc(var(--arc-rise) + 0.3em);
-  font-size: 1.75rem;
+  gap: 0.4em;
+  font-size: 1.5rem;
   color: var(--ink);
   line-height: 1;
   white-space: nowrap;
@@ -514,73 +535,47 @@ main:focus {
 }
 .lockup--ar {
   direction: rtl;
-  --ar-k: 1;
 }
 .lockup__en {
   font-family: var(--font-serif), serif;
-  font-size: 1em;
+  font-style: italic;
+  font-weight: 600;
   letter-spacing: 0.01em;
 }
 .lockup__ar {
   font-family: var(--font-ar-display), serif;
   font-weight: 700;
-  font-size: calc(var(--ar-k) * 1em);
   letter-spacing: 0;
-}
-.lockup--ar .lockup__en {
-  font-size: 0.82em;
-}
-.lockup__arc {
-  position: absolute;
-  left: 0;
-  top: 0.12em;
-  width: calc(100% - var(--bead-right));
-  height: var(--arc-rise);
-  overflow: visible;
-  pointer-events: none;
-}
-.lockup__arc path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5px;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-.lockup__bead {
-  position: absolute;
-  right: var(--bead-right);
-  top: calc(0.12em + var(--arc-rise));
-  width: var(--bead-d);
-  height: var(--bead-d);
-  border-radius: 50%;
-  background: var(--detail);
-  transform: translate(50%, -50%);
-  transition: background-color var(--slow) var(--ease);
 }
 .masthead__nav {
   display: flex;
   align-items: center;
-  gap: var(--s-1);
+  gap: 2px;
+  min-block-size: 52px;
+  padding-inline: 4px;
+  border-radius: 999px;
 }
 .nav-link {
   display: inline-flex;
   align-items: center;
   gap: var(--s-2);
   min-block-size: 44px;
-  padding-inline: var(--s-3);
-  font-size: var(--t-sm);
+  padding-inline: 0.9rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
   font-weight: 500;
+  color: var(--ink-1);
   text-decoration: none;
-  border-radius: var(--r-sm);
-  transition: background-color var(--base) var(--ease);
+  white-space: nowrap;
+  transition: background-color var(--base) var(--ease), color var(--base) var(--ease);
 }
 .nav-link:hover {
-  background: var(--wash);
+  background: rgb(255 255 255 / 0.12);
+  color: var(--ink);
 }
 .nav-link[aria-current] {
-  text-decoration: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.45em;
+  background: var(--solid);
+  color: var(--on-solid);
 }
 .nav-link--wide {
   display: none;
@@ -589,9 +584,8 @@ main:focus {
   display: none;
 }
 .nav-link--lang {
-  border: 1px solid var(--line);
-  margin-inline-start: var(--s-2);
   font-weight: 600;
+  color: var(--ink);
 }
 .nav-link--lang:lang(ar) {
   font-family: var(--font-ar-text), sans-serif;
@@ -613,6 +607,10 @@ main:focus {
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
+.nav-link[aria-current] .count {
+  background: var(--on-solid);
+  color: var(--solid);
+}
 @media (min-width: 700px) {
   .nav-link--wide {
     display: inline-flex;
@@ -622,449 +620,512 @@ main:focus {
   }
 }
 
-/* Opening: the Light Arc.
-   One photograph fills the stage; one flat scrim panel holds the city, the edition title, the light arc
-   (the hour control) and the route action. Phone first: photograph on top, the panel below overlapping it
-   by 24px so no subject sits under text. From 900px the panel floats low on the side the photograph leaves
-   free (data-side, set per photograph). Photographs are cropped only, never filtered. */
+/* Opening: Cinema.
+   The photograph is the whole first screen. Everything else is glass on top of it: city chips, the city
+   name and edition title, the hour dock, the route card. Phone first: the hero is one screen tall and the
+   route card follows it while the photograph stays in place behind. From 900px the card sits inside the
+   first screen. Photographs are cropped only; a veil darkens the top and bottom edges so text stays readable. */
 .stage {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  min-block-size: calc(100svh - var(--mast));
+  color: var(--on-photo);
   background: var(--stage);
-  isolation: isolate;
+  padding-block-end: var(--s-6);
+  overflow-x: clip;
+  --cx: 50%;
+  --cy: 92%;
 }
-/* The photograph gets a fixed share of the screen, sized to leave room for the panel at its tallest.
-   It must not take "whatever is left": then a late web font that rewraps the title would move the panel. */
 .stage__photo {
-  --panel-room: 25.5rem;
-  position: relative;
-  flex: none;
-  block-size: max(15rem, calc(100svh - var(--mast) - var(--panel-room) + 1.5rem));
+  position: sticky;
+  inset-block-start: 0;
+  block-size: 100svh;
+  margin-block-end: -100svh;
   overflow: hidden;
-  background: var(--surface-2);
 }
 .stage__layer {
   position: absolute;
   inset: 0;
-  transition: opacity var(--slow) var(--ease);
-}
-.stage__layer[data-state="wait"] {
-  opacity: 0;
 }
 .stage__layer picture,
 .stage__layer img {
-  display: block;
   inline-size: 100%;
   block-size: 100%;
 }
 .stage__layer img {
   object-fit: cover;
-  object-position: var(--pm);
+  object-position: var(--pm, 50% 50%);
 }
-@media (min-width: 700px) {
-  .stage__layer img {
-    object-position: var(--pd);
+.stage__layer[data-state="wait"] {
+  clip-path: circle(0 at var(--cx) var(--cy));
+}
+/* The new photograph opens as a circle of light from the control that was used. */
+.stage__layer[data-state="in"] {
+  animation: stage-open 1150ms var(--ease) both;
+}
+@keyframes stage-open {
+  from {
+    clip-path: circle(0 at var(--cx) var(--cy));
   }
+  to {
+    clip-path: circle(150vmax at var(--cx) var(--cy));
+  }
+}
+.stage__veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgb(12 9 7 / 0.74) 0%, rgb(12 9 7 / 0.36) 26%, rgb(12 9 7 / 0) 52%),
+    linear-gradient(to bottom, rgb(12 9 7 / 0.38) 0%, rgb(12 9 7 / 0) 18%);
 }
 .frame__progress {
   position: absolute;
   inset-inline: 0;
   inset-block-start: 0;
-  block-size: 3px;
-  background: var(--detail);
+  block-size: 2px;
+  background: var(--warm);
   transform: scaleX(0);
   transform-origin: 0 50%;
-  opacity: 0;
-  z-index: 2;
 }
 [dir="rtl"] .frame__progress {
   transform-origin: 100% 50%;
 }
 [data-loading] > .frame__progress {
-  opacity: 1;
-  /* Only runs while a photograph is loading. */
-  animation: progress 1.6s var(--ease) infinite;
+  animation: stage-progress 4s var(--ease) 250ms forwards;
 }
-@keyframes progress {
-  0% {
-    transform: scaleX(0);
-  }
-  70% {
-    transform: scaleX(0.85);
-  }
-  100% {
-    transform: scaleX(0.95);
+@keyframes stage-progress {
+  to {
+    transform: scaleX(0.9);
   }
 }
-.stack {
-  display: grid;
-}
-.stack > * {
-  grid-area: 1 / 1;
-}
-.stack__ghost {
-  display: block;
-  visibility: hidden;
-  pointer-events: none;
-  user-select: none;
+.stage__hero {
+  position: relative;
+  min-block-size: 100svh;
 }
 
-/* Photo credit: one tap away, in the top corner of the photograph, never between the controls. */
-.credit {
+/* Cities: three live photographs of the current hour. The chosen one opens to show its name. */
+.cities {
   position: absolute;
-  z-index: 3;
-  inset-block-start: var(--s-3);
-  inset-inline-end: var(--s-3);
-  max-inline-size: min(28rem, calc(100% - 2 * var(--s-3)));
-  background: var(--scrim);
-  color: var(--on-photo);
-  border-radius: var(--r-sm);
-  font-size: var(--t-xs);
+  inset-block-start: 5.25rem;
+  inset-inline-start: var(--gutter);
+  z-index: 11;
+  padding: 6px;
+  border-radius: 32px;
+}
+.cities ul {
+  display: flex;
+  gap: 6px;
+}
+.city {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 26px;
+  text-decoration: none;
+  transition: background-color var(--base) var(--ease), padding var(--base) var(--ease);
+}
+.city__thumb {
+  inline-size: 44px;
+  block-size: 44px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+}
+.city__thumb img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 500ms var(--ease);
+}
+.city__name {
+  display: grid;
+  grid-template-columns: 0fr;
+  transition: grid-template-columns 500ms var(--ease);
+}
+.city__name span {
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.city[aria-current],
+.city:hover,
+.city:focus-visible {
+  padding-inline-end: 1rem;
+}
+.city[aria-current] {
+  background: rgb(255 255 255 / 0.16);
+}
+.city[aria-current] .city__name,
+.city:hover .city__name,
+.city:focus-visible .city__name {
+  grid-template-columns: 1fr;
+}
+.city[aria-current] .city__name span,
+.city:hover .city__name span,
+.city:focus-visible .city__name span {
+  padding-inline-start: 0.7rem;
+}
+.city[aria-current] .city__thumb {
+  box-shadow: 0 0 0 2px #fff;
+}
+.city:hover .city__thumb img {
+  transform: scale(1.08);
+}
+.city:focus-visible,
+.stage a:focus-visible,
+.stage summary:focus-visible {
+  outline-color: #fff;
+  border-radius: 26px;
+}
+
+/* Title: the city is the display word, the edition headline reads under it. */
+.title {
+  position: absolute;
+  inset-inline: var(--gutter);
+  inset-block-end: 10.25rem;
+}
+.title > *,
+.title h1 > * {
+  animation: rise 900ms var(--ease) backwards;
+}
+.title h1 > :nth-child(1) {
+  animation-delay: 70ms;
+}
+.title h1 > :nth-child(2) {
+  animation-delay: 140ms;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}
+.title__edition {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-block-size: 34px;
+  padding-inline: 0.875rem;
+  margin-block-end: 0.625rem;
+  border-radius: 999px;
+  background: rgb(20 16 14 / 0.36);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 0 0 1px rgb(255 255 255 / 0.16);
+  font-size: 0.90625rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.title__edition i {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--warm);
+  box-shadow: 0 0 14px 2px var(--warm);
+}
+.title h1 {
+  display: grid;
+  justify-items: start;
+  font: inherit;
+}
+.title__city {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(4.25rem, 24vw, 6.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  padding-block: 0.04em 0.1em;
+  margin-inline-start: -0.03em;
+  text-shadow: 0 2px 4px rgb(0 0 0 / 0.22), 0 10px 60px rgb(0 0 0 / 0.5);
+}
+:lang(ar) .title__city {
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(4.25rem, 23vw, 6.25rem);
+  line-height: 1.02;
+  letter-spacing: 0;
+  padding-block: 0.06em 0.22em;
+  margin-inline-start: 0;
+}
+.title__head {
+  max-inline-size: 30ch;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
+}
+:lang(ar) .title__head {
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+/* Hour dock: three radios in a glass pill, with a white bead that travels to the chosen hour. */
+.dock {
+  position: absolute;
+  inset-inline: var(--gutter);
+  inset-block-end: 5.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 6px;
+  border-radius: 999px;
+  --dir: 1;
+}
+[dir="rtl"] .dock {
+  --dir: -1;
+}
+.dock__bead {
+  position: absolute;
+  inset-block: 6px;
+  inset-inline-start: 6px;
+  inline-size: calc((100% - 12px) / 3);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.94);
+  box-shadow: 0 8px 22px -8px rgb(0 0 0 / 0.55), 0 0 34px -6px var(--warm);
+  transform: translateX(calc(var(--at, 0) * 100% * var(--dir)));
+  transition: transform 620ms var(--spring), box-shadow var(--slow) var(--ease);
+}
+.dock__hour {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-block-size: 48px;
+  border-radius: 999px;
+  font-size: 0.90625rem;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.82);
+  cursor: pointer;
+  transition: color 350ms var(--ease);
+}
+.dock__hour:hover {
+  color: #fff;
+}
+.dock__hour[data-on] {
+  color: var(--on-solid);
+}
+.dock__hour:has(:focus-visible) {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+.dock__hour:active {
+  transform: scale(0.97);
+}
+.stage__jump {
+  position: absolute;
+  inset-inline: var(--gutter);
+  inset-block-end: 1.125rem;
+  min-block-size: 56px;
+}
+
+/* Route card: the stops of this edition, with their photographs, and the way in. */
+.route-card {
+  margin: var(--s-4) var(--gutter) 0;
+  padding: 1.125rem;
+  border-radius: 36px;
+  scroll-margin-block-start: var(--s-4);
+}
+.atlas .route-card::before {
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: blur(40px) saturate(1.5);
+  backdrop-filter: blur(40px) saturate(1.5);
+}
+.route-card h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin: 2px 6px 14px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.route-card h2 small {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.72);
+}
+.route-card ol {
+  display: grid;
+  gap: 8px;
+}
+.route-card li {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 8px;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 0.07);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+  animation: rise 800ms var(--ease) backwards;
+  animation-delay: calc(var(--i) * 70ms + 120ms);
+}
+.route-card__pic {
+  inline-size: 64px;
+  block-size: 64px;
+  flex: none;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.route-card__pic img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.route-card__n {
+  flex: none;
+  inline-size: 1.125rem;
+  font-family: var(--font-serif), serif;
+  font-style: italic;
+  font-size: 1.375rem;
+  line-height: 1;
+  text-align: center;
+  color: var(--warm);
+}
+.route-card__name {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.route-card__go {
+  inline-size: 100%;
+  min-block-size: 58px;
+  margin-block-start: 14px;
+  font-size: 1.0625rem;
+}
+/* Photo credit: one tap away, at the foot of the card. */
+.credit {
+  margin: 4px 6px 0;
+  font-size: 0.8125rem;
+  color: rgb(255 255 255 / 0.76);
 }
 .credit summary {
   display: flex;
   align-items: center;
-  gap: var(--s-2);
+  gap: 0.35em;
   min-block-size: 44px;
-  padding-inline: var(--s-3);
-  font-weight: 600;
   cursor: pointer;
   list-style: none;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.35);
+  text-underline-offset: 0.3em;
 }
 .credit summary::-webkit-details-marker {
   display: none;
 }
-.credit summary::after {
-  content: "";
-  inline-size: 6px;
-  block-size: 6px;
-  margin-inline-start: var(--s-1);
-  border-inline-end: 1.5px solid currentColor;
-  border-block-end: 1.5px solid currentColor;
-  transform: translateY(-2px) rotate(45deg);
-}
-.credit[open] summary::after {
-  transform: translateY(2px) rotate(225deg);
-}
 .credit p {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--s-4);
-  padding: 0 var(--s-3) var(--s-2);
+  display: grid;
+  gap: var(--s-2);
+  padding-block-end: var(--s-2);
   line-height: 1.5;
 }
-.credit p span {
-  flex: 1 0 100%;
-}
 .credit a {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 44px;
-  color: inherit;
-  text-underline-offset: 0.25em;
+  justify-self: start;
+  color: #fff;
 }
 
-/* The panel: always the dark scrim of the hour, so its contrast never depends on the photograph. */
-.panel {
-  --ink: var(--on-photo);
-  --muted: color-mix(in oklch, var(--on-photo) 80%, transparent);
-  --line: color-mix(in oklch, var(--on-photo) 40%, transparent);
-  --edge: color-mix(in oklch, var(--on-photo) 70%, transparent);
-  position: relative;
-  z-index: 4;
-  margin-block-start: -1.5rem;
-  display: grid;
-  gap: var(--s-3);
-  padding: var(--s-4) var(--gutter) var(--s-5);
-  background: var(--stage);
-  color: var(--on-photo);
-}
-.panel :focus-visible {
-  outline-color: var(--on-photo);
-}
-.cities ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--s-1);
-  margin-inline-start: calc(-1 * var(--s-2));
-  list-style: none;
-}
-.cities a {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 44px;
-  padding-inline: var(--s-2);
-  color: var(--muted);
-  font-size: var(--t-sm);
-  font-weight: 500;
-  text-decoration: none;
-  border-radius: var(--r-sm);
-  transition: color var(--base) var(--ease);
-}
-.cities a:hover {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
-}
-.cities a[aria-current] {
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  line-height: 1.1;
-  text-decoration: underline;
-  text-decoration-color: var(--detail);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.25em;
-}
-:lang(ar) .cities a[aria-current] {
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-.panel__headline {
-  font-size: clamp(1.875rem, 8.4vw, 2.25rem);
-  line-height: 1.04;
-  text-wrap: balance;
-}
-:lang(ar) .panel__headline {
-  font-size: clamp(1.625rem, 7.2vw, 1.875rem);
-  line-height: 1.4;
-}
-.panel__control {
-  display: grid;
-  gap: var(--s-3);
-  max-inline-size: 23rem;
-}
-
-/* The arc: the shared drawing with three radio buttons on it. */
-.arc {
-  min-inline-size: 0;
-  border: 0;
-}
-.arc__figure {
-  position: relative;
-  inline-size: 100%;
-  aspect-ratio: 356 / 80;
-}
-.arc__figure svg {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  overflow: visible;
-}
-[dir="rtl"] .arc__figure svg {
-  transform: scaleX(-1);
-}
-.arc__figure path,
-.arc__figure circle {
-  vector-effect: non-scaling-stroke;
-}
-.arc__horizon {
-  stroke: var(--line);
-  stroke-width: 1px;
-  fill: none;
-}
-.arc__track {
-  stroke: var(--edge);
-  stroke-width: 1.5px;
-  fill: none;
-}
-.arc__lit {
-  stroke: var(--ink);
-  stroke-width: 2.5px;
-  stroke-linecap: round;
-  fill: none;
-}
-.arc__route {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 2.5px;
-  stroke-linecap: round;
-  stroke-dasharray: 0.1 7;
-}
-.arc__end {
-  fill: var(--stage);
-  stroke: var(--ink);
-  stroke-width: 2px;
-}
-.arc__end-dot,
-.arc__bead {
-  fill: var(--detail);
-}
-.arc__bead {
-  stroke: var(--stage);
-  stroke-width: 3px;
-  paint-order: stroke;
-  transition: fill var(--slow) var(--ease);
-}
-.arc__stop {
-  fill: var(--stage);
-  stroke: var(--edge);
-  stroke-width: 1.5px;
-}
-.arc__hit {
-  position: absolute;
-  inset-inline-start: calc(var(--x) * 1%);
-  inset-block-start: calc(var(--y) * 1%);
-  inline-size: 48px;
-  block-size: 48px;
-  translate: -50% -50%;
-  border-radius: 50%;
-  cursor: pointer;
-}
-[dir="rtl"] .arc__hit {
-  translate: 50% -50%;
-}
-.arc__labels {
-  position: relative;
-  block-size: 44px;
-  margin-block-start: var(--s-1);
-}
-.arc__label {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: calc(var(--x) * 1%);
-  translate: -50% 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-inline-size: 56px;
-  block-size: 44px;
-  padding-inline: var(--s-2);
-  font-size: 0.9375rem;
-  font-weight: 500;
-  white-space: nowrap;
-  cursor: pointer;
-  border-radius: var(--r-sm);
-}
-[dir="rtl"] .arc__label {
-  translate: 50% 0;
-}
-/* Dawn sits at the very start of the arc: keep its label inside the panel. */
-.arc__label:first-child {
-  translate: -30% 0;
-}
-[dir="rtl"] .arc__label:first-child {
-  translate: 30% 0;
-}
-.arc__label input {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-.arc__label:has(:checked) span {
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--detail);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 0.35em;
-}
-.arc__label:has(:focus-visible) {
-  outline: 2px solid var(--on-photo);
-  outline-offset: 0;
-}
-:lang(ar) .arc__label {
-  font-size: 1rem;
-}
-
-.panel__go {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-3) var(--s-4);
-}
-.first-stop {
-  display: grid;
-  min-inline-size: 0;
-}
-.first-stop__label {
-  font-size: var(--t-xs);
-  font-weight: 600;
-  color: var(--muted);
-}
-.first-stop__name {
-  font-weight: 500;
-  line-height: 1.35;
-}
-.btn--photo {
-  background: var(--on-photo);
-  color: var(--stage);
-}
-.btn--photo:hover {
-  background: color-mix(in oklch, var(--on-photo) 85%, var(--detail));
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-@media (min-width: 640px) {
-  .stage__photo {
-    --panel-room: 18.5rem;
-  }
-  .panel {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
-    column-gap: var(--s-6);
-    align-items: end;
-    padding-block: var(--s-5);
-  }
-  .panel__headline {
-    font-size: 2.5rem;
-  }
-  :lang(ar) .panel__headline {
-    font-size: 2.125rem;
-  }
-}
-
-/* Wide screens: the photograph is the whole stage and the panel floats low on its free side.
-   Below 1200px the panel would cover most of the frame, so the stacked layout holds until then. */
-@media (min-width: 1200px) {
+@media (min-width: 900px) {
   .stage {
-    display: block;
-    block-size: calc(100svh - var(--mast));
-    min-block-size: 36rem;
+    block-size: 100svh;
+    min-block-size: 42rem;
+    padding-block-end: 0;
   }
   .stage__photo {
     position: absolute;
     inset: 0;
     block-size: auto;
-  }
-  .credit {
-    inset-block-start: var(--s-4);
-    inset-inline-end: var(--s-4);
-  }
-  .panel {
-    position: absolute;
     margin: 0;
-    inset-block-end: var(--s-5);
-    inline-size: min(46rem, calc(100% - 2 * var(--s-5)));
-    grid-template-columns: minmax(0, 1fr) 22rem;
-    padding: var(--s-5);
-    background: var(--scrim);
-    border-radius: var(--r-md);
   }
-  /* Physical sides on purpose: the photograph is not mirrored in Arabic, so neither is the space it leaves. */
-  .stage[data-side="left"] .panel {
-    left: var(--s-5);
+  .stage__layer img {
+    object-position: var(--pd, 50% 50%);
   }
-  .stage[data-side="right"] .panel {
-    right: var(--s-5);
+  .stage__hero {
+    position: absolute;
+    inset: 0;
+    min-block-size: 0;
   }
-  .stage[data-side="right"] .credit {
-    inset-inline-end: auto;
-    left: var(--s-4);
+  .title {
+    inset-inline: var(--gutter) auto;
+    inset-block-end: 7.25rem;
+    max-inline-size: min(48rem, 52vw);
   }
-  .panel__headline {
-    font-size: 3rem;
+  .title__city {
+    font-size: clamp(6.25rem, 13vw, 10.5rem);
   }
-  :lang(ar) .panel__headline {
-    font-size: 2.25rem;
+  :lang(ar) .title__city {
+    font-size: clamp(6rem, 12vw, 9.5rem);
+  }
+  .title__head {
+    font-size: 1.5rem;
+  }
+  .dock {
+    inset-inline: auto;
+    left: 50%;
+    inset-block-end: 1.75rem;
+    inline-size: 29.25rem;
+    transform: translateX(-50%);
+  }
+  .dock__hour {
+    min-block-size: 52px;
+    gap: 0.6rem;
+    font-size: 1rem;
+  }
+  .stage__jump {
+    display: none;
+  }
+  .route-card {
+    position: absolute;
+    inset-inline-end: var(--gutter);
+    inset-block-end: 7.25rem;
+    inline-size: 19.5rem;
+    margin: 0;
+  }
+}
+@media (min-width: 900px) and (max-height: 760px) {
+  .title__city {
+    font-size: clamp(6.25rem, 20vh, 10.5rem);
+  }
+  .route-card__pic {
+    inline-size: 48px;
+    block-size: 48px;
+  }
+}
+@media (min-width: 1180px) {
+  .cities {
+    inset-block-start: var(--s-4);
+    inset-inline-start: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .city__thumb {
+    inline-size: 48px;
+    block-size: 48px;
+  }
+  .title__city {
+    font-size: clamp(7.5rem, 15.5vw, 14.75rem);
+  }
+  :lang(ar) .title__city {
+    font-size: clamp(6.875rem, 13.5vw, 12.5rem);
+  }
+  .route-card {
+    inline-size: 21.75rem;
+  }
+}
+@media (min-width: 1180px) and (max-height: 760px) {
+  .title__city {
+    font-size: clamp(7rem, 22vh, 11rem);
   }
 }
 
@@ -1251,24 +1312,6 @@ main:focus {
   max-inline-size: var(--measure);
   text-wrap: pretty;
 }
-.story p:first-child::first-letter {
-  font-family: var(--font-display);
-  font-size: 3.2em;
-  line-height: 0.82;
-  float: inline-start;
-  padding-inline-end: 0.08em;
-  padding-block-start: 0.08em;
-  color: var(--accent);
-}
-/* Arabic letters join, so a dropped initial would break the word. */
-:lang(ar) .story p:first-child::first-letter {
-  font-size: inherit;
-  line-height: inherit;
-  float: none;
-  padding: 0;
-  color: inherit;
-  font-family: inherit;
-}
 @media (min-width: 700px) {
   .frame--opening {
     aspect-ratio: 3 / 2;
@@ -1414,13 +1457,7 @@ main:focus {
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  mix-blend-mode: multiply;
-  opacity: 0.62;
-  filter: contrast(0.95);
-}
-/* Dusk is a dark page: multiply would sink the tiles into it, so the map is drawn light-on-dark instead.
-   (This is the generated street map, not a photograph; photographs are never filtered.) */
-[data-time="dusk"] .map__tiles {
+  /* Every page is dark: the generated street map is drawn light-on-dark. (Not a photograph; photographs are never filtered.) */
   mix-blend-mode: screen;
   opacity: 0.5;
   filter: invert(1) hue-rotate(180deg) contrast(0.9);
@@ -2124,10 +2161,6 @@ main:focus {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .frame[data-loading] .frame__progress {
-    transform: scaleX(1);
-    animation: none;
-  }
   .index__card:hover .frame img,
   .pin:hover,
   .btn:active {
@@ -2144,7 +2177,6 @@ main:focus {
 }
 
 /* Touch targets: short words still get a 44px hit area. */
-.cities a,
 .footer a {
   min-inline-size: 44px;
 }
