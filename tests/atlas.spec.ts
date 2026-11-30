@@ -20,22 +20,22 @@ for (const locale of ["en", "ar"] as const) {
     await expect(page.locator("html")).toHaveAttribute("dir", locale === "ar" ? "rtl" : "ltr");
     const h1 = page.locator("#hero-headline");
     await expect(h1).toHaveText(HEAD[locale].dawn);
-    await expect(page.locator(".cities [aria-current]")).toBeVisible();
+    await expect(page.locator("[data-cities] [aria-current]")).toBeVisible();
 
     // All three hours are on screen without scrolling.
     for (const name of HOURS[locale]) {
-      const label = page.locator(".dock__hour", { hasText: name });
+      const label = page.locator("[data-hour]", { hasText: name });
       await expect(label).toBeInViewport();
     }
 
-    await page.locator(".dock__hour", { hasText: HOURS[locale][2] }).click();
+    await page.locator("[data-hour]", { hasText: HOURS[locale][2] }).click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/istanbul/dusk/$`));
     await expect(page.locator(".theme.atlas")).toHaveAttribute("data-time", "dusk");
     await expect(h1).toHaveText(HEAD[locale].dusk);
     await expect(page.getByRole("radio", { name: HOURS[locale][2] })).toBeChecked();
     await noSidewaysScroll(page);
 
-    await page.locator(".route-card__go").click();
+    await page.locator("[data-go]").click();
     await expect(page).toHaveURL(new RegExp(`/${locale}/istanbul/dusk/route/$`));
     await expect(page.locator("h1")).toHaveText(HEAD[locale].dusk);
   });
@@ -43,19 +43,19 @@ for (const locale of ["en", "ar"] as const) {
 
 test("rapid switching: the last choice wins", async ({ page }) => {
   await go(page, "/en/");
-  const labels = page.locator(".dock__hour");
+  const labels = page.locator("[data-hour]");
   for (const i of [2, 1, 2, 0, 1, 2, 0, 2]) await labels.nth(i).click({ delay: 0 });
   await expect(page).toHaveURL(/\/en\/istanbul\/dusk\/$/);
   await expect(page.locator("#hero-headline")).toHaveText(HEAD.en.dusk);
-  await expect(page.locator(".stage__layer")).toHaveCount(1);
+  await expect(page.locator(".stage__layer, .th-slat[data-on]")).toHaveCount(1);
   await expect(page.locator(".theme.atlas")).toHaveAttribute("data-time", "dusk");
 });
 
 test("city switch, back and forward", async ({ page }) => {
   await go(page, "/en/");
-  await page.locator(".cities a", { hasText: "Cairo" }).click();
+  await page.locator("[data-cities] a", { hasText: "Cairo" }).click();
   await expect(page).toHaveURL(/\/en\/cairo\/dawn\/$/);
-  await page.locator(".dock__hour", { hasText: "Afternoon" }).click();
+  await page.locator("[data-hour]", { hasText: "Afternoon" }).click();
   await expect(page).toHaveURL(/\/en\/cairo\/afternoon\/$/);
   await expect(page.locator("#hero-headline")).toHaveText("Cairo in the afternoon shade");
   await page.goBack();
@@ -76,7 +76,7 @@ test("keyboard: the hour control is a radio group with arrow keys and visible fo
   await expect(page.getByRole("radio", { name: "Afternoon" })).toBeChecked();
   await expect(page).toHaveURL(/\/en\/istanbul\/afternoon\/$/);
   const outline = await page
-    .locator(".dock__hour:has(:focus-visible)")
+    .locator("[data-hour]:has(:focus-visible)")
     .evaluate((el) => getComputedStyle(el).outlineStyle);
   expect(outline).toBe("solid");
 });
@@ -129,7 +129,7 @@ test("reduced motion: choosing an hour still works and nothing animates", async 
   const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
   await go(page, "/en/");
-  await page.locator(".dock__hour", { hasText: "Dusk" }).click();
+  await page.locator("[data-hour]", { hasText: "Dusk" }).click();
   await expect(page.locator("#hero-headline")).toHaveText(HEAD.en.dusk);
   const ms = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--slow").trim());
   expect(parseFloat(ms)).toBeLessThan(1);

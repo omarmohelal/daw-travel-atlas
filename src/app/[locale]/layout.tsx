@@ -4,13 +4,21 @@ import { Masthead } from "@/components/Masthead";
 import { LOCALES, isLocale, type Locale } from "@/content/types";
 import { ui } from "@/content/ui";
 import { colophonPath, fieldbookPath } from "@/lib/paths";
+import { DESIGN } from "@/lib/design";
 import { siteUrl } from "@/lib/meta";
 import { fontVariables } from "../fonts";
 import "../globals.css";
+import "../hours.css";
+
+// When both art directions are published side by side (scripts/build-both.mjs), the footer links to the other one.
+const BASE = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
+const OTHER_DESIGN = process.env.NEXT_PUBLIC_COMPARE
+  ? { href: DESIGN === "hours" ? BASE.replace(/\/hours$/, "") : `${BASE}/hours`, en: "See the other design", ar: "شاهد التصميم الآخر" }
+  : null;
 
 export const generateStaticParams = () => LOCALES.map((locale) => ({ locale }));
 
-export const viewport: Viewport = { themeColor: "#1a1412", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: DESIGN === "hours" ? "#ff5b3a" : "#1a1412", width: "device-width", initialScale: 1 };
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale: raw } = await params;
@@ -36,6 +44,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
       className={fontVariables}
+      data-design={DESIGN}
     >
       <body>
         <a className="skip" href="#main">
@@ -51,6 +60,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             <Link href={`/${locale}`}>{t.navAtlas}</Link>
             <Link href={fieldbookPath(locale)}>{t.navFieldbook}</Link>
             <Link href={colophonPath(locale)}>{t.navColophon}</Link>
+            {OTHER_DESIGN && <a href={`${OTHER_DESIGN.href}/${locale}/`}>{OTHER_DESIGN[locale]}</a>}
           </nav>
         </footer>
       </body>

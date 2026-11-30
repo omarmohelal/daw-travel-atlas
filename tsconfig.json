@@ -19,6 +19,7 @@
       }
     ],
     "paths": {
+      "daw-display-fonts": ["./src/app/fonts-cinema.ts"],
       "@/*": ["./src/*"]
     }
   },

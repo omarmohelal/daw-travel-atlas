@@ -25,7 +25,7 @@ export function HourDock({ times, time, legend, onSelect }: Props) {
       <legend className="sr-only">{legend}</legend>
       <span className="dock__bead" aria-hidden="true" />
       {times.map((x) => (
-        <label key={x.id} className="dock__hour" data-on={x.id === time || undefined}>
+        <label key={x.id} className="dock__hour" data-hour={x.id} data-on={x.id === time || undefined}>
           <input
             type="radio"
             className="sr-only"

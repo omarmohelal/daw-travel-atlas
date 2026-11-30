@@ -1,0 +1,528 @@
+/* DAW, Three Hours.
+   The second art direction of the same atlas, built when NEXT_PUBLIC_DESIGN=hours. Every rule is scoped to
+   html[data-design="hours"], so the Cinema build is untouched. The page is one flat colour per hour (coral at
+   dawn, cobalt in the afternoon, indigo at dusk), the type is a condensed heavy grotesque, and the opening
+   shows the city's three photographs side by side. Phone first; the wide layout starts at 900px. */
+
+/* ---------- Tokens ---------- */
+html[data-design="hours"],
+html[data-design="hours"] [data-time="dawn"],
+html[data-design="hours"] body:has(.theme[data-time="dawn"]) {
+  color-scheme: light;
+  --surface-0: #ff5b3a;
+  --surface-1: #fff1e6;
+  --surface-2: #ff7d61;
+  --ink-0: #2a0e07;
+  --ink-1: #33110a;
+  --ink-2: #3a140a;
+  --line: rgb(42 14 7 / 0.28);
+  --edge: rgb(42 14 7 / 0.62);
+  --on-photo: #fff1e6;
+  --scrim: rgb(42 14 7 / 0.66);
+  --stage: #2a0e07;
+  --warm: #4f1205;
+  --big: #fff1e6;
+  --h-accent: #2a0e07;
+  --h-on-accent: #fff1e6;
+  --h-detail: #4f1205;
+  --solid: #2a0e07;
+  --on-solid: #fff1e6;
+}
+html[data-design="hours"] [data-time="afternoon"],
+html[data-design="hours"] body:has(.theme[data-time="afternoon"]) {
+  color-scheme: dark;
+  --surface-0: #1546e0;
+  --surface-1: #0e36b8;
+  --surface-2: #0b2c99;
+  --ink-0: #ffffff;
+  --ink-1: #e6ecff;
+  --ink-2: #cdd7ff;
+  --line: rgb(255 255 255 / 0.28);
+  --edge: rgb(255 255 255 / 0.66);
+  --on-photo: #ffffff;
+  --scrim: rgb(8 24 80 / 0.7);
+  --stage: #0b1f66;
+  --warm: #ffd43b;
+  --big: #ffd43b;
+  --h-accent: #ffd43b;
+  --h-on-accent: #0b1f66;
+  --h-detail: #ffd43b;
+  --solid: #ffd43b;
+  --on-solid: #0b1f66;
+}
+html[data-design="hours"] [data-time="dusk"],
+html[data-design="hours"] body:has(.theme[data-time="dusk"]) {
+  color-scheme: dark;
+  --surface-0: #1e0f3c;
+  --surface-1: #2b1754;
+  --surface-2: #38206c;
+  --ink-0: #ffe3c7;
+  --ink-1: #f3d2b4;
+  --ink-2: #d9b9a6;
+  --line: rgb(255 227 199 / 0.24);
+  --edge: rgb(255 227 199 / 0.62);
+  --on-photo: #ffe3c7;
+  --scrim: rgb(20 8 44 / 0.7);
+  --stage: #140a2a;
+  --warm: #ff7a2f;
+  --big: #ff7a2f;
+  --h-accent: #ff7a2f;
+  --h-on-accent: #1e0f3c;
+  --h-detail: #ff7a2f;
+  --solid: #ff7a2f;
+  --on-solid: #1e0f3c;
+}
+/* The city accents of the Cinema build are tuned for dark pages; here the hour owns the accent. */
+html[data-design="hours"],
+html[data-design="hours"] body,
+html[data-design="hours"] [data-time],
+html[data-design="hours"] [data-city] {
+  --accent: var(--h-accent);
+  --on-accent: var(--h-on-accent);
+  --detail: var(--h-detail);
+}
+html[data-design="hours"] {
+  --r-sm: 4px;
+  --r-md: 6px;
+}
+html[data-design="hours"] body {
+  transition: background-color var(--slow) var(--ease), color var(--slow) var(--ease);
+}
+
+/* ---------- Type ---------- */
+html[data-design="hours"] :is(h1, h2, h3) {
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 78%;
+  letter-spacing: -0.015em;
+}
+html[data-design="hours"] :is(h1, h2, h3):lang(ar) {
+  font-weight: 400;
+  font-stretch: normal;
+  letter-spacing: 0;
+}
+
+/* ---------- Masthead: flat, on the page colour ---------- */
+html[data-design="hours"] body:has(.atlas) .masthead {
+  position: relative;
+  pointer-events: auto;
+}
+html[data-design="hours"] .masthead .glass::before {
+  content: none;
+}
+html[data-design="hours"] .masthead__home,
+html[data-design="hours"] .masthead__nav {
+  padding-inline: 0;
+}
+html[data-design="hours"] .lockup {
+  font-size: 1.75rem;
+  gap: 0.35em;
+}
+html[data-design="hours"] .lockup__en {
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 75%;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+html[data-design="hours"] .lockup__ar {
+  font-weight: 400;
+}
+html[data-design="hours"] .nav-link {
+  font-weight: 600;
+}
+html[data-design="hours"] .nav-link:not([aria-current]) {
+  color: var(--ink-0);
+}
+html[data-design="hours"] .nav-link:hover {
+  background: color-mix(in oklab, var(--ink-0) 12%, transparent);
+}
+html[data-design="hours"] .btn--primary {
+  box-shadow: none;
+}
+html[data-design="hours"] .btn--primary:hover {
+  box-shadow: none;
+}
+
+/* ---------- Opening ---------- */
+html[data-design="hours"] .th-stage {
+  display: grid;
+  gap: 0;
+  padding: 0 var(--gutter) var(--s-6);
+}
+html[data-design="hours"] .th-slats {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  block-size: min(46svh, 28rem);
+  min-block-size: 19rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+html[data-design="hours"] .th-slat {
+  position: relative;
+  flex: 1 1 0;
+  min-block-size: 56px;
+  min-inline-size: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: flex-grow min(var(--slow), 560ms) cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+html[data-design="hours"] .th-slat[data-on] {
+  flex-grow: 6;
+  cursor: default;
+}
+html[data-design="hours"] .th-slat:has(:focus-visible) {
+  outline: 3px solid var(--ink-0);
+  outline-offset: 3px;
+}
+/* The photograph keeps the size of the open strip and is only clipped by a closed one, so it is not
+   re-fitted on every frame while the strips change. */
+html[data-design="hours"] .th-slat img {
+  position: absolute;
+  inset: 50% 0 auto;
+  translate: 0 -50%;
+  inline-size: 100%;
+  block-size: max(100%, calc((min(46svh, 28rem) - 12px) * 0.75));
+  object-fit: cover;
+  object-position: var(--pd, 50% 50%);
+  transition: scale var(--base) var(--ease);
+}
+html[data-design="hours"] .th-slat:not([data-on]):active img {
+  scale: 1.02;
+}
+html[data-design="hours"] .th-slat__name {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-start: 6px;
+  padding: 0.3em 0.7em;
+  border-radius: 3px;
+  background: var(--surface-0);
+  color: var(--ink-0);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 1.125rem;
+  line-height: 1.15;
+  transition: background-color var(--slow) var(--ease), color var(--slow) var(--ease);
+}
+html[data-design="hours"] .th-slat__name:lang(ar) {
+  font-weight: 400;
+  font-stretch: normal;
+  line-height: 1.5;
+  padding-block: 0.05em;
+}
+@media (hover: hover) {
+  html[data-design="hours"] .th-slat:not([data-on]):hover img {
+    scale: 1.06;
+  }
+}
+
+html[data-design="hours"] .th-lower {
+  position: relative;
+  display: grid;
+  gap: var(--s-5);
+}
+html[data-design="hours"] .th-title {
+  display: grid;
+  margin: 0;
+  font: inherit;
+  letter-spacing: 0;
+  pointer-events: none;
+}
+html[data-design="hours"] .th-title__city {
+  position: relative;
+  z-index: 2;
+  margin-block-start: -0.2em;
+  margin-inline-start: -0.04em;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: clamp(5.25rem, 31vw, 9rem);
+  line-height: 0.8;
+  letter-spacing: -0.025em;
+  color: var(--big);
+  white-space: nowrap;
+  transition: color var(--slow) var(--ease);
+  animation: th-rise min(var(--slow), 520ms) var(--ease) backwards;
+}
+html[data-design="hours"] .th-title__city:lang(ar) {
+  margin-block-start: -0.5em;
+  margin-inline-start: 0;
+  font-weight: 400;
+  font-stretch: normal;
+  font-size: clamp(4rem, 24vw, 7rem);
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+html[data-design="hours"] .th-title__edition {
+  margin-block-start: var(--s-4);
+  font-family: var(--font-body);
+  font-size: var(--t-base);
+  font-weight: 600;
+}
+html[data-design="hours"] .th-title__city:lang(ar) + .th-title__edition {
+  margin-block-start: 0;
+}
+html[data-design="hours"] .th-title__head {
+  margin-block-start: var(--s-1);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-stretch: 90%;
+  font-size: clamp(1.625rem, 6.6vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  animation: th-rise min(var(--slow), 520ms) var(--ease) 90ms backwards;
+}
+html[data-design="hours"] .th-title__head:lang(ar) {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-stretch: normal;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+@keyframes th-rise {
+  from {
+    opacity: 0;
+    translate: 0 0.25em;
+  }
+}
+
+html[data-design="hours"] .th-side {
+  display: grid;
+  gap: var(--s-5);
+}
+html[data-design="hours"] .th-cities ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+html[data-design="hours"] .th-cities a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: clamp(2rem, 9vw, 2.75rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--ink-0);
+  transition: color var(--base) var(--ease);
+}
+html[data-design="hours"] .th-cities a:lang(ar) {
+  font-weight: 400;
+  font-stretch: normal;
+  line-height: 1.3;
+  letter-spacing: 0;
+  /* A stroke fills in the joins of Arabic letters, so the other cities are a lighter fill instead. */
+  color: color-mix(in oklab, var(--ink-0) 58%, var(--surface-0));
+  -webkit-text-stroke-width: 0;
+}
+html[data-design="hours"] .th-cities a:active {
+  opacity: 0.7;
+}
+html[data-design="hours"] .th-cities a:focus-visible {
+  color: var(--ink-0);
+}
+html[data-design="hours"] .th-btn:active {
+  transform: scale(0.97);
+}
+html[data-design="hours"] .nav-link:lang(ar) {
+  font-size: 1rem;
+}
+html[data-design="hours"] .th-cities a[aria-current] {
+  color: var(--ink-0);
+  -webkit-text-stroke-width: 0;
+}
+@media (hover: hover) {
+  html[data-design="hours"] .th-cities a:hover {
+    color: var(--ink-0);
+  }
+}
+html[data-design="hours"] .th-go {
+  display: grid;
+  gap: var(--s-3);
+}
+html[data-design="hours"] .th-stop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--s-2);
+  margin: 0;
+  font-size: var(--t-base);
+}
+html[data-design="hours"] .th-stop span {
+  font-weight: 600;
+}
+html[data-design="hours"] .th-btn {
+  justify-content: center;
+  min-block-size: 60px;
+  padding-inline: 2.25rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1875rem;
+  transition: background-color var(--slow) var(--ease), color var(--slow) var(--ease), transform var(--base) var(--ease);
+}
+html[data-design="hours"] .th-btn:lang(ar) {
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+html[data-design="hours"] .th-credit {
+  font-size: var(--t-sm);
+  color: var(--ink-1);
+}
+html[data-design="hours"] .th-credit summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-block-size: 44px;
+  cursor: pointer;
+  list-style: none;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+html[data-design="hours"] .th-credit summary::-webkit-details-marker {
+  display: none;
+}
+html[data-design="hours"] .th-credit p {
+  display: grid;
+  gap: var(--s-2);
+  max-inline-size: 46ch;
+  margin: 0;
+  padding-block-end: var(--s-2);
+  line-height: 1.5;
+}
+html[data-design="hours"] .th-credit a {
+  justify-self: start;
+  color: var(--ink-0);
+}
+
+@media (min-width: 900px) {
+  html[data-design="hours"] .th-stage {
+    grid-template-rows: minmax(17rem, 1fr) auto;
+    min-block-size: calc(100svh - 5.25rem);
+    padding-block-end: var(--s-5);
+  }
+  html[data-design="hours"] .th-slats {
+    flex-direction: row;
+    gap: 8px;
+    block-size: auto;
+    min-block-size: 0;
+  }
+  html[data-design="hours"] .th-slat {
+    min-block-size: 0;
+    min-inline-size: 3.5rem;
+  }
+  html[data-design="hours"] .th-slat[data-on] {
+    flex-grow: 9;
+  }
+  html[data-design="hours"] .th-slat img {
+    inset: 0 auto 0 50%;
+    translate: -50% 0;
+    block-size: 100%;
+    inline-size: max(100%, calc((100vw - 2 * var(--gutter) - 16px) * 0.82));
+  }
+  html[data-design="hours"] .th-slat__name {
+    inset-block-start: 16px;
+    inset-inline-start: 16px;
+    padding: 0.4em 0.65em;
+    font-size: 1.625rem;
+  }
+  /* A sliver is too narrow for a Latin word, so the name stands on its side, centred. */
+  html[data-design="hours"] .th-slat:not([data-on]) .th-slat__name:lang(en) {
+    inset: 16px auto auto 50%;
+    translate: -50% 0;
+    writing-mode: vertical-rl;
+    padding: 0.65em 0.4em;
+  }
+  html[data-design="hours"] .th-slat:not([data-on]) .th-slat__name:lang(ar) {
+    inset-inline: 6px;
+    padding-inline: 0;
+    font-size: 1.375rem;
+    text-align: center;
+  }
+  html[data-design="hours"] .th-lower {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--s-3) var(--s-7);
+  }
+  html[data-design="hours"] .th-title {
+    align-self: stretch;
+    grid-template-rows: auto 1fr auto auto;
+  }
+  html[data-design="hours"] .th-title__city {
+    margin-block-start: -0.4em;
+    font-size: clamp(8rem, 16.4vw, 16rem);
+  }
+  html[data-design="hours"] .th-title__edition {
+    align-self: end;
+  }
+  html[data-design="hours"] .th-title__city:lang(ar) {
+    font-size: clamp(6rem, 11.5vw, 11.5rem);
+  }
+  html[data-design="hours"] .th-title__head {
+    font-size: clamp(1.75rem, 3.05vw, 2.75rem);
+    max-inline-size: 22ch;
+  }
+  html[data-design="hours"] .th-side {
+    justify-items: end;
+    gap: var(--s-4);
+    padding-block-start: var(--s-4);
+  }
+  html[data-design="hours"] .th-cities ul {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+  }
+  html[data-design="hours"] .th-cities a {
+    min-block-size: 0;
+    font-size: clamp(2.5rem, 3.9vw, 3.75rem);
+    -webkit-text-stroke-width: 2px;
+  }
+  html[data-design="hours"] .th-go {
+    grid-auto-flow: column;
+    align-items: center;
+    gap: var(--s-6);
+  }
+  html[data-design="hours"] .th-stop {
+    display: grid;
+    gap: 2px;
+    text-align: end;
+  }
+  html[data-design="hours"] .th-stop bdi {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  html[data-design="hours"] .th-btn {
+    min-block-size: 68px;
+    font-size: 1.375rem;
+  }
+  html[data-design="hours"] .th-credit {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- Other pages ---------- */
+/* Dawn is a light page: the generated street map is drawn dark-on-light there. */
+html[data-design="hours"] body:has(.theme[data-time="dawn"]) .map__canvas {
+  background: var(--surface-1);
+}
+html[data-design="hours"] body:has(.theme[data-time="dawn"]) .map__tiles {
+  mix-blend-mode: multiply;
+  opacity: 0.8;
+  filter: grayscale(1) contrast(1.05);
+}
+/* Cards that are not chosen still need an edge against the page colour. */
+html[data-design="hours"] .stop:not([data-selected]) .stop__card {
+  background: color-mix(in oklab, var(--surface-1) 30%, var(--surface-0));
+}

@@ -13,7 +13,7 @@ import { SunIcon } from "./Icons";
 import { Photo } from "./Photo";
 
 /** Art direction per photograph: the object-position of the landscape crop (`d`) and of the phone crop (`m`). */
-const CROP: Record<EditionKey, { d: string; m: string }> = {
+export const CROP: Record<EditionKey, { d: string; m: string }> = {
   "istanbul-dawn": { d: "50% 62%", m: "88% 70%" },
   "istanbul-afternoon": { d: "50% 40%", m: "28% 50%" },
   "istanbul-dusk": { d: "50% 52%", m: "58% 50%" },
@@ -178,7 +178,7 @@ export function Atlas({ locale, view, children }: { locale: Locale; view: AtlasV
         </div>
 
         <div className="stage__hero">
-          <nav className="cities glass" aria-label={t.chooseCity}>
+          <nav className="cities glass" data-cities="" aria-label={t.chooseCity}>
             <ul>
               {view.cities.map((c) => (
                 <li key={c.id}>
@@ -246,7 +246,7 @@ export function Atlas({ locale, view, children }: { locale: Locale; view: AtlasV
               </li>
             ))}
           </ol>
-          <Link className="btn btn--primary route-card__go" href={routePath(locale, city, time)}>
+          <Link className="btn btn--primary route-card__go" data-go="" href={routePath(locale, city, time)}>
             {t.explore}
           </Link>
           <details className="credit">

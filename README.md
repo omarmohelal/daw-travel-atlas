@@ -12,6 +12,21 @@ Arabic are written and art-directed as two editions of the same atlas, not as a 
 |---|---|---|
 | ![](docs/screenshots/02-hero-phone-ar.jpg) | ![](docs/screenshots/03-route-detail.jpg) | ![](docs/screenshots/04-fieldbook.jpg) |
 
+## Two art directions
+
+The same content and behaviour are built twice, so the two looks can be compared live:
+
+- **Cinema** (default): https://omarmohelal.github.io/daw-travel-atlas/
+- **Three Hours**: https://omarmohelal.github.io/daw-travel-atlas/hours/ . The city’s three photographs stand side by
+  side, the chosen hour is wide, and the page takes a flat colour per hour (coral, cobalt, indigo).
+
+| Three Hours, desktop | Three Hours, Arabic phone |
+|---|---|
+| ![](docs/screenshots/05-hours-desktop-en.jpg) | ![](docs/screenshots/06-hours-phone-ar.jpg) |
+
+`NEXT_PUBLIC_DESIGN=hours` picks the second one at build time (`src/lib/design.ts`); `npm run build:both` writes
+both into one export, with the second under `/hours/`. Its styles are scoped in `src/app/hours.css`.
+
 ## How it works
 
 - **The photograph is the first screen.** Controls float on it as glass: city chips with a live

@@ -177,7 +177,7 @@ body {
   letter-spacing: 0;
 }
 html:lang(ar) body {
-  line-height: 1.85;
+  line-height: 1.7;
 }
 :lang(en),
 :lang(tr) {
@@ -659,7 +659,7 @@ body:has(.atlas) .masthead > * {
 }
 /* The new photograph opens as a circle of light from the control that was used. */
 .stage__layer[data-state="in"] {
-  animation: stage-open 1150ms var(--ease) both;
+  animation: stage-open 760ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
 }
 @keyframes stage-open {
   from {
@@ -756,6 +756,16 @@ body:has(.atlas) .masthead > * {
 .city[aria-current] {
   background: rgb(255 255 255 / 0.16);
 }
+/* With room to spare, every city shows its name, not only the chosen one. */
+@media (min-width: 1180px) {
+  .city {
+    gap: 0.55rem;
+    padding-inline-end: 1rem;
+  }
+  .city .city__name {
+    grid-template-columns: 1fr;
+  }
+}
 .city[aria-current] .city__name,
 .city:hover .city__name,
 .city:focus-visible .city__name {
@@ -787,7 +797,7 @@ body:has(.atlas) .masthead > * {
 }
 .title > *,
 .title h1 > * {
-  animation: rise 900ms var(--ease) backwards;
+  animation: rise 560ms var(--ease) backwards;
 }
 .title h1 > :nth-child(1) {
   animation-delay: 70ms;
@@ -798,13 +808,11 @@ body:has(.atlas) .masthead > * {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(26px);
-    filter: blur(8px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: blur(0);
   }
 }
 .title__edition {
@@ -894,7 +902,7 @@ body:has(.atlas) .masthead > * {
   background: rgb(255 255 255 / 0.94);
   box-shadow: 0 8px 22px -8px rgb(0 0 0 / 0.55), 0 0 34px -6px var(--warm);
   transform: translateX(calc(var(--at, 0) * 100% * var(--dir)));
-  transition: transform 620ms var(--spring), box-shadow var(--slow) var(--ease);
+  transition: transform 520ms cubic-bezier(0.34, 1.25, 0.64, 1), box-shadow var(--slow) var(--ease);
 }
 .dock__hour {
   position: relative;
@@ -969,7 +977,7 @@ body:has(.atlas) .masthead > * {
   border-radius: 22px;
   background: rgb(255 255 255 / 0.07);
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
-  animation: rise 800ms var(--ease) backwards;
+  animation: rise 560ms var(--ease) backwards;
   animation-delay: calc(var(--i) * 70ms + 120ms);
 }
 .route-card__pic {
@@ -1306,7 +1314,7 @@ body:has(.atlas) .masthead > * {
   line-height: 1.6;
 }
 :lang(ar) .story {
-  line-height: 1.95;
+  line-height: 1.78;
 }
 .story p {
   max-inline-size: var(--measure);

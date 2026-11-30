@@ -2,7 +2,14 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Pin the project root so a lockfile in a parent folder is never picked up by mistake.
-  turbopack: { root: __dirname },
+  // The display faces belong to the art direction (NEXT_PUBLIC_DESIGN): the alias keeps the other set out of
+  // the bundle, so only the faces in use are preloaded. tsconfig maps the same name to the Cinema file for types.
+  turbopack: {
+    root: __dirname,
+    resolveAlias: {
+      "daw-display-fonts": process.env.NEXT_PUBLIC_DESIGN === "hours" ? "./src/app/fonts-hours.ts" : "./src/app/fonts-cinema.ts",
+    },
+  },
   // The whole site is a static export: `next build` writes plain files to out/, which any file host can serve.
   output: "export",
   // /en/cairo/dusk/ is written as en/cairo/dusk/index.html. GitHub Pages needs that shape, because

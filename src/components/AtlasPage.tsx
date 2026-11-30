@@ -4,10 +4,14 @@ import type { CityId, EditionKey, Locale, TimeId } from "@/content/types";
 import { editionTitle } from "@/lib/meta";
 import { asset, atlasPath } from "@/lib/paths";
 import { atlasView, photoView } from "@/lib/view";
-import { Atlas } from "./Atlas";
+import { DESIGN } from "@/lib/design";
+import { Atlas as AtlasCinema } from "./Atlas";
+import { AtlasHours } from "./AtlasHours";
 import { EditionIndex } from "./EditionIndex";
 
 /** Shared by the home page (Istanbul at dawn) and every /[city]/[time] address. */
+const Atlas = DESIGN === "hours" ? AtlasHours : AtlasCinema;
+
 export function AtlasPage({ locale }: { locale: Locale }) {
   const view = atlasView(locale);
   return (
@@ -48,7 +52,7 @@ export function HeroPreload({ city, time }: { city: CityId; time: TimeId }) {
         rel="preload"
         as="image"
         type="image/avif"
-        media="(max-width: 699px)"
+        media={DESIGN === "hours" ? "not all" : "(max-width: 699px)"}
         imageSrcSet={tall.widths.map((w) => `${asset(`/photos/${id}-tall-${w}.avif`)} ${w}w`).join(", ")}
         imageSizes="100vw"
         fetchPriority="high"
@@ -57,9 +61,9 @@ export function HeroPreload({ city, time }: { city: CityId; time: TimeId }) {
         rel="preload"
         as="image"
         type="image/avif"
-        media="(min-width: 700px)"
+        media={DESIGN === "hours" ? undefined : "(min-width: 700px)"}
         imageSrcSet={wide.widths.map((w) => `${asset(`/photos/${id}-wide-${w}.avif`)} ${w}w`).join(", ")}
-        imageSizes="100vw"
+        imageSizes={DESIGN === "hours" ? "(min-width: 900px) 80vw, 100vw" : "100vw"}
         fetchPriority="high"
       />
     </>

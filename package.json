@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:both": "node scripts/build-both.mjs",
     "postbuild": "node scripts/postexport.mjs",
     "start": "node scripts/serve-out.mjs",
     "lint": "eslint",
