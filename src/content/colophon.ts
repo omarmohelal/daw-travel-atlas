@@ -87,3 +87,21 @@ export const colophon: Record<Locale, Colophon> = {
     ],
   },
 };
+
+/** Shown only in the Light Table art direction: how that direction was arrived at. */
+export const tableStudy = {
+  en: {
+    title: "How the Light Table direction was made",
+    body: [
+      "This fifth direction started from eleven studied references: template previews and live travel sites, each opened, scrolled and operated before anything was drawn. Three openings were then built with the real photographs and copy, a cinematic one, a magazine one and a gallery, and compared in the browser at desktop and phone sizes.",
+      "The gallery won because it shows the idea of the atlas at a glance: three cities down, three hours across, nine photographs on one table. Pick any slide and the featured photograph, the headline and the route follow. Nothing was copied from the references. They supplied proportions, rhythm and a standard of finish.",
+    ],
+  },
+  ar: {
+    title: "كيف صُنع تصميم طاولة الضوء",
+    body: [
+      "بدأ هذا التصميم الخامس من أحد عشر مرجعًا مدروسًا: قوالب ومواقع سفر حيّة، فُتح كل منها وجُرّب قبل رسم أي شيء. ثم بُنيت ثلاث افتتاحيات بالصور والنصوص الحقيقية، واحدة سينمائية وواحدة كمجلة وواحدة كمعرض، وقورنت في المتصفح على الشاشة الكبيرة والهاتف.",
+      "فاز المعرض لأنه يُظهر فكرة الأطلس في نظرة واحدة: ثلاث مدن في الصفوف، وثلاث ساعات في الأعمدة، وتسع صور على طاولة واحدة. اختر أي صورة فتتبعها الصورة الكبيرة والعنوان والمسار. لم يُنسخ شيء من المراجع، وإنما أُخذت منها النِّسب والإيقاع ومستوى الإتقان.",
+    ],
+  },
+} as const;

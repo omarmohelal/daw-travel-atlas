@@ -17,6 +17,9 @@ const eslintConfig = defineConfig([
     "photo-src/**",
     "test-results/**",
     "playwright-report/**",
+    // The bundled design skill and per-design export folders are not app code.
+    "skills/**",
+    ".out-*/**",
   ]),
 ]);
 

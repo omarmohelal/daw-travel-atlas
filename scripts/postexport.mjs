@@ -10,7 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const out = path.resolve("out");
+const out = path.resolve(process.env.DAW_EXPORT_DIR || "out");
 if (!fs.existsSync(out)) process.exit(0);
 
 let moved = 0;

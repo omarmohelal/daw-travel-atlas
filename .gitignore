@@ -19,6 +19,7 @@
 /.out-hours/
 /.out-guide/
 /.out-horizon/
+/.out-table/
 
 # production
 /build
@@ -56,3 +57,4 @@ next-env.d.ts
 
 # scratch design attempts and local tooling output
 /mockups/_foundation/
+/.out-cinema/

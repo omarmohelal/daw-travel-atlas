@@ -12,9 +12,9 @@ Arabic are written and art-directed as two editions of the same atlas, not as a 
 |---|---|---|
 | ![](docs/screenshots/02-hero-phone-ar.jpg) | ![](docs/screenshots/03-route-detail.jpg) | ![](docs/screenshots/04-fieldbook.jpg) |
 
-## Four art directions
+## Five art directions
 
-The same content and behaviour are built four times, so the looks can be compared live:
+The same content and behaviour are built five times, so the looks can be compared live:
 
 - **Cinema** (default): https://omarmohelal.github.io/daw-travel-atlas/
 - **Three Hours**: https://omarmohelal.github.io/daw-travel-atlas/hours/ . Three rows: the city’s three photographs
@@ -27,6 +27,12 @@ The same content and behaviour are built four times, so the looks can be compare
   viewfinder frame, with the city’s name across it in giant hairline letters that drift apart as the page scrolls.
   Frosted pills for the destination and the hour, a black button with its arrow in a white box, and the stops of
   the route on a line in a frosted panel.
+- **Light Table**: https://omarmohelal.github.io/daw-travel-atlas/table/ . Written from nothing, with a stylesheet of
+  its own (`src/app/table.css`). One featured photograph beside a table of all nine editions, three cities down and
+  three hours across. Pick a slide, a city or an hour and the photograph, the headline and the route follow. The page
+  takes the colour of the hour, the stops can be saved on the first page, and on a phone the navigation is a dock at
+  the foot of the screen. It was designed from studied references with the `reference-driven-web-design` skill in
+  `skills/` (see its `examples/daw-case-study.md`).
 
 | Three Hours, desktop | Three Hours, Arabic phone |
 |---|---|
@@ -40,8 +46,17 @@ The same content and behaviour are built four times, so the looks can be compare
 |---|---|
 | ![](docs/screenshots/09-horizon-desktop-en.jpg) | ![](docs/screenshots/10-horizon-phone-ar.jpg) |
 
-`NEXT_PUBLIC_DESIGN=hours`, `guide` or `horizon` picks the direction at build time (`src/lib/design.ts`); `npm run build:both`
-writes all four into one export, with the other three under `/hours/`, `/guide/` and `/horizon/`. Their styles are
+| Light Table, desktop | Light Table, Arabic phone |
+|---|---|
+| ![](docs/screenshots/11-table-desktop-en.jpg) | ![](docs/screenshots/12-table-phone-ar.jpg) |
+
+| Light Table, route | Light Table, fieldbook |
+|---|---|
+| ![](docs/screenshots/13-table-route.jpg) | ![](docs/screenshots/14-table-fieldbook.jpg) |
+
+`NEXT_PUBLIC_DESIGN=hours`, `guide`, `horizon` or `table` picks the direction at build time (`src/lib/design.ts`); `npm run build:both`
+writes all five into one export, with the other four under `/hours/`, `/guide/`, `/horizon/` and `/table/`
+(`node scripts/build-one.mjs table` rebuilds one of them inside an existing export). Their styles are
 scoped in `src/app/hours.css`, `src/app/guide.css` and `src/app/horizon.css`.
 
 ## How it works

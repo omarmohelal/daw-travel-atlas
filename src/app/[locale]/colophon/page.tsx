@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cities, editions, timeNames } from "@/content/atlas";
-import { colophon } from "@/content/colophon";
+import { colophon, tableStudy } from "@/content/colophon";
+import { DESIGN } from "@/lib/design";
 import { CITIES, TIMES, isLocale, type EditionKey } from "@/content/types";
 import { ui } from "@/content/ui";
 import { asset } from "@/lib/paths";
@@ -26,6 +27,9 @@ export default async function ColophonPage({
   if (!isLocale(locale)) notFound();
   const t = ui[locale];
   const c = colophon[locale];
+  // Light Table adds its own chapter to the case study and shows its own screens.
+  const table = DESIGN === "table";
+  const study = table ? [...c.caseStudy, tableStudy[locale]] : c.caseStudy;
   const keys = CITIES.flatMap((city) =>
     TIMES.map((time) => `${city}-${time}` as EditionKey),
   );
@@ -62,7 +66,7 @@ export default async function ColophonPage({
           </h2>
           <div className="colophon__body">
             <div className="prose">
-              {c.caseStudy.map((b) => (
+              {study.map((b) => (
                 <div key={b.title} className="prose">
                   <h3>{b.title}</h3>
                   {b.body.map((p) => (
@@ -75,7 +79,7 @@ export default async function ColophonPage({
               <figure>
                 {/* eslint-disable-next-line @next/next/no-img-element -- real screenshot of this build, fixed size */}
                 <img
-                  src={asset("/case/hero-desktop-en.webp")}
+                  src={asset(table ? "/case/table-desktop-en.webp" : "/case/hero-desktop-en.webp")}
                   alt={c.shots.desktop}
                   width={1440}
                   height={900}
@@ -87,7 +91,7 @@ export default async function ColophonPage({
               <figure>
                 {/* eslint-disable-next-line @next/next/no-img-element -- real screenshot of this build, fixed size */}
                 <img
-                  src={asset("/case/hero-phone-ar.webp")}
+                  src={asset(table ? "/case/table-phone-ar.webp" : "/case/hero-phone-ar.webp")}
                   alt={c.shots.phone}
                   width={390}
                   height={844}

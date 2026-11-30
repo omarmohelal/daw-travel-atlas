@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { NotFoundView } from "@/components/NotFoundView";
 import { fontVariables } from "./fonts";
-import "./globals.css";
+import "daw-styles";
 
 export const metadata: Metadata = { title: "404 · DAW ضَوّ" };
 
