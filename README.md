@@ -8,7 +8,7 @@ Arabic are written and art-directed as two editions of the same atlas, not as a 
 
 ![The opening on desktop: Istanbul at dusk, glass controls over the photograph](docs/screenshots/01-hero-desktop-en.jpg)
 
-| Arabic, phone | Route: map, list and the stop up close | Fieldbook |
+| Phone | Route: map, list and the stop up close | Fieldbook |
 |---|---|---|
 | ![](docs/screenshots/02-hero-phone-ar.jpg) | ![](docs/screenshots/03-route-detail.jpg) | ![](docs/screenshots/04-fieldbook.jpg) |
 
@@ -17,8 +17,9 @@ Arabic are written and art-directed as two editions of the same atlas, not as a 
 The same content and behaviour are built twice, so the two looks can be compared live:
 
 - **Cinema** (default): https://omarmohelal.github.io/daw-travel-atlas/
-- **Three Hours**: https://omarmohelal.github.io/daw-travel-atlas/hours/ . The city’s three photographs stand side by
-  side, the chosen hour is wide, and the page takes a flat colour per hour (coral, cobalt, indigo).
+- **Three Hours**: https://omarmohelal.github.io/daw-travel-atlas/hours/ . Three rows: the city’s three photographs
+  side by side (the chosen hour is wide), the three city names as poster words, then the edition and the
+  way in. The page takes a flat colour per hour (coral, cobalt, indigo).
 
 | Three Hours, desktop | Three Hours, Arabic phone |
 |---|---|
@@ -29,8 +30,9 @@ both into one export, with the second under `/hours/`. Its styles are scoped in 
 
 ## How it works
 
-- **The photograph is the first screen.** Controls float on it as glass: city chips with a live
-  thumbnail of each city at the current hour, an hour dock, and the route card.
+- **The photograph is the first screen.** Two groups sit on it: the city name, headline and the way into
+  the route at the reading start, and one glass panel at the reading end that holds both choices, city
+  (a live thumbnail of each at the current hour) and hour.
 - **The hour dock.** Three native radio buttons; a white bead travels to the chosen hour, and the new
   photograph opens as a circle of light from the control that was used (an instant swap when reduced
   motion is on). In Arabic the dock is mirrored so dawn sits at the reading start.

@@ -60,46 +60,43 @@ export function AtlasHours({ locale, view, children }: { locale: Locale; view: A
           })}
         </fieldset>
 
+        {/* Three rows, one job each: the hours (above), the cities, then this edition and the way in. */}
+        <nav className="th-cities" data-cities="" aria-label={t.chooseCity}>
+          <ul>
+            {view.cities.map((c) => (
+              <li key={c.id}>
+                <a
+                  href={withBase(atlasPath(locale, c.id, time))}
+                  aria-current={c.id === city ? "page" : undefined}
+                  onClick={(e) => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                    e.preventDefault();
+                    go(c.id, time);
+                  }}
+                >
+                  {c.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <div className="th-lower">
           <h1 id="hero-title" className="th-title">
-            <span className="th-title__city" key={city}>
-              {cityInfo.name}
-            </span>
             <span className="th-title__edition">{t.edition(timeName)}</span>
             <span className="th-title__head" id="hero-headline" key={key}>
               {edition.headline}
             </span>
           </h1>
 
-          <div className="th-side">
-            <nav className="th-cities" data-cities="" aria-label={t.chooseCity}>
-              <ul>
-                {view.cities.map((c) => (
-                  <li key={c.id}>
-                    <a
-                      href={withBase(atlasPath(locale, c.id, time))}
-                      aria-current={c.id === city ? "page" : undefined}
-                      onClick={(e) => {
-                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                        e.preventDefault();
-                        go(c.id, time);
-                      }}
-                    >
-                      {c.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <div className="th-go">
-              <p className="th-stop">
-                <span>{t.firstStop}</span>
-                <bdi>{edition.stops[0]?.name}</bdi>
-              </p>
-              <Link className="btn btn--primary th-btn" data-go="" href={routePath(locale, city, time)}>
-                {t.explore}
-              </Link>
-            </div>
+          <div className="th-go">
+            <p className="th-stop">
+              <span>{t.firstStop}</span>
+              <bdi>{edition.stops[0]?.name}</bdi>
+            </p>
+            <Link className="btn btn--primary th-btn" data-go="" href={routePath(locale, city, time)}>
+              {t.explore}
+            </Link>
           </div>
 
           <details className="th-credit">

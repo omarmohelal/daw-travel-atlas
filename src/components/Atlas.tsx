@@ -178,92 +178,82 @@ export function Atlas({ locale, view, children }: { locale: Locale; view: AtlasV
         </div>
 
         <div className="stage__hero">
-          <nav className="cities glass" data-cities="" aria-label={t.chooseCity}>
-            <ul>
-              {view.cities.map((c) => (
-                <li key={c.id}>
-                  <a
-                    className="city"
-                    href={withBase(atlasPath(locale, c.id, time))}
-                    aria-current={c.id === city ? "page" : undefined}
-                    onClick={(e) => {
-                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                      e.preventDefault();
-                      select(c.id, time, e.currentTarget);
-                    }}
-                  >
-                    <span className="city__thumb" style={{ backgroundColor: view.editions[`${c.id}-${time}` as EditionKey].photo.wide.color }}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={asset(`/photos/${c.id}-${time}-wide-640.webp`)} alt="" width={96} height={96} decoding="async" />
-                    </span>
-                    <span className="city__name">
-                      <span>{c.name}</span>
-                    </span>
+          <div className="hero-foot">
+            <div className="title" key={visibleKey}>
+              <p className="title__edition">
+                <i aria-hidden="true" />
+                {t.edition(visibleTime)}
+              </p>
+              <h1 id="hero-title">
+                <span className="title__city">{visibleCity.name}</span>
+                <span className="title__head" id="hero-headline">
+                  {visible.headline}
+                </span>
+              </h1>
+            </div>
+
+            {/* One panel holds both choices: where, then when. */}
+            <div className="controls glass">
+              <p className="controls__label" aria-hidden="true">
+                {t.chooseCity}
+              </p>
+              <nav className="cities" data-cities="" aria-label={t.chooseCity}>
+                <ul>
+                  {view.cities.map((c) => (
+                    <li key={c.id}>
+                      <a
+                        className="city"
+                        href={withBase(atlasPath(locale, c.id, time))}
+                        aria-current={c.id === city ? "page" : undefined}
+                        onClick={(e) => {
+                          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                          e.preventDefault();
+                          select(c.id, time, e.currentTarget);
+                        }}
+                      >
+                        <span className="city__thumb" style={{ backgroundColor: view.editions[`${c.id}-${time}` as EditionKey].photo.wide.color }}>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={asset(`/photos/${c.id}-${time}-wide-640.webp`)} alt="" width={160} height={80} decoding="async" />
+                        </span>
+                        <span className="city__name">
+                          <span>{c.name}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              <p className="controls__label" aria-hidden="true">
+                {t.chooseTime}
+              </p>
+              <HourDock times={view.times} time={time} legend={t.chooseTime} onSelect={(next, from) => select(city, next, from)} />
+            </div>
+
+            <div className="hero-cta">
+              <Link className="btn btn--primary" data-go="" href={routePath(locale, city, time)}>
+                {t.explore}
+              </Link>
+              <p className="hero-cta__stop">
+                <span>{t.firstStop}</span>
+                <bdi>{visible.stops[0]?.name}</bdi>
+              </p>
+              <details className="credit">
+                <summary>
+                  {t.photoBy} <bdi>{visible.credit.creator}</bdi>
+                </summary>
+                <p>
+                  <span>{visible.caption}</span>
+                  <a href={visible.credit.licenseUrl} rel="noreferrer">
+                    {t.license} <bdi>{visible.credit.license}</bdi>
                   </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="title" key={visibleKey}>
-            <p className="title__edition">
-              <i aria-hidden="true" />
-              {t.edition(visibleTime)}
-            </p>
-            <h1 id="hero-title">
-              <span className="title__city">{visibleCity.name}</span>
-              <span className="title__head" id="hero-headline">
-                {visible.headline}
-              </span>
-            </h1>
+                  <a href={visible.credit.source} rel="noreferrer">
+                    {t.viewSource}
+                  </a>
+                </p>
+              </details>
+            </div>
           </div>
-
-          <HourDock times={view.times} time={time} legend={t.chooseTime} onSelect={(next, from) => select(city, next, from)} />
-
-          <a className="stage__jump btn btn--primary" href="#route-card">
-            {t.routePreview}
-          </a>
         </div>
-
-        <aside className="route-card glass" id="route-card" aria-labelledby="route-card-title">
-          <h2 id="route-card-title">
-            {t.routePreview}
-            <small>{t.stopsCount(visible.stops.length)}</small>
-          </h2>
-          <ol key={visibleKey}>
-            {visible.stops.map((s, i) => (
-              <li key={s.place} style={{ "--i": i } as React.CSSProperties}>
-                <span className="route-card__pic" style={{ backgroundColor: s.photo?.color }}>
-                  {s.photo && (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={`${s.photo.base}-480.webp`} alt="" width={128} height={128} loading="lazy" decoding="async" />
-                  )}
-                </span>
-                <span className="route-card__n" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <bdi className="route-card__name">{s.name}</bdi>
-              </li>
-            ))}
-          </ol>
-          <Link className="btn btn--primary route-card__go" data-go="" href={routePath(locale, city, time)}>
-            {t.explore}
-          </Link>
-          <details className="credit">
-            <summary>
-              {t.photoBy} <bdi>{visible.credit.creator}</bdi>
-            </summary>
-            <p>
-              <span>{visible.caption}</span>
-              <a href={visible.credit.licenseUrl} rel="noreferrer">
-                {t.license} <bdi>{visible.credit.license}</bdi>
-              </a>
-              <a href={visible.credit.source} rel="noreferrer">
-                {t.viewSource}
-              </a>
-            </p>
-          </details>
-        </aside>
 
         <p className="sr-only" role="status" aria-live="polite">
           {loading ? t.loadingPhoto(timeName) : ""}

@@ -147,14 +147,14 @@ html[data-design="hours"] .btn--primary:hover {
 /* ---------- Opening ---------- */
 html[data-design="hours"] .th-stage {
   display: grid;
-  gap: 0;
+  gap: var(--s-4);
   padding: 0 var(--gutter) var(--s-6);
 }
 html[data-design="hours"] .th-slats {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  block-size: min(46svh, 28rem);
+  block-size: min(42svh, 26rem);
   min-block-size: 19rem;
   margin: 0;
   padding: 0;
@@ -186,7 +186,7 @@ html[data-design="hours"] .th-slat img {
   inset: 50% 0 auto;
   translate: 0 -50%;
   inline-size: 100%;
-  block-size: max(100%, calc((min(46svh, 28rem) - 12px) * 0.75));
+  block-size: max(100%, calc((min(42svh, 26rem) - 12px) * 0.75));
   object-fit: cover;
   object-position: var(--pd, 50% 50%);
   transition: scale var(--base) var(--ease);
@@ -221,54 +221,78 @@ html[data-design="hours"] .th-slat__name:lang(ar) {
   }
 }
 
-html[data-design="hours"] .th-lower {
-  position: relative;
-  display: grid;
-  gap: var(--s-5);
-}
-html[data-design="hours"] .th-title {
-  display: grid;
+/* Three rows under the masthead, one job each: the hours (photographs), the cities (poster words), then
+   this edition and the way into its route. Nothing overlaps. */
+html[data-design="hours"] .th-cities ul {
+  display: flex;
+  align-items: baseline;
+  gap: 0 clamp(0.75rem, 3.6vw, 3.5rem);
   margin: 0;
-  font: inherit;
-  letter-spacing: 0;
-  pointer-events: none;
+  padding: 0;
+  list-style: none;
 }
-html[data-design="hours"] .th-title__city {
-  position: relative;
-  z-index: 2;
-  margin-block-start: -0.2em;
-  margin-inline-start: -0.04em;
+html[data-design="hours"] .th-cities a {
+  display: inline-block;
+  padding-block: 0.06em;
   font-family: var(--font-display);
   font-weight: 800;
   font-stretch: 75%;
-  font-size: clamp(5.25rem, 31vw, 9rem);
-  line-height: 0.8;
-  letter-spacing: -0.025em;
-  color: var(--big);
+  font-size: clamp(2.5rem, 12.6vw, 4.25rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
   white-space: nowrap;
-  transition: color var(--slow) var(--ease);
-  animation: th-rise min(var(--slow), 520ms) var(--ease) backwards;
+  text-decoration: none;
+  color: color-mix(in oklab, var(--ink-0) 70%, var(--surface-0));
+  transition: color var(--base) var(--ease);
 }
-html[data-design="hours"] .th-title__city:lang(ar) {
-  margin-block-start: -0.5em;
-  margin-inline-start: 0;
+html[data-design="hours"] .th-cities a:lang(ar) {
   font-weight: 400;
   font-stretch: normal;
-  font-size: clamp(4rem, 24vw, 7rem);
-  line-height: 1.15;
+  font-size: clamp(2.25rem, 10.6vw, 3.75rem);
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+/* The chosen city takes the hour's light and a rule under it, so colour is not the only sign. */
+html[data-design="hours"] .th-cities a[aria-current] {
+  color: var(--big);
+  text-decoration: underline;
+  text-decoration-thickness: 0.045em;
+  text-underline-offset: 0.12em;
+}
+html[data-design="hours"] .th-cities a:lang(ar)[aria-current] {
+  text-underline-offset: 0.3em;
+}
+@media (hover: hover) {
+  html[data-design="hours"] .th-cities a:not([aria-current]):hover {
+    color: var(--ink-0);
+  }
+}
+html[data-design="hours"] .th-cities a:focus-visible {
+  outline: 3px solid var(--ink-0);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+html[data-design="hours"] .th-cities a:active {
+  opacity: 0.7;
+}
+
+html[data-design="hours"] .th-lower {
+  display: grid;
+  gap: var(--s-4);
+}
+html[data-design="hours"] .th-title {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  font: inherit;
   letter-spacing: 0;
 }
 html[data-design="hours"] .th-title__edition {
-  margin-block-start: var(--s-4);
   font-family: var(--font-body);
   font-size: var(--t-base);
   font-weight: 600;
 }
-html[data-design="hours"] .th-title__city:lang(ar) + .th-title__edition {
-  margin-block-start: 0;
-}
 html[data-design="hours"] .th-title__head {
-  margin-block-start: var(--s-1);
   font-family: var(--font-display);
   font-weight: 600;
   font-stretch: 90%;
@@ -276,7 +300,7 @@ html[data-design="hours"] .th-title__head {
   line-height: 1.05;
   letter-spacing: -0.02em;
   text-wrap: balance;
-  animation: th-rise min(var(--slow), 520ms) var(--ease) 90ms backwards;
+  animation: th-rise min(var(--slow), 520ms) var(--ease) backwards;
 }
 html[data-design="hours"] .th-title__head:lang(ar) {
   font-family: var(--font-body);
@@ -289,64 +313,6 @@ html[data-design="hours"] .th-title__head:lang(ar) {
   from {
     opacity: 0;
     translate: 0 0.25em;
-  }
-}
-
-html[data-design="hours"] .th-side {
-  display: grid;
-  gap: var(--s-5);
-}
-html[data-design="hours"] .th-cities ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--s-5);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-html[data-design="hours"] .th-cities a {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 44px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-stretch: 75%;
-  font-size: clamp(2rem, 9vw, 2.75rem);
-  line-height: 1;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--ink-0);
-  transition: color var(--base) var(--ease);
-}
-html[data-design="hours"] .th-cities a:lang(ar) {
-  font-weight: 400;
-  font-stretch: normal;
-  line-height: 1.3;
-  letter-spacing: 0;
-  /* A stroke fills in the joins of Arabic letters, so the other cities are a lighter fill instead. */
-  color: color-mix(in oklab, var(--ink-0) 58%, var(--surface-0));
-  -webkit-text-stroke-width: 0;
-}
-html[data-design="hours"] .th-cities a:active {
-  opacity: 0.7;
-}
-html[data-design="hours"] .th-cities a:focus-visible {
-  color: var(--ink-0);
-}
-html[data-design="hours"] .th-btn:active {
-  transform: scale(0.97);
-}
-html[data-design="hours"] .nav-link:lang(ar) {
-  font-size: 1rem;
-}
-html[data-design="hours"] .th-cities a[aria-current] {
-  color: var(--ink-0);
-  -webkit-text-stroke-width: 0;
-}
-@media (hover: hover) {
-  html[data-design="hours"] .th-cities a:hover {
-    color: var(--ink-0);
   }
 }
 html[data-design="hours"] .th-go {
@@ -376,6 +342,12 @@ html[data-design="hours"] .th-btn {
 html[data-design="hours"] .th-btn:lang(ar) {
   font-family: var(--font-body);
   font-weight: 600;
+}
+html[data-design="hours"] .th-btn:active {
+  transform: scale(0.97);
+}
+html[data-design="hours"] .nav-link:lang(ar) {
+  font-size: 1rem;
 }
 html[data-design="hours"] .th-credit {
   font-size: var(--t-sm);
@@ -409,9 +381,10 @@ html[data-design="hours"] .th-credit a {
 
 @media (min-width: 900px) {
   html[data-design="hours"] .th-stage {
-    grid-template-rows: minmax(17rem, 1fr) auto;
+    grid-template-rows: minmax(16rem, 1fr) auto auto;
+    gap: var(--s-4);
     min-block-size: calc(100svh - 5.25rem);
-    padding-block-end: var(--s-5);
+    padding-block-end: var(--s-4);
   }
   html[data-design="hours"] .th-slats {
     flex-direction: row;
@@ -451,43 +424,21 @@ html[data-design="hours"] .th-credit a {
     font-size: 1.375rem;
     text-align: center;
   }
+  html[data-design="hours"] .th-cities a {
+    font-size: clamp(4.5rem, min(12.2vw, 21svh), 11.5rem);
+    line-height: 0.86;
+  }
+  html[data-design="hours"] .th-cities a:lang(ar) {
+    font-size: clamp(4rem, min(10vw, 17svh), 9.5rem);
+    line-height: 1.3;
+  }
   html[data-design="hours"] .th-lower {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
-    gap: var(--s-3) var(--s-7);
-  }
-  html[data-design="hours"] .th-title {
-    align-self: stretch;
-    grid-template-rows: auto 1fr auto auto;
-  }
-  html[data-design="hours"] .th-title__city {
-    margin-block-start: -0.4em;
-    font-size: clamp(8rem, 16.4vw, 16rem);
-  }
-  html[data-design="hours"] .th-title__edition {
-    align-self: end;
-  }
-  html[data-design="hours"] .th-title__city:lang(ar) {
-    font-size: clamp(6rem, 11.5vw, 11.5rem);
+    gap: 0 var(--s-7);
   }
   html[data-design="hours"] .th-title__head {
     font-size: clamp(1.75rem, 3.05vw, 2.75rem);
-    max-inline-size: 22ch;
-  }
-  html[data-design="hours"] .th-side {
-    justify-items: end;
-    gap: var(--s-4);
-    padding-block-start: var(--s-4);
-  }
-  html[data-design="hours"] .th-cities ul {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0;
-  }
-  html[data-design="hours"] .th-cities a {
-    min-block-size: 0;
-    font-size: clamp(2.5rem, 3.9vw, 3.75rem);
-    -webkit-text-stroke-width: 2px;
   }
   html[data-design="hours"] .th-go {
     grid-auto-flow: column;
