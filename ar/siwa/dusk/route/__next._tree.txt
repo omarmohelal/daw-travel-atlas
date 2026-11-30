@@ -1,0 +1,10 @@
+:HL["/daw-travel-atlas/_next/static/chunks/25502gc7qdh9m.css","style"]
+:HL["/daw-travel-atlas/_next/static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/daw-travel-atlas/_next/static/media/62f37606a5bd6f6f-s.p.0klc_mi0-5f4_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/daw-travel-atlas/_next/static/media/d902bc2bfdd0a4cb-s.p.1g73gv09-xcb6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+5:[["children",{"s":"__PAGE__","h":160}]]
+4:[["children",{"s":"route","h":96,"c":"$Q5"}]]
+3:[["children",{"s":{"n":"time","t":"d","k":"dusk","s":[]},"h":96,"c":"$Q4"}]]
+2:[["children",{"s":{"n":"city","t":"d","k":"siwa","s":["colophon","fieldbook"]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":{"n":"locale","t":"d","k":"ar","s":[]},"h":112,"c":"$Q2"}]]
+0:{"b":"xWclKzg4Y9rYpmIh9ggRr","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
