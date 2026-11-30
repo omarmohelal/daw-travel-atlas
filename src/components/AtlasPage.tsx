@@ -4,26 +4,12 @@ import type { CityId, EditionKey, Locale, TimeId } from "@/content/types";
 import { editionTitle } from "@/lib/meta";
 import { asset, atlasPath } from "@/lib/paths";
 import { atlasView, photoView } from "@/lib/view";
-import { DESIGN, GUIDE_SIZES } from "@/lib/design";
-import { Atlas as AtlasCinema } from "./Atlas";
 import { AtlasDay } from "./AtlasDay";
-import { AtlasGuide } from "./AtlasGuide";
-import { AtlasHorizon } from "./AtlasHorizon";
-import { AtlasHours } from "./AtlasHours";
-import { AtlasTable } from "./AtlasTable";
-import { EditionIndex } from "./EditionIndex";
+
 
 /** Shared by the home page (Istanbul at dawn) and every /[city]/[time] address. */
-const Atlas = { day: AtlasDay, cinema: AtlasCinema, hours: AtlasHours, guide: AtlasGuide, horizon: AtlasHorizon, table: AtlasTable }[DESIGN];
-
 export function AtlasPage({ locale }: { locale: Locale }) {
-  const view = atlasView(locale);
-  return (
-    <Atlas locale={locale} view={view}>
-      {/* The Light Table opening is itself the index of all nine editions. */}
-      {DESIGN === "table" || DESIGN === "day" ? null : <EditionIndex locale={locale} view={view} />}
-    </Atlas>
-  );
+  return <AtlasDay locale={locale} view={atlasView(locale)} />;
 }
 
 export function atlasMetadata(locale: Locale, city: CityId, time: TimeId): Metadata {
@@ -51,25 +37,13 @@ export function HeroPreload({ city, time }: { city: CityId; time: TimeId }) {
   const id = `${city}-${time}`;
   // Same widths as the <picture> sources, read from the same manifest, so the preload always matches the image.
   const { wide, tall } = photoView(id as EditionKey);
-  // Guide shows the portrait crop as a poster at every width.
-  if (DESIGN === "guide")
-    return (
-      <link
-        rel="preload"
-        as="image"
-        type="image/avif"
-        imageSrcSet={tall.widths.map((w) => `${asset(`/photos/${id}-tall-${w}.avif`)} ${w}w`).join(", ")}
-        imageSizes={GUIDE_SIZES}
-        fetchPriority="high"
-      />
-    );
   return (
     <>
       <link
         rel="preload"
         as="image"
         type="image/avif"
-        media={DESIGN === "hours" ? "not all" : "(max-width: 699px)"}
+        media="(max-width: 699px)"
         imageSrcSet={tall.widths.map((w) => `${asset(`/photos/${id}-tall-${w}.avif`)} ${w}w`).join(", ")}
         imageSizes="100vw"
         fetchPriority="high"
@@ -78,9 +52,9 @@ export function HeroPreload({ city, time }: { city: CityId; time: TimeId }) {
         rel="preload"
         as="image"
         type="image/avif"
-        media={DESIGN === "hours" ? undefined : "(min-width: 700px)"}
+        media="(min-width: 700px)"
         imageSrcSet={wide.widths.map((w) => `${asset(`/photos/${id}-wide-${w}.avif`)} ${w}w`).join(", ")}
-        imageSizes={DESIGN === "hours" ? "(min-width: 900px) 80vw, 100vw" : DESIGN === "table" || DESIGN === "day" ? "(min-width: 900px) 58vw, 100vw" : "100vw"}
+        imageSizes="100vw"
         fetchPriority="high"
       />
     </>

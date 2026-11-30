@@ -19,8 +19,6 @@
       }
     ],
     "paths": {
-      "daw-display-fonts": ["./src/app/fonts-cinema.ts"],
-      "daw-styles": ["./src/app/styles-classic.ts"],
       "@/*": ["./src/*"]
     }
   },

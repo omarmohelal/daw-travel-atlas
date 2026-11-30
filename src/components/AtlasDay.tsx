@@ -9,7 +9,7 @@ import { atlasPath, routePath, withBase } from "@/lib/paths";
 import { parseAtlasPath } from "@/lib/paths";
 import { editionTitle } from "@/lib/meta";
 import type { AtlasView } from "@/lib/view";
-import { CROP } from "./Atlas";
+import { CROP } from "@/lib/crop";
 import { ArrowIcon, SunIcon } from "./Icons";
 import { Photo } from "./Photo";
 

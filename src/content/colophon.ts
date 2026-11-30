@@ -28,16 +28,23 @@ export const colophon: Record<Locale, Colophon> = {
         ],
       },
       {
-        title: "One tradeoff, for phones and for Arabic",
+        title: "The scroll is the clock",
         body: [
-          "On desktop the headline sits beside the photograph. On a phone it moves below the picture onto paper, and the picture gets its own taller crop. That costs a little drama, but the subject stays visible and the type stays readable in sunlight.",
-          "Arabic display type was the other cost. Aref Ruqaa has tall marks and deep bowls, so Arabic headlines run smaller with far more line height than the English serif, and they wrap sooner. The layout reserves that height in both languages so nothing jumps when the time changes.",
+          "On the opening page the photograph sits inside a round window that rises and crosses the city's name like the sun. Scrolling moves the day forward: dawn, then afternoon, then dusk, and at the end the window opens to fill the screen. The address in the browser follows the hour under the scroll, so a shared link opens at the same moment.",
+          "Every hour is also one press away. The motion is GSAP with ScrollTrigger, loaded after the first paint, and with reduced motion switched on the scene stays still. On a route the line on the map draws itself as the stops scroll past.",
+        ],
+      },
+      {
+        title: "Two languages, one layout",
+        body: [
+          "English display type is Bricolage Grotesque, set narrow and heavy for the city names. Arabic uses Readex Pro for headlines and IBM Plex Sans Arabic for reading, so both scripts carry the same weight on the page instead of one looking borrowed.",
+          "Arabic pages mirror the whole layout, including the path of the sun, the order of the stops and the direction of every arrow. Each photograph has two crops, one for wide screens and one for phones, so the subject stays in frame at any size.",
         ],
       },
     ],
     shots: {
-      desktop: "The atlas on a 1440 pixel screen, Istanbul at dawn, in English.",
-      phone: "The same edition on a 390 pixel phone, in Arabic.",
+      desktop: "The opening on a 1440 pixel screen, in English.",
+      phone: "The opening on a 390 pixel phone, in Arabic.",
     },
     photoNote:
       "All nine photographs come from Wikimedia Commons. Each was cropped twice, once for wide screens and once for phones, and is otherwise unaltered. Capture times in the captions come from the files' own metadata where it exists.",
@@ -66,16 +73,23 @@ export const colophon: Record<Locale, Colophon> = {
         ],
       },
       {
-        title: "تنازل واحد، من أجل الهاتف والعربية",
+        title: "التمرير هو الساعة",
         body: [
-          "على الشاشات الواسعة يقف العنوان بجوار الصورة. على الهاتف ينزل تحتها على الورق، وتأخذ الصورة قصّة أطول خاصة بها. نخسر شيئًا من الدراما، لكن يبقى موضوع الصورة ظاهرًا والخط مقروءًا تحت الشمس.",
-          "والخط العربي للعناوين كان الثمن الآخر. خط عارف رقعة له حركات عالية وأحواض عميقة، فتأتي العناوين العربية أصغر وبتباعد أسطر أكبر كثيرًا من الخط الإنجليزي، وتنكسر أسطرها أسرع. والتصميم يحجز هذا الارتفاع في اللغتين حتى لا يقفز شيء عند تغيير الوقت.",
+          "في الصفحة الأولى تجلس الصورة داخل نافذة مستديرة ترتفع وتعبر اسم المدينة كالشمس. والنزول في الصفحة يُقدّم النهار: الفجر ثم العصر ثم الغروب، وفي النهاية تنفتح النافذة لتملأ الشاشة. وعنوان الصفحة في المتصفح يتبع الساعة التي وصل إليها التمرير، فيفتح الرابط المُشارَك على اللحظة نفسها.",
+          "وكل ساعة على بُعد ضغطة واحدة أيضًا. الحركة مكتوبة بمكتبة GSAP مع ScrollTrigger وتُحمَّل بعد ظهور الصفحة، ومع تفعيل تقليل الحركة تبقى الصفحة ساكنة. وفي صفحة المسار يرسم الخط نفسه على الخريطة مع مرور المحطات.",
+        ],
+      },
+      {
+        title: "لغتان وتصميم واحد",
+        body: [
+          "العناوين الإنجليزية بخط Bricolage Grotesque، ضيّقًا وثقيلًا لأسماء المدن. والعربية بخط Readex Pro للعناوين و IBM Plex Sans Arabic للقراءة، فيحمل الخطّان الوزن نفسه على الصفحة ولا يبدو أحدهما مستعارًا.",
+          "الصفحات العربية تعكس التصميم كله، ومعه مسار الشمس وترتيب المحطات واتجاه كل سهم. ولكل صورة قصّتان، واحدة للشاشات الواسعة وواحدة للهواتف، فيبقى موضوعها داخل الإطار في كل مقاس.",
         ],
       },
     ],
     shots: {
-      desktop: "الأطلس على شاشة بعرض 1440 بكسل، إسطنبول عند الفجر، بالإنجليزية.",
-      phone: "النسخة نفسها على هاتف بعرض 390 بكسل، بالعربية.",
+      desktop: "الصفحة الأولى على شاشة بعرض 1440 بكسل، بالإنجليزية.",
+      phone: "الصفحة الأولى على هاتف بعرض 390 بكسل، بالعربية.",
     },
     photoNote:
       "الصور التسع كلها من ويكيميديا كومنز. قُصّت كل صورة مرتين، مرة للشاشات الواسعة ومرة للهواتف، ولم تُعدَّل بغير ذلك. وأوقات الالتقاط المذكورة في التعليقات مأخوذة من بيانات الملفات نفسها حيث توجد.",
@@ -88,38 +102,3 @@ export const colophon: Record<Locale, Colophon> = {
   },
 };
 
-/** Shown only in the Light Table art direction: how that direction was arrived at. */
-export const tableStudy = {
-  en: {
-    title: "How the Light Table direction was made",
-    body: [
-      "This fifth direction started from eleven studied references: template previews and live travel sites, each opened, scrolled and operated before anything was drawn. Three openings were then built with the real photographs and copy, a cinematic one, a magazine one and a gallery, and compared in the browser at desktop and phone sizes.",
-      "The gallery won because it shows the idea of the atlas at a glance: three cities down, three hours across, nine photographs on one table. Pick any slide and the featured photograph, the headline and the route follow. Nothing was copied from the references. They supplied proportions, rhythm and a standard of finish.",
-    ],
-  },
-  ar: {
-    title: "كيف صُنع تصميم طاولة الضوء",
-    body: [
-      "بدأ هذا التصميم الخامس من أحد عشر مرجعًا مدروسًا: قوالب ومواقع سفر حيّة، فُتح كل منها وجُرّب قبل رسم أي شيء. ثم بُنيت ثلاث افتتاحيات بالصور والنصوص الحقيقية، واحدة سينمائية وواحدة كمجلة وواحدة كمعرض، وقورنت في المتصفح على الشاشة الكبيرة والهاتف.",
-      "فاز المعرض لأنه يُظهر فكرة الأطلس في نظرة واحدة: ثلاث مدن في الصفوف، وثلاث ساعات في الأعمدة، وتسع صور على طاولة واحدة. اختر أي صورة فتتبعها الصورة الكبيرة والعنوان والمسار. لم يُنسخ شيء من المراجع، وإنما أُخذت منها النِّسب والإيقاع ومستوى الإتقان.",
-    ],
-  },
-} as const;
-
-/** Shown only in the Day art direction: how the scroll became the time of day. */
-export const dayStudy = {
-  en: {
-    title: "How the Day direction was made",
-    body: [
-      "The sixth direction answers one criticism of the first five: they stood still. Here the scroll is the clock. The photograph sits inside a round window that rises and crosses the city name like the sun, the picture changes from dawn to afternoon to dusk as you go, and at the end the window opens to fill the screen. The address in the browser follows the hour under the scroll, so a shared link opens at the same moment.",
-      "Three moving openings were built and recorded before this one was chosen. The motion is GSAP with ScrollTrigger, loaded after the first paint, with eased wheel scrolling on desktop only. On a route the line on the map draws itself as the stops scroll past. With reduced motion switched on the scene stays still and every hour is still one press away.",
-    ],
-  },
-  ar: {
-    title: "كيف صُنع تصميم اليوم",
-    body: [
-      "يجيب هذا التصميم السادس عن ملاحظة واحدة على الخمسة السابقة: أنها ثابتة. هنا التمرير هو الساعة. الصورة داخل نافذة مستديرة ترتفع وتعبر اسم المدينة كالشمس، وتتبدل الصورة من الفجر إلى العصر إلى الغروب مع النزول، وفي النهاية تنفتح النافذة لتملأ الشاشة. وعنوان الصفحة في المتصفح يتبع الساعة التي وصل إليها التمرير، فيفتح الرابط المُشارَك على اللحظة نفسها.",
-      "بُنيت ثلاث افتتاحيات متحركة وسُجّلت قبل اختيار هذه. الحركة مكتوبة بمكتبة GSAP مع ScrollTrigger وتُحمَّل بعد ظهور الصفحة، والتمرير الناعم يعمل على الحاسوب فقط. وفي صفحة المسار يرسم الخط نفسه على الخريطة مع مرور المحطات. ومع تفعيل تقليل الحركة تبقى الصفحة ساكنة وكل ساعة على بُعد ضغطة واحدة.",
-    ],
-  },
-} as const;

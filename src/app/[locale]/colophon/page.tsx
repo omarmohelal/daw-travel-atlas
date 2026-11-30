@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cities, editions, timeNames } from "@/content/atlas";
-import { colophon, tableStudy, dayStudy } from "@/content/colophon";
-import { DESIGN } from "@/lib/design";
+import { colophon } from "@/content/colophon";
 import { CITIES, TIMES, isLocale, type EditionKey } from "@/content/types";
 import { ui } from "@/content/ui";
 import { asset } from "@/lib/paths";
@@ -27,11 +26,8 @@ export default async function ColophonPage({
   if (!isLocale(locale)) notFound();
   const t = ui[locale];
   const c = colophon[locale];
-  // Light Table adds its own chapter to the case study and shows its own screens.
-  const table = DESIGN === "table";
-  const day = DESIGN === "day";
-  const study = day ? [...c.caseStudy, dayStudy[locale]] : table ? [...c.caseStudy, tableStudy[locale]] : c.caseStudy;
-  const shot = day ? "day" : table ? "table" : "hero";
+  const study = c.caseStudy;
+  const shot = "day";
   const keys = CITIES.flatMap((city) =>
     TIMES.map((time) => `${city}-${time}` as EditionKey),
   );
