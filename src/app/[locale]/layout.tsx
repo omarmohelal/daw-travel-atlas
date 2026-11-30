@@ -1,20 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Aref_Ruqaa, IBM_Plex_Sans_Arabic, Instrument_Sans, Instrument_Serif } from "next/font/google";
 import Link from "next/link";
 import { Masthead } from "@/components/Masthead";
 import { LOCALES, isLocale, type Locale } from "@/content/types";
 import { ui } from "@/content/ui";
 import { colophonPath, fieldbookPath } from "@/lib/paths";
 import { siteUrl } from "@/lib/meta";
+import { fontVariables } from "../fonts";
 import "../globals.css";
-
-// latin-ext carries the Turkish letters in place names (Üsküdar, Şemsi Paşa, Karaköy).
-// Only the basic Latin file is preloaded; the extended file (Turkish letters) still loads when a page uses it.
-const serif = Instrument_Serif({ weight: "400", subsets: ["latin"], variable: "--font-serif", display: "swap" });
-const sans = Instrument_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-sans", display: "swap" });
-// Arabic faces are not preloaded: English pages only need them for the wordmark and two credits.
-const arDisplay = Aref_Ruqaa({ weight: ["400", "700"], subsets: ["arabic"], variable: "--font-ar-display", display: "swap", preload: false });
-const arText = IBM_Plex_Sans_Arabic({ weight: ["400", "500", "600"], subsets: ["arabic"], variable: "--font-ar-text", display: "swap", preload: false });
 
 export const generateStaticParams = () => LOCALES.map((locale) => ({ locale }));
 
@@ -43,7 +35,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className={`${serif.variable} ${sans.variable} ${arDisplay.variable} ${arText.variable}`}
+      className={fontVariables}
     >
       <body>
         <a className="skip" href="#main">

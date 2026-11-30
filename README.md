@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DAW / ضَوّ
 
-## Getting Started
+A travel atlas edited by the time of day. Three places (Istanbul, Cairo, Siwa), each at three hours
+(dawn, afternoon, dusk): nine editions, each with its own photograph, walk and stops. English and
+Arabic are written and art-directed as two editions of the same atlas, not as a translation.
 
-First, run the development server:
+**Live:** https://omarmohelal.github.io/daw-travel-atlas/
+
+![The opening on desktop: Üsküdar at dusk, with the light arc panel](docs/screenshots/01-hero-desktop-en.png)
+
+| Arabic, phone | Route: map, list and the stop up close | Fieldbook |
+|---|---|---|
+| ![](docs/screenshots/02-hero-phone-ar.png) | ![](docs/screenshots/03-route-detail.png) | ![](docs/screenshots/04-fieldbook-saved.png) |
+
+## How it works
+
+- **The light arc.** The hour control is the sun's path: three native radio buttons placed on an arc.
+  The bead travels along the arc to the chosen hour (it jumps when reduced motion is on), and the
+  dotted line past dusk leads to the route. In Arabic the drawing is mirrored so dawn sits at the
+  reading start.
+- **Every state is an address.** `/ar/cairo/dusk/` is a real page; choosing a city or an hour pushes
+  a new address, so back, forward, refresh and sharing work. On a route, `?stop=` names the chosen stop.
+- **The last choice wins.** The photograph being replaced stays until its successor has loaded, then
+  crossfades; a newer choice cancels an older one at any point, so rapid switching never flashes back.
+- **Route.** The map and the ordered list are two views of one selection, and the close-up beside the
+  map shows it. On phones the map and the close-up stay pinned while the list scrolls.
+- **Fieldbook.** Saved stops live in `localStorage` (`daw:fieldbook:v1`), survive refresh and the
+  language switch, and link back to the stop on its route.
+- **One drawing per city**, taken from its route: a ferry, a wall's shade, a palm edge by the lake.
+- **Hour themes.** Each hour sets the page ramp; dusk is a true dark theme. Photographs are only ever
+  cropped, never recoloured or filtered.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev                  # http://localhost:3000/en/
+
+# the static export, as published
+NEXT_PUBLIC_BASE_PATH=/daw-travel-atlas npm run build
+npm start                    # serves out/ at http://localhost:3211/daw-travel-atlas/
+npm test                     # Playwright, desktop and phone, against that server
+BASE_URL=https://omarmohelal.github.io/daw-travel-atlas/ npm test   # the same checks on the live site
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`npm run check` runs lint, type check and build. `node scripts/perf.mjs` measures a throttled phone
+(slow 4G, 4x CPU). Playwright uses the installed Chrome locally (`PW_CHANNEL` to change it).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Stack: Next.js 16 (App Router, static export), React 19, TypeScript, plain CSS custom properties.
+Deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Layout
 
-## Learn More
+```
+src/app/            routes: /[locale], /[locale]/[city]/[time], .../route, /fieldbook, /colophon
+src/components/     Atlas (opening), ArcControl, RouteExplorer, FieldbookView, CityMark, Brand
+src/content/        editions, interface strings (EN + AR), photo and map manifests
+scripts/            image, map and stop-photo builds; screenshot, perf and static-server helpers
+mockups/            the four opening concepts (A was built) and the shared tokens they used
+tests/              end-to-end checks of the acceptance list
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Credits
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Photographs are from Wikimedia Commons under their own licences; every photograph names its author,
+licence and source where it is shown, and the full list is on the
+[colophon](https://omarmohelal.github.io/daw-travel-atlas/en/colophon/). Map data © OpenStreetMap
+contributors. Fonts: Instrument Serif, Instrument Sans, Aref Ruqaa, IBM Plex Sans Arabic (SIL OFL).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Design and build: Omar Mohamed Helal.

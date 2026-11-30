@@ -1,0 +1,135 @@
+/* Mockup C, the moving map. Logical properties only; the map itself is never mirrored (svg coordinates are physical). */
+html { color-scheme: light; }
+html[data-time="dusk"] { color-scheme: dark; }
+body { min-block-size: 100svh; display: flex; flex-direction: column; }
+
+/* Masthead */
+.mast { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding-inline: var(--gutter); min-block-size: 64px; border-block-end: 1px solid var(--line); background: var(--surface-0); }
+.mast__brand { color: var(--ink-0); text-decoration: none; display: inline-flex; min-block-size: 44px; align-items: center; }
+.mast__nav { display: flex; align-items: center; gap: var(--sp-1); }
+.mast__nav a { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: var(--sp-3); color: var(--ink-1); text-decoration: none; font-size: 0.9375rem; white-space: nowrap; }
+.mast__nav a:hover { color: var(--ink-0); text-decoration: underline; }
+.mast__nav #nav-lang { color: var(--ink-0); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+:lang(ar) .mast__nav a { font-size: 1rem; }
+
+/* Layout: map stage and the edition card */
+.main { position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) clamp(340px, 30vw, 440px); min-block-size: 0; block-size: calc(100svh - 64px); }
+.stage { position: relative; min-inline-size: 0; min-block-size: 0; border-inline-end: 1px solid var(--line); }
+.map { position: absolute; inset: 0; overflow: hidden; background: var(--water); --water: oklch(0.87 0.045 232); --land: color-mix(in oklch, var(--surface-0) 72%, white); --halo: oklch(0.91 0.032 232); --coast: oklch(0.7 0.07 238); }
+html[data-time="afternoon"] .map { --water: oklch(0.87 0.05 212); --halo: oklch(0.915 0.035 212); --coast: oklch(0.68 0.07 215); }
+html[data-time="dusk"] .map { --water: oklch(0.165 0.03 262); --land: oklch(0.27 0.022 300); --halo: oklch(0.205 0.03 262); --coast: oklch(0.42 0.05 262); }
+#svg { direction: ltr; position: absolute; inset: 0; inline-size: 100%; block-size: 100%; --u: 1; }
+#svg text { font-family: var(--font-text); }
+.land { fill: var(--land); stroke: var(--halo); stroke-width: calc(26px * var(--u)); stroke-linejoin: round; paint-order: stroke; }
+.land-edge { fill: none; stroke: var(--coast); stroke-width: calc(1.25px * var(--u)); stroke-linejoin: round; }
+.bridge { stroke: var(--ink-2); stroke-width: calc(3px * var(--u)); stroke-linecap: butt; fill: none; opacity: .75; }
+.wl { fill: var(--ink-2); font-family: var(--font-display); font-style: italic; font-size: calc(15px * var(--u)); letter-spacing: 0.04em; opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); text-anchor: middle; }
+.wl.on { opacity: 1; }
+:lang(ar) .wl { font-style: normal; letter-spacing: 0; font-size: calc(16px * var(--u)); }
+.ghost { fill: none; stroke: var(--ink-2); stroke-width: calc(1.5px * var(--u)); stroke-dasharray: calc(4px * var(--u)) calc(5px * var(--u)); opacity: .5; }
+.route { fill: none; stroke: var(--detail); stroke-width: calc(4.5px * var(--u)); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset calc(var(--dur-base) * 1.6) var(--ease-in-out); }
+.route.on { stroke-dashoffset: 0; }
+.route.off { transition: none; }
+.route-casing { fill: none; stroke: var(--surface-0); stroke-width: calc(9px * var(--u)); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset calc(var(--dur-base) * 1.6) var(--ease-in-out); opacity: .85; }
+.route-casing.on { stroke-dashoffset: 0; }
+.route-casing.off { transition: none; }
+.stopg { opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
+.stopg.on { opacity: 1; transition-delay: calc(var(--dur-base) * 1.1); }
+.stopg.off { transition: none; }
+.stop-dot { fill: var(--surface-0); stroke: var(--detail); stroke-width: calc(2.5px * var(--u)); }
+.stop-dot.first { fill: var(--detail); stroke: var(--surface-0); stroke-width: calc(2.5px * var(--u)); }
+.stop-n { font-size: calc(11px * var(--u)); font-weight: 600; text-anchor: middle; dominant-baseline: central; fill: var(--ink-0); }
+.stop-dot.first + .stop-n { fill: var(--on-photo); }
+.stop-label { font-size: calc(13.5px * var(--u)); font-weight: 500; fill: var(--ink-0); stroke: var(--land); stroke-width: calc(4px * var(--u)); paint-order: stroke; stroke-linejoin: round; opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
+.stop-label.first { font-weight: 600; font-size: calc(14.5px * var(--u)); }
+.stop-label.on { opacity: 1; }
+
+.scale { position: absolute; inset-block-end: var(--sp-4); inset-inline-start: var(--sp-4); display: flex; flex-direction: column; gap: 2px; font-size: 0.75rem; color: var(--ink-0); background: color-mix(in oklch, var(--surface-0) 85%, transparent); padding: 4px 8px; border-radius: var(--r-control); }
+.scale__bar { display: block; block-size: 6px; border: 1.5px solid var(--ink-0); border-block-start: 0; }
+.north { position: absolute; inset-block-start: var(--sp-4); inset-inline-end: var(--sp-4); inline-size: 24px; fill: var(--ink-0); }
+.north text { font: 600 9px var(--font-text); }
+@media (min-width: 900px) { .north { inset-block-start: var(--sp-4); } }
+/* Minimap: the whole city, the three routes, and the camera frame */
+.mini { position: absolute; inset-block-end: var(--sp-4); inset-inline-end: var(--sp-4); inline-size: clamp(120px, 11vw, 168px); aspect-ratio: 1000 / 702; border: 1px solid var(--edge); background: var(--water); border-radius: var(--r-panel); overflow: hidden; }
+.mini svg { inline-size: 100%; block-size: 100%; }
+.mini .m-land { fill: var(--land); }
+.mini .m-route { fill: none; stroke: var(--ink-2); stroke-width: 7; stroke-linecap: round; opacity: .55; }
+.mini .m-route.on { stroke: var(--detail); stroke-width: 12; opacity: 1; }
+.mini .m-cam { fill: none; stroke: var(--ink-0); stroke-width: 6; }
+
+.leader { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; pointer-events: none; overflow: visible; }
+.leader path { fill: none; stroke: var(--detail); stroke-width: 1.5; opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
+.leader circle { fill: var(--detail); opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
+.leader.on path, .leader.on circle { opacity: 1; }
+
+/* Dock: city and hour choices, one panel, close together */
+.dock { position: absolute; inset-block-start: var(--sp-4); inset-inline-start: var(--sp-4); z-index: 2; display: grid; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4) var(--sp-4); background: var(--surface-0); border: 1px solid var(--edge); border-radius: var(--r-panel); inline-size: min(420px, calc(100% - 2 * var(--sp-4))); }
+fieldset { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+legend { padding: 0; color: var(--ink-1); }
+.city { display: flex; align-items: center; gap: var(--sp-3); }
+.city legend { float: none; margin: 0; white-space: nowrap; }
+.hours legend { margin-block-end: var(--sp-1); }
+.city__row { display: flex; gap: var(--sp-1); flex-wrap: wrap; }
+.opt { position: relative; display: inline-flex; }
+.opt input { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opt input:disabled { cursor: default; }
+.opt span { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; min-inline-size: 44px; padding-inline: var(--sp-3); border: 1px solid var(--edge); border-radius: var(--r-control); color: var(--ink-0); background: var(--surface-0); transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out); }
+.opt input:checked + span { background: var(--surface-2); border-color: var(--ink-0); box-shadow: inset 0 0 0 1px var(--ink-0); font-weight: 600; }
+.opt input:disabled + span { color: var(--ink-2); border-color: var(--line); background: transparent; }
+.opt input:focus-visible + span { outline: var(--ring-w) solid var(--focus); outline-offset: var(--ring-offset); }
+.opt input:not(:disabled):not(:checked):hover + span { background: var(--surface-1); }
+.hours__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); }
+.hours .opt { display: flex; }
+.hours .opt span { flex: 1; flex-direction: column; gap: var(--sp-1); padding-block: var(--sp-2); min-block-size: 58px; padding-inline: var(--sp-2); }
+.hours .opt svg { inline-size: 44px; }
+[dir="rtl"] .hours .opt svg { transform: scaleX(-1); }
+.hours .daw-arc__lit { stroke: var(--ink-1); }
+
+/* Edition card */
+.card { display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-5); min-block-size: 0; background: var(--surface-0); }
+.shot { position: relative; flex: 1; min-block-size: 220px; margin: 0; overflow: hidden; border-radius: var(--r-panel); background: var(--surface-2); }
+.shot img { position: absolute; inset: 0; object-position: 50% 45%; transition: opacity var(--dur-base) var(--ease-out); }
+.shot__scrim { position: absolute; inset-inline: var(--sp-3); inset-block-end: var(--sp-3); padding: var(--sp-3) var(--sp-4); }
+.shot__scrim h1 { font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem); line-height: 1.12; }
+:lang(ar) .shot__scrim h1 { font-size: clamp(1.625rem, 1.3rem + 0.8vw, 2rem); line-height: 1.35; }
+.credit-btn { position: absolute; inset-block-start: var(--sp-2); inset-inline-end: var(--sp-2); min-block-size: 44px; min-inline-size: 44px; padding: 0 var(--sp-3); border: 0; font-size: 0.8125rem; display: inline-flex; align-items: center; }
+.credit-btn:hover { text-decoration: underline; }
+.credit { position: absolute; inset-inline: var(--sp-2); inset-block-start: calc(var(--sp-2) + 48px); display: grid; gap: var(--sp-1); font-size: 0.875rem; line-height: 1.5; padding: var(--sp-3) var(--sp-4); }
+.credit a { display: inline-flex; align-items: center; min-block-size: 36px; }
+.card__foot { display: grid; gap: var(--sp-3); justify-items: start; }
+.first { display: grid; gap: 2px; }
+.first__k { color: var(--ink-1); }
+.first__v { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; color: var(--ink-0); }
+:lang(ar) .first__v { font-size: 1.375rem; line-height: 1.5; }
+.go { display: inline-flex; align-items: center; min-block-size: 48px; padding-inline: var(--sp-5); background: var(--accent); color: var(--on-accent); border-radius: var(--r-control); text-decoration: none; font-weight: 600; transition: background var(--dur-fast) var(--ease-out); }
+.go:hover { background: color-mix(in oklch, var(--accent) 86%, var(--ink-0)); text-decoration: none; }
+
+/* Tablet and phone: map on top, controls, then the card */
+@media (max-width: 899px) {
+  body { display: block; }
+  .main { display: block; block-size: auto; }
+  .stage { border-inline-end: 0; }
+  .map { position: relative; inset: auto; block-size: clamp(210px, calc(100svh - 520px), 380px); }
+  .dock { position: static; inline-size: auto; border: 0; border-block-end: 1px solid var(--line); border-radius: 0; padding: var(--sp-3) var(--gutter); gap: var(--sp-2); }
+  .leader { display: none; }
+  .mini { inline-size: 92px; inset-block-end: var(--sp-2); inset-inline-end: var(--sp-2); }
+  .card { padding: var(--sp-3) var(--gutter) var(--sp-5); gap: var(--sp-3); }
+  .shot { flex: none; block-size: min(190px, 22svh); min-block-size: 140px; }
+  .card__foot { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--sp-3); justify-items: stretch; }
+  .go { justify-self: end; }
+}
+@media (max-width: 899px) and (min-width: 600px) {
+  .shot { block-size: 280px; }
+}
+@media (max-width: 599px) {
+  .mast { min-block-size: 56px; }
+  .mast__nav a { padding-inline: var(--sp-2); font-size: 0.875rem; }
+  .city legend { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .hours legend { margin-block-end: 2px; }
+  .hours .opt span { min-block-size: 52px; padding-block: 6px; }
+  .shot__scrim { padding: var(--sp-2) var(--sp-3); inset-inline: var(--sp-2); inset-block-end: var(--sp-2); }
+  .shot__scrim h1 { font-size: 1.5rem; }
+  :lang(ar) .shot__scrim h1 { font-size: 1.625rem; }
+  .first__v { font-size: 1.25rem; }
+  .go { padding-inline: var(--sp-4); }
+}

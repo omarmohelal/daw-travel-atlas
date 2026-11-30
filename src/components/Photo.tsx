@@ -1,7 +1,8 @@
+import { asset } from "@/lib/paths";
 import type { PhotoView } from "@/lib/view";
 
 const set = (id: string, kind: "wide" | "tall", widths: number[], ext: string) =>
-  widths.map((w) => `/photos/${id}-${kind}-${w}.${ext} ${w}w`).join(", ");
+  widths.map((w) => `${asset(`/photos/${id}-${kind}-${w}.${ext}`)} ${w}w`).join(", ");
 
 interface Props {
   photo: PhotoView;
@@ -41,7 +42,7 @@ export function Photo({ photo, alt, mode = "art", sizes, priority = false, onLoa
       <source type="image/webp" srcSet={set(id, "wide", wide.widths, "webp")} sizes={sizes} />
       <img
         ref={imgRef}
-        src={`/photos/${id}-wide.jpg`}
+        src={asset(`/photos/${id}-wide.jpg`)}
         alt={alt}
         width={1536}
         height={1024}

@@ -19,7 +19,7 @@ const FILES = {
   'alt-cairo-dusk': 'مصر العظيمة.jpg',
 };
 
-const UA = 'daw-atlas-build/0.1 (local portfolio project)';
+const UA = 'image-sourcing-script/1.0';
 const strip = (s = '') => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 fs.mkdirSync('photo-src', { recursive: true });

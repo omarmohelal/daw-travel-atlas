@@ -6,7 +6,8 @@ import type { Locale } from "@/content/types";
 import { ui } from "@/content/ui";
 import { parseEntry, removeEntry, useFieldbook, useStorageBlocked } from "@/lib/fieldbook";
 import type { FieldbookIndex } from "@/lib/view";
-import { ArrowIcon, BookmarkIcon, CloseIcon } from "./Icons";
+import { CityMark } from "./CityMark";
+import { ArrowIcon, BookmarkIcon, CloseIcon, SunIcon } from "./Icons";
 import { SafePhoto } from "./SafePhoto";
 
 const noop = () => () => {};
@@ -29,13 +30,15 @@ export function FieldbookView({ locale, index }: { locale: Locale; index: Fieldb
       items: saved.filter((id) => parseEntry(id)?.city === c.id && index.entries[id]).map((id) => ({ id, ...index.entries[id] })),
     }))
     .filter((g) => g.items.length > 0);
+  // Count only entries this version can show; a stale id from an older version is ignored, not counted.
+  const count = groups.reduce((n, g) => n + g.items.length, 0);
 
   return (
     <div className="fieldbook">
       <header className="page-head">
         <p className="kicker">
           <BookmarkIcon filled />
-          <span>{hydrated ? t.savedCount(saved.length) : " "}</span>
+          <span>{hydrated ? t.savedCount(count) : " "}</span>
         </p>
         <h1 className="display">{t.fieldbookTitle}</h1>
         <p className="page-head__intro">{t.fieldbookIntro}</p>
@@ -71,7 +74,9 @@ export function FieldbookView({ locale, index }: { locale: Locale; index: Fieldb
                     </span>
                     <span className="starter__text">
                       <span className="label">
-                        {s.cityName} · {s.timeName}
+                        {s.cityName}
+                        {locale === "ar" ? "، " : ", "}
+                        {s.timeName}
                       </span>
                       <span className="starter__headline">{s.headline}</span>
                     </span>
@@ -88,15 +93,28 @@ export function FieldbookView({ locale, index }: { locale: Locale; index: Fieldb
             <section key={g.id} className="fieldbook__group" data-city={g.id} aria-labelledby={`fb-${g.id}`}>
               <h2 id={`fb-${g.id}`} className="display display--2">
                 {g.name}
+                <CityMark city={g.id} />
               </h2>
               <ul>
                 {g.items.map((it) => (
                   <li key={it.id} className="saved">
+                    <span className="saved__photo" style={{ backgroundColor: it.photo?.color }}>
+                      {it.photo && (
+                        <picture>
+                          <source type="image/avif" srcSet={`${it.photo.base}-480.avif`} />
+                          <img src={`${it.photo.base}-480.webp`} alt="" width={480} height={360} loading="lazy" decoding="async" />
+                        </picture>
+                      )}
+                    </span>
                     <div className="saved__text">
+                      <p className="saved__edition">
+                        <SunIcon time={it.time} />
+                        {t.edition(it.timeName)}
+                      </p>
                       <h3 className="saved__name">{it.name}</h3>
                       <p className="saved__detail">{it.detail}</p>
                       <Link className="link-arrow" href={it.href}>
-                        {t.fieldbookOpen(`${it.cityName} · ${it.timeName}`)}
+                        {t.fieldbookOpen(`${it.cityName}${locale === "ar" ? "، " : ", "}${it.timeName}`)}
                         <ArrowIcon />
                       </Link>
                     </div>

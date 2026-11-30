@@ -24,7 +24,8 @@ export function ShareBar({ locale, title }: { locale: Locale; title: string }) {
   const field = useRef<HTMLInputElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  const here = () => window.location.origin + window.location.pathname;
+  // The address already holds destination, hour, language and (on a route) the chosen stop.
+  const here = () => window.location.origin + window.location.pathname + window.location.search;
 
   async function copy() {
     const link = here();

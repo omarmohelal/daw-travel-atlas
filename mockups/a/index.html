@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-time="dawn" data-city="istanbul">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAW ضَوّ, The Light Arc</title>
+<meta name="description" content="Mockup A: a waterfront photograph with the daylight arc as the hour control.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+<script src="../shared/brand.js"></script>
+<script src="../shared/content.js"></script>
+</head>
+<body>
+<header class="mast">
+  <a class="brand" id="brand" href="./" aria-label="DAW"></a>
+  <nav id="nav" aria-label="Site"></nav>
+</header>
+
+<main class="stage" id="stage">
+  <div class="photo" id="photo" aria-hidden="true"></div>
+
+  <details class="credit scrim" id="credit">
+    <summary id="credit-sum"></summary>
+    <p id="credit-body"></p>
+  </details>
+
+  <section class="panel scrim" aria-labelledby="title">
+    <div class="col-a">
+      <fieldset class="cities" id="cities">
+        <legend class="sr-only" id="lg-city"></legend>
+      </fieldset>
+      <h1 class="t-display" id="title"></h1>
+    </div>
+    <div class="col-b">
+      <fieldset class="hour" id="hour">
+        <legend class="sr-only" id="lg-time"></legend>
+        <div class="arc" id="arc"></div>
+        <div class="labels" id="labels"></div>
+      </fieldset>
+      <div class="go">
+        <p class="stop"><span class="t-label" id="stop-k"></span><bdi id="stop-v"></bdi></p>
+        <a class="go-btn" id="go" href="#route"></a>
+      </div>
+    </div>
+  </section>
+  <p class="sr-only" id="live" aria-live="polite"></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

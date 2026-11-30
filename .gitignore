@@ -50,3 +50,6 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /.private/
+
+# scratch design attempts and local tooling output
+/mockups/_foundation/

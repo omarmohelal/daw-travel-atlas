@@ -4,6 +4,7 @@ import { cities, editions, timeNames } from "@/content/atlas";
 import { colophon } from "@/content/colophon";
 import { CITIES, TIMES, isLocale, type EditionKey } from "@/content/types";
 import { ui } from "@/content/ui";
+import { asset } from "@/lib/paths";
 import { creditView } from "@/lib/view";
 
 export async function generateMetadata({
@@ -74,7 +75,7 @@ export default async function ColophonPage({
               <figure>
                 {/* eslint-disable-next-line @next/next/no-img-element -- real screenshot of this build, fixed size */}
                 <img
-                  src="/case/hero-desktop-en.webp"
+                  src={asset("/case/hero-desktop-en.webp")}
                   alt={c.shots.desktop}
                   width={1440}
                   height={900}
@@ -86,7 +87,7 @@ export default async function ColophonPage({
               <figure>
                 {/* eslint-disable-next-line @next/next/no-img-element -- real screenshot of this build, fixed size */}
                 <img
-                  src="/case/hero-phone-ar.webp"
+                  src={asset("/case/hero-phone-ar.webp")}
                   alt={c.shots.phone}
                   width={390}
                   height={844}
@@ -114,7 +115,7 @@ export default async function ColophonPage({
                     <span className="frame frame--thumb">
                       {/* eslint-disable-next-line @next/next/no-img-element -- tiny pre-sized thumbnail */}
                       <img
-                        src={`/photos/${k}-wide-640.webp`}
+                        src={asset(`/photos/${k}-wide-640.webp`)}
                         alt=""
                         width={640}
                         height={427}

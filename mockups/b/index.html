@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-time="dawn" data-city="istanbul">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAW Contact Sheet</title>
+<meta name="description" content="Three frames of Istanbul, Dawn, Afternoon and Dusk, laid out like a contact sheet. The frame you pick grows into the edition.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+<script src="../shared/brand.js"></script>
+<script src="../shared/content.js"></script>
+</head>
+<body>
+<header class="mast" id="mast"></header>
+<main class="sheet">
+  <h1 class="sr-only" id="h1"></h1>
+  <div class="stage" id="stage" role="radiogroup"></div>
+  <div class="foot">
+    <p class="credit" id="credit"></p>
+    <p class="note" id="note" role="status"></p>
+  </div>
+  <p class="sr-only" id="live" aria-live="polite"></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

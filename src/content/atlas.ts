@@ -28,16 +28,16 @@ export const editions: Record<EditionKey, Edition> = {
     time: "dawn",
     headline: { en: "Istanbul by the first ferry", ar: "إسطنبول مع أول عبّارة" },
     excerpt: {
-      en: "Before the bridge fills with traffic, the old city turns pink and a white ferry rounds the palace point. Walk the three piers at the mouth of the Golden Horn while the water is still the loudest thing.",
-      ar: "قبل أن يزدحم الجسر، تتورّد المدينة القديمة وتلتفّ عبّارة بيضاء حول رأس القصر. امشِ بين ثلاثة أرصفة عند مدخل القرن الذهبي والماء ما زال أعلى الأصوات.",
+      en: "Before the bridge fills with traffic, the old city turns pink and a white ferry rounds the palace point. Walk from the Eminönü piers across the Galata Bridge to Karaköy while the water is still the loudest thing.",
+      ar: "قبل أن يزدحم الجسر، تتورّد المدينة القديمة وتلتفّ عبّارة بيضاء حول رأس القصر. امشِ من أرصفة إمينونو عبر جسر غلطة إلى قره كوي والماء ما زال أعلى الأصوات.",
     },
     story: {
       en: [
-        "Istanbul commutes by water. The white ferries of the city lines tie the European piers to Üsküdar and Kadıköy, and the first sailings leave while the fishing rods are still being set up on the bridge.",
+        "Istanbul commutes by water. The ferries of the city lines tie the European piers to Üsküdar and Kadıköy.",
         "This walk is short and flat. It starts on the Eminönü quay, crosses the Golden Horn on the Galata Bridge and ends at the Karaköy pier, where you can step onto a boat and watch the route you just walked slide past.",
       ],
       ar: [
-        "إسطنبول تذهب إلى عملها على الماء. عبّارات خطوط المدينة البيضاء تربط الأرصفة الأوروبية بأُسكُدار وقاضي كوي، وأولى الرحلات تغادر والصيادون ما زالوا ينصبون صنانيرهم على الجسر.",
+        "إسطنبول تذهب إلى عملها على الماء. عبّارات خطوط المدينة تربط الأرصفة الأوروبية بأُسكُدار وقاضي كوي.",
         "المشوار قصير ومستوٍ. يبدأ من رصيف إمينونو، ويعبر القرن الذهبي فوق جسر غلطة، وينتهي عند رصيف قره كوي، حيث تصعد إلى عبّارة وترى الطريق الذي مشيته يمرّ أمامك.",
       ],
     },
@@ -52,8 +52,8 @@ export const editions: Record<EditionKey, Edition> = {
         name: { en: "Eminönü ferry piers", ar: "أرصفة عبّارات إمينونو" },
         localName: "Eminönü İskelesi",
         detail: {
-          en: "A row of piers on the south bank of the Golden Horn, each serving a different line across the Bosphorus.",
-          ar: "صفّ من الأرصفة على الضفة الجنوبية للقرن الذهبي، ولكل رصيف خطّ مختلف يعبر البوسفور.",
+          en: "Several ferries have their terminals along the Eminönü waterfront.",
+          ar: "لعدة عبّارات محطاتها على طول واجهة إمينونو المائية.",
         },
         why: {
           en: "At dawn the quay is nearly empty, so you can watch crews cast off without a crowd between you and the water.",
@@ -65,8 +65,8 @@ export const editions: Record<EditionKey, Edition> = {
         name: { en: "Galata Bridge", ar: "جسر غلطة" },
         localName: "Galata Köprüsü",
         detail: {
-          en: "The current bridge, opened in 1994, is the fifth on this crossing. Anglers line its upper deck and restaurants sit underneath.",
-          ar: "الجسر الحالي افتُتح عام 1994 وهو الخامس في هذا الموضع. يصطفّ الصيادون على سطحه العلوي وتحته صفّ من المطاعم.",
+          en: "The current bridge, opened in 1994, is the fifth on this crossing. Restaurants sit underneath.",
+          ar: "الجسر الحالي افتُتح عام 1994 وهو الخامس في هذا الموضع. وتحته صفّ من المطاعم.",
         },
         why: {
           en: "The east railing faces the sunrise and the palace point, and the first anglers arrive with the light.",
@@ -78,8 +78,8 @@ export const editions: Record<EditionKey, Edition> = {
         name: { en: "Karaköy pier", ar: "رصيف قره كوي" },
         localName: "Karaköy İskelesi",
         detail: {
-          en: "The landing on the north bank, a few steps from the foot of the bridge, with boats to the Asian shore.",
-          ar: "المرسى على الضفة الشمالية، على بعد خطوات من نهاية الجسر، ومنه عبّارات إلى الضفة الآسيوية.",
+          en: "The landing on the north bank at the end of the Galata Bridge.",
+          ar: "المرسى على الضفة الشمالية عند نهاية جسر غلطة.",
         },
         why: {
           en: "End here and board. From the deck the morning sun sits behind you and lights the skyline you just left.",
@@ -99,16 +99,16 @@ export const editions: Record<EditionKey, Edition> = {
     time: "afternoon",
     headline: { en: "Balat in paint and iron", ar: "بلاط: طلاءٌ وحديد" },
     excerpt: {
-      en: "On the slope above the Golden Horn, doors are red and yellow, window grilles curl like handwriting, and one church is made entirely of cast iron. Afternoon light reaches the bottom of the lanes.",
-      ar: "على المنحدر فوق القرن الذهبي أبوابٌ حمراء وصفراء، وشبابيك حديدها ملتفّ كخطّ اليد، وكنيسة كاملة من الحديد المصبوب. ضوء العصر يصل إلى آخر الأزقّة.",
+      en: "On the slope above the Golden Horn, doors are red and yellow, window grilles curl like handwriting, and one church is built from prefabricated iron. Afternoon light reaches the bottom of the lanes.",
+      ar: "على المنحدر فوق القرن الذهبي أبوابٌ حمراء وصفراء، وشبابيك حديدها ملتفّ كخطّ اليد، وكنيسة مبنية من الحديد سابق التجهيز. ضوء العصر يصل إلى آخر الأزقّة.",
     },
     story: {
       en: [
-        "Fener and Balat are neighbouring quarters on the south shore of the Golden Horn. Their streets are steep and narrow, so the painted fronts stay in shadow for much of the morning.",
+        "Fener and Balat are neighbouring quarters on the western shore of the Golden Horn. Their back streets are lined with small stone terraced houses of two and three storeys, and the painted fronts stay in shadow for much of the morning.",
         "Start at the water and climb. The route is short, but the cobbles are uneven and the hill is real. Leave time to stand still.",
       ],
       ar: [
-        "الفنار وبلاط حيّان متجاوران على الشاطئ الجنوبي للقرن الذهبي. شوارعهما شديدة الانحدار وضيّقة، فتبقى الواجهات الملوّنة في الظل معظم الصباح.",
+        "الفنار وبلاط حيّان متجاوران على الشاطئ الغربي للقرن الذهبي. تصطفّ في أزقّتهما الخلفية بيوت حجرية صغيرة متلاصقة من طابقين وثلاثة طوابق، وتبقى الواجهات الملوّنة في الظل معظم الصباح.",
         "ابدأ من عند الماء واصعد. المسار قصير، لكن البلاط غير مستوٍ والطلعة حقيقية. اترك لنفسك وقتًا للوقوف.",
       ],
     },
@@ -136,16 +136,12 @@ export const editions: Record<EditionKey, Edition> = {
         name: { en: "Phanar Greek Orthodox College", ar: "المدرسة اليونانية الأرثوذكسية في الفنار" },
         localName: "Özel Fener Rum Lisesi",
         detail: {
-          en: "A red brick building from the early 1880s that crowns the hill and is known locally as the Red School.",
-          ar: "مبنى من الطوب الأحمر يعود إلى أوائل ثمانينيات القرن التاسع عشر، يعلو التلّ ويُعرف محليًا بالمدرسة الحمراء.",
+          en: "A building erected between 1881 and 1883, known locally as the Red School.",
+          ar: "مبنى شُيّد بين عامي 1881 و1883، ويُعرف محليًا بالمدرسة الحمراء.",
         },
         why: {
           en: "The brick glows once the sun is past the ridge, and the climb is easier after the midday heat.",
           ar: "يتوهّج الطوب حين تتجاوز الشمس قمة التلّ، والصعود أهون بعد حرّ الظهيرة.",
-        },
-        note: {
-          en: "A working school. See it from the street.",
-          ar: "مدرسة ما زالت تعمل. شاهدها من الشارع.",
         },
       },
       {
@@ -153,8 +149,8 @@ export const editions: Record<EditionKey, Edition> = {
         name: { en: "Kiremit Street", ar: "شارع كيرميت" },
         localName: "Kiremit Caddesi",
         detail: {
-          en: "A sloping street of narrow bay fronted houses, each painted a different colour.",
-          ar: "شارع منحدر فيه بيوت ضيّقة بشرفات بارزة، ولكل بيت لون مختلف.",
+          en: "A street in Balat, where many of the houses have been repainted in bright colours.",
+          ar: "شارع في بلاط، أُعيد طلاء كثير من بيوته بألوان زاهية.",
         },
         why: {
           en: "The fronts are in shade for much of the morning. In the afternoon the colour is lit from the side.",
@@ -178,16 +174,16 @@ export const editions: Record<EditionKey, Edition> = {
     time: "dusk",
     headline: { en: "Üsküdar watches the sun go down", ar: "أُسكُدار تودّع الشمس" },
     excerpt: {
-      en: "From the Asian shore the sun sets behind the old city. Two small mosques by Sinan stand near the pier, and a tower on its own rock keeps the last of the light.",
-      ar: "من الضفة الآسيوية تغرب الشمس خلف المدينة القديمة. قرب المرسى مسجدان صغيران من عمل سنان، وبرجٌ على صخرته يحتفظ بآخر الضوء.",
+      en: "From the Asian shore the sun sets behind the old city. Two mosques by Sinan stand near the pier, one of them among his smallest, and a tower on its own rock keeps the last of the light.",
+      ar: "من الضفة الآسيوية تغرب الشمس خلف المدينة القديمة. قرب المرسى مسجدان من عمل سنان، أحدهما من أصغر مساجده، وبرجٌ على صخرته يحتفظ بآخر الضوء.",
     },
     story: {
       en: [
-        "Üsküdar faces west across the Bosphorus. That is the whole reason to be here at this hour: the domes and minarets of the historic peninsula become a single dark line, and the water in front of it turns copper.",
+        "The Maiden's Tower stands about 200 m off the Üsküdar shore. At this hour the domes and minarets of the historic peninsula become a single dark line, and the water in front of it turns copper.",
         "Take the ferry over, walk south along the shore road and sit on the steps at Salacak. Boats keep crossing in front of the tower until it is properly dark.",
       ],
       ar: [
-        "أُسكُدار تواجه الغرب عبر البوسفور. وهذا كل سبب المجيء في هذه الساعة: قباب شبه الجزيرة التاريخية ومآذنها تصير خطًا داكنًا واحدًا، والماء أمامها بلون النحاس.",
+        "يقف برج الفتاة على بعد نحو 200 متر من شاطئ أُسكُدار. في هذه الساعة تصير قباب شبه الجزيرة التاريخية ومآذنها خطًا داكنًا واحدًا، والماء أمامها بلون النحاس.",
         "اعبر بالعبّارة، وامشِ جنوبًا على طريق الشاطئ، واجلس على درجات سلاجق. تظل القوارب تعبر أمام البرج حتى يحلّ الظلام تمامًا.",
       ],
     },
@@ -202,16 +198,12 @@ export const editions: Record<EditionKey, Edition> = {
         name: { en: "Mihrimah Sultan Mosque", ar: "جامع مهرماه سلطان" },
         localName: "Mihrimah Sultan Camii",
         detail: {
-          en: "Built by Mimar Sinan in the 1540s on a raised platform facing the ferry landing. It is also called the Pier Mosque.",
+          en: "Built by Mimar Sinan in the 1540s on a raised platform facing the ferry landing. It is also called the Jetty Mosque.",
           ar: "بناه المعمار سنان في أربعينيات القرن السادس عشر على مصطبة مرتفعة تواجه مرسى العبّارات، ويُعرف أيضًا بجامع الإسكلة.",
         },
         why: {
           en: "You step off the ferry straight in front of it, with the low sun on the entrance side.",
           ar: "تنزل من العبّارة فتجده أمامك، والشمس المنخفضة على جهة مدخله.",
-        },
-        note: {
-          en: "A working mosque. Visitors wait outside during prayer.",
-          ar: "مسجد تُقام فيه الصلاة. ينتظر الزوّار في الخارج وقت الصلاة.",
         },
       },
       {
@@ -258,12 +250,12 @@ export const editions: Record<EditionKey, Edition> = {
     },
     story: {
       en: [
-        "Al-Muizz Street runs through the middle of the walled Fatimid city. By mid morning it is a market. At first light it is a corridor of carved facades with almost nobody in it.",
-        "This is an exterior walk. The monuments open later in the day, so look at gates, walls and minarets from the street and come back for the interiors.",
+        "Al-Muizz Street runs through the middle of the walled Fatimid city. At first light it is a corridor of carved facades with almost nobody in it.",
+        "This is an exterior walk. Look at gates, walls and minarets from the street and come back for the interiors.",
       ],
       ar: [
-        "شارع المعز يشقّ قلب المدينة الفاطمية المسوّرة. قبل الظهر يصير سوقًا. ومع أول الضوء هو ممرّ من الواجهات المنقوشة يكاد يخلو من الناس.",
-        "هذه جولة من الخارج. الآثار تفتح في وقت لاحق من النهار، فتأمّل البوابات والأسوار والمآذن من الشارع، وعُد لاحقًا لترى الداخل.",
+        "شارع المعز يشقّ قلب المدينة الفاطمية المسوّرة. ومع أول الضوء هو ممرّ من الواجهات المنقوشة يكاد يخلو من الناس.",
+        "هذه جولة من الخارج. تأمّل البوابات والأسوار والمآذن من الشارع، وعُد لترى الداخل.",
       ],
     },
     caption: {
@@ -276,8 +268,8 @@ export const editions: Record<EditionKey, Edition> = {
         place: "bab-al-futuh",
         name: { en: "Bab al-Futuh", ar: "باب الفتوح" },
         detail: {
-          en: "The northern gate of Fatimid Cairo, built in 1087 with two rounded stone towers.",
-          ar: "البوابة الشمالية للقاهرة الفاطمية، بُنيت عام 1087 ببرجين حجريين مستديرين.",
+          en: "The northern gate of Fatimid Cairo, completed in its present form in 1087 with two rounded stone towers.",
+          ar: "البوابة الشمالية للقاهرة الفاطمية، اكتملت بصورتها الحالية عام 1087 ببرجين حجريين مستديرين.",
         },
         why: {
           en: "Enter the old city the way it was meant to be entered, before carts and deliveries fill the archway.",
@@ -296,8 +288,8 @@ export const editions: Record<EditionKey, Edition> = {
           ar: "الحجر الفاتح يلتقط أول الضوء، والمئذنتان تظهران بوضوح فوق السور من الشارع.",
         },
         note: {
-          en: "At this hour, see it from outside unless it is open for prayer.",
-          ar: "في هذه الساعة شاهده من الخارج، إلا إذا كان مفتوحًا للصلاة.",
+          en: "A functioning mosque. At this hour, see it from outside.",
+          ar: "مسجد ما زال يعمل. في هذه الساعة شاهده من الخارج.",
         },
       },
       {
@@ -312,8 +304,8 @@ export const editions: Record<EditionKey, Edition> = {
           ar: "والأكشاك مغلقة تستطيع أن تبتعد بما يكفي لترى الواجهة كلها مرة واحدة.",
         },
         note: {
-          en: "Interiors open later in the day. This edition is the street view.",
-          ar: "الداخل يُفتح في وقت لاحق من النهار. هذه النسخة للمشاهدة من الشارع.",
+          en: "This edition is the street view.",
+          ar: "هذه النسخة للمشاهدة من الشارع.",
         },
       },
     ],
@@ -328,19 +320,19 @@ export const editions: Record<EditionKey, Edition> = {
   "cairo-afternoon": {
     city: "cairo",
     time: "afternoon",
-    headline: { en: "Cairo in the afternoon shade", ar: "القاهرة في ضلّ العصر" },
+    headline: { en: "Cairo in the afternoon shade", ar: "القاهرة في ظلّ العصر" },
     excerpt: {
-      en: "When the streets are at their hottest, the city's oldest mosque offers long brick arcades and a courtyard the size of a field. Next door, two old houses keep the sun behind wooden screens.",
-      ar: "حين يبلغ الحرّ ذروته في الشوارع، يقدّم أقدم مساجد المدينة أروقة طويلة من الطوب وصحنًا بحجم حقل. وبجواره بيتان قديمان يحجبان الشمس خلف المشربيات.",
+      en: "When the streets are at their hottest, the oldest well-preserved mosque in Egypt offers long brick arcades and a courtyard the size of a field. Next door, two old houses keep the sun behind wooden screens.",
+      ar: "حين يبلغ الحرّ ذروته في الشوارع، يقدّم أقدم مسجد محفوظ جيدًا في مصر أروقة طويلة من الطوب وصحنًا بحجم حقل. وبجواره بيتان قديمان يحجبان الشمس خلف المشربيات.",
     },
     story: {
       en: [
-        "Cairo has been building against the sun for more than a thousand years. Arcades, thick walls and screened windows are all answers to the same afternoon.",
-        "The three stops sit within a short walk of each other south of the Citadel. Move slowly, stay under cover where the buildings offer it, and save the open square for last.",
+        "Arcades, thick walls and screened windows are all answers to the same afternoon.",
+        "The three stops sit within a short walk of each other. Move slowly, stay under cover where the buildings offer it, and save the open square for last.",
       ],
       ar: [
-        "القاهرة تبني في مواجهة الشمس منذ أكثر من ألف عام. الأروقة والجدران السميكة والمشربيات كلها إجابات عن العصرية نفسها.",
-        "المحطات الثلاث متقاربة جنوب القلعة. تحرّك على مهل، وابقَ تحت السقف حيث تتيحه المباني، واترك الميدان المكشوف للآخر.",
+        "الأروقة والجدران السميكة والمشربيات كلها إجابات عن العصرية نفسها.",
+        "المحطات الثلاث متقاربة. تحرّك على مهل، وابقَ تحت السقف حيث تتيحه المباني، واترك الميدان المكشوف للآخر.",
       ],
     },
     caption: {
@@ -353,8 +345,8 @@ export const editions: Record<EditionKey, Edition> = {
         place: "ibn-tulun",
         name: { en: "Mosque of Ibn Tulun", ar: "جامع أحمد بن طولون" },
         detail: {
-          en: "Built between 876 and 879 and the largest mosque in Cairo by area. Its minaret has an outside spiral stair.",
-          ar: "بُني بين عامي 876 و879 وهو أكبر مساجد القاهرة مساحة. لمئذنته سلّم حلزوني من الخارج.",
+          en: "Built between 876 and 879 and one of the largest mosques in Egypt by area. Its minaret has an outside spiral stair.",
+          ar: "بُني بين عامي 876 و879 وهو من أكبر مساجد مصر مساحة. لمئذنته سلّم حلزوني من الخارج.",
         },
         why: {
           en: "Arcades run around all four sides of the courtyard, so there is always a shaded side to walk.",
@@ -377,8 +369,8 @@ export const editions: Record<EditionKey, Edition> = {
         place: "sultan-hassan",
         name: { en: "Mosque-Madrasa of Sultan Hassan", ar: "مسجد ومدرسة السلطان حسن" },
         detail: {
-          en: "Built between 1356 and 1363 below the Citadel, with one of the tallest entrance portals in the city.",
-          ar: "بُني بين عامي 1356 و1363 أسفل القلعة، وله واحد من أعلى المداخل في المدينة.",
+          en: "Built between 1356 and 1363 in Salah al-Din Square, facing the Citadel, with an entrance portal 38 metres high.",
+          ar: "بُني بين عامي 1356 و1363 في ميدان صلاح الدين مقابل القلعة، وله مدخل ارتفاعه 38 مترًا.",
         },
         why: {
           en: "By late afternoon the high walls throw shade across the lane between this mosque and its neighbour, al-Rifa'i.",

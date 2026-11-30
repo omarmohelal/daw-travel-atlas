@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { cities, getEdition, timeNames } from "@/content/atlas";
 import type { CityId, EditionKey, Locale, TimeId } from "@/content/types";
 import { editionTitle } from "@/lib/meta";
-import { atlasPath } from "@/lib/paths";
+import { asset, atlasPath } from "@/lib/paths";
 import { atlasView, photoView } from "@/lib/view";
 import { Atlas } from "./Atlas";
 import { EditionIndex } from "./EditionIndex";
@@ -32,7 +32,7 @@ export function atlasMetadata(locale: Locale, city: CityId, time: TimeId): Metad
       title,
       description: e.excerpt[locale],
       url: atlasPath(locale, city, time),
-      images: [{ url: `/photos/${city}-${time}-og.jpg`, width: 1200, height: 630, alt: e.caption[locale] }],
+      images: [{ url: asset(`/photos/${city}-${time}-og.jpg`), width: 1200, height: 630, alt: e.caption[locale] }],
     },
   };
 }
@@ -49,7 +49,7 @@ export function HeroPreload({ city, time }: { city: CityId; time: TimeId }) {
         as="image"
         type="image/avif"
         media="(max-width: 699px)"
-        imageSrcSet={tall.widths.map((w) => `/photos/${id}-tall-${w}.avif ${w}w`).join(", ")}
+        imageSrcSet={tall.widths.map((w) => `${asset(`/photos/${id}-tall-${w}.avif`)} ${w}w`).join(", ")}
         imageSizes="100vw"
         fetchPriority="high"
       />
@@ -58,8 +58,8 @@ export function HeroPreload({ city, time }: { city: CityId; time: TimeId }) {
         as="image"
         type="image/avif"
         media="(min-width: 700px)"
-        imageSrcSet={wide.widths.map((w) => `/photos/${id}-wide-${w}.avif ${w}w`).join(", ")}
-        imageSizes="(max-width: 1099px) 100vw, 62vw"
+        imageSrcSet={wide.widths.map((w) => `${asset(`/photos/${id}-wide-${w}.avif`)} ${w}w`).join(", ")}
+        imageSizes="100vw"
         fetchPriority="high"
       />
     </>

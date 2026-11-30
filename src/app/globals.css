@@ -8,6 +8,9 @@
 */
 
 /* ---------- 1. Tokens ---------- */
+/* Built from the shared foundation (mockups/shared/tokens.css, measured in specimen.html).
+   Three layers: primitives, an hour ramp (Dawn blush, Afternoon cream, Dusk dark), and a city accent per hour.
+   The older semantic names (--page, --ink, --muted ...) are kept as aliases so every page follows the ramp. */
 :root {
   /* type */
   --font-display: var(--font-serif), var(--font-ar-display), "Times New Roman", serif;
@@ -32,59 +35,125 @@
   --s-9: 6rem;
   --gutter: clamp(1rem, 4vw, 3rem);
   --measure: 62ch;
+  --mast: 4rem;
 
   /* shape and motion */
   --r-sm: 2px;
   --r-md: 4px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --fast: 160ms;
   --base: 240ms;
   --slow: 700ms;
-
-  /* Istanbul (default): ferry blue, warm paper, a vermilion detail */
-  --page: #f4eee3;
-  --raised: #fbf7ef;
-  --ink: #15212c;
-  --ink-2: #3f4b57;
-  --muted: #5d6772;
-  --accent: #1d4e7a;
-  --on-accent: #ffffff;
-  --detail: #c93f25;
-  --line: color-mix(in oklab, var(--ink) 18%, var(--page));
-  --wash: color-mix(in oklab, var(--accent) 8%, var(--page));
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fast: 0.01ms;
+    --base: 0.01ms;
+    --slow: 0.01ms;
+  }
 }
 
-/* The destination palette follows whatever edition is on screen, masthead and footer included. */
-body:has(.theme[data-city="cairo"]),
-[data-city="cairo"] {
-  /* limestone, ink, deep mulberry */
-  --page: #ece5d5;
-  --raised: #f6f1e4;
-  --ink: #1d1a17;
-  --ink-2: #48423a;
-  --muted: #645c50;
-  --accent: #6b1f3c;
-  --detail: #6b1f3c;
+/* Hour ramps. surface-0 page, -1 raised, -2 sunken; ink-0 text, -1 secondary, -2 tertiary (4.5:1 on every surface);
+   line is decoration, edge the 3:1 boundary of controls; text over a photograph sits on --scrim in --on-photo. */
+:root,
+[data-time="dawn"],
+body:has(.theme[data-time="dawn"]) {
+  color-scheme: light;
+  --surface-0: oklch(0.968 0.012 35);
+  --surface-1: oklch(0.94 0.02 33);
+  --surface-2: oklch(0.905 0.03 32);
+  --ink-0: oklch(0.25 0.02 330);
+  --ink-1: oklch(0.36 0.02 332);
+  --ink-2: oklch(0.45 0.02 335);
+  --line: oklch(0.84 0.025 30);
+  --edge: oklch(0.58 0.03 330);
+  --on-photo: oklch(0.985 0.006 60);
+  --scrim: oklch(0.2 0.025 330 / 0.66);
+  --stage: oklch(0.2 0.025 330);
 }
-body:has(.theme[data-city="siwa"]),
-[data-city="siwa"] {
-  /* chalk, olive, dusk blue */
-  --page: #f3f1e6;
-  --raised: #fbf9f1;
-  --ink: #1f261d;
-  --ink-2: #444c3f;
-  --muted: #5f6658;
-  --accent: #4f5d27;
-  --detail: #2f4c78;
+[data-time="afternoon"],
+body:has(.theme[data-time="afternoon"]) {
+  color-scheme: light;
+  --surface-0: oklch(0.976 0.014 95);
+  --surface-1: oklch(0.947 0.024 92);
+  --surface-2: oklch(0.912 0.034 88);
+  --ink-0: oklch(0.24 0.03 205);
+  --ink-1: oklch(0.36 0.03 205);
+  --ink-2: oklch(0.45 0.03 200);
+  --line: oklch(0.85 0.028 92);
+  --edge: oklch(0.58 0.04 200);
+  --on-photo: oklch(0.985 0.008 95);
+  --scrim: oklch(0.2 0.03 205 / 0.66);
+  --stage: oklch(0.2 0.03 205);
 }
+[data-time="dusk"],
+body:has(.theme[data-time="dusk"]) {
+  color-scheme: dark;
+  --surface-0: oklch(0.2 0.018 300);
+  --surface-1: oklch(0.245 0.022 300);
+  --surface-2: oklch(0.295 0.026 300);
+  --ink-0: oklch(0.955 0.01 300);
+  --ink-1: oklch(0.87 0.014 300);
+  --ink-2: oklch(0.77 0.02 295);
+  --line: oklch(0.36 0.03 300);
+  --edge: oklch(0.6 0.035 300);
+  --on-photo: oklch(0.975 0.01 300);
+  --scrim: oklch(0.14 0.02 295 / 0.66);
+  --stage: oklch(0.14 0.02 295);
+}
+
+/* City accents: accent for buttons and links, on-accent for text on it, detail for the sun bead and small marks. */
+:root,
 [data-city="istanbul"] {
-  --page: #f4eee3;
-  --raised: #fbf7ef;
-  --ink: #15212c;
-  --ink-2: #3f4b57;
-  --muted: #5d6772;
-  --accent: #1d4e7a;
-  --detail: #c93f25;
+  --accent: oklch(0.42 0.09 245);
+  --on-accent: oklch(0.985 0.004 90);
+  --detail: oklch(0.58 0.19 35);
+}
+[data-city="cairo"],
+body:has(.theme[data-city="cairo"]) {
+  --accent: oklch(0.38 0.11 355);
+  --on-accent: oklch(0.985 0.004 90);
+  --detail: oklch(0.5 0.15 355);
+}
+[data-city="siwa"],
+body:has(.theme[data-city="siwa"]) {
+  --accent: oklch(0.43 0.085 125);
+  --on-accent: oklch(0.985 0.004 90);
+  --detail: oklch(0.44 0.1 262);
+}
+[data-time="dusk"][data-city="istanbul"],
+[data-time="dusk"] [data-city="istanbul"],
+body:has(.theme[data-time="dusk"][data-city="istanbul"]) {
+  --accent: oklch(0.75 0.085 240);
+  --on-accent: oklch(0.2 0.02 300);
+  --detail: oklch(0.7 0.17 38);
+}
+[data-time="dusk"][data-city="cairo"],
+[data-time="dusk"] [data-city="cairo"],
+body:has(.theme[data-time="dusk"][data-city="cairo"]) {
+  --accent: oklch(0.75 0.085 352);
+  --on-accent: oklch(0.2 0.02 300);
+  --detail: oklch(0.72 0.13 350);
+}
+[data-time="dusk"][data-city="siwa"],
+[data-time="dusk"] [data-city="siwa"],
+body:has(.theme[data-time="dusk"][data-city="siwa"]) {
+  --accent: oklch(0.76 0.085 125);
+  --on-accent: oklch(0.2 0.02 300);
+  --detail: oklch(0.72 0.1 250);
+}
+
+/* Aliases used across the components. They are computed where the ramp is set, so they follow it. */
+:root,
+body,
+[data-time],
+[data-city] {
+  --page: var(--surface-0);
+  --raised: var(--surface-1);
+  --ink: var(--ink-0);
+  --muted: var(--ink-2);
+  --wash: color-mix(in oklab, var(--accent) 8%, var(--surface-0));
 }
 
 /* ---------- 2. Base ---------- */
@@ -216,13 +285,12 @@ main:focus {
   letter-spacing: -0.015em;
 }
 
+/* Small labels in sentence case: weight and colour carry the hierarchy, not capitals. */
 .label,
 .kicker {
-  font-size: var(--t-xs);
+  font-size: var(--t-sm);
   font-weight: 600;
   line-height: 1.35;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
   color: var(--ink-2);
 }
 :lang(ar) .label,
@@ -410,11 +478,14 @@ main:focus {
 
 /* Masthead */
 .masthead {
+  position: relative;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--s-4);
-  min-block-size: 56px;
+  min-block-size: var(--mast);
+  background: var(--page);
   padding-inline: var(--gutter);
   border-block-end: 1px solid var(--line);
 }
@@ -424,31 +495,67 @@ main:focus {
   min-block-size: 44px;
   text-decoration: none;
 }
-.wordmark {
+/* The lockup: DAW and ضَوّ on one baseline under one arc that ends in the sun bead (mockups/shared/brand.js). */
+.lockup {
+  --ar-k: 0.9;
+  --bead-right: calc(var(--ar-k) * 0.2em);
+  --arc-rise: 0.52em;
+  --bead-d: 0.16em;
+  position: relative;
   display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  direction: ltr;
+  align-items: baseline;
+  gap: 0.2em;
+  padding-block-start: calc(var(--arc-rise) + 0.3em);
+  font-size: 1.75rem;
+  color: var(--ink);
   line-height: 1;
+  white-space: nowrap;
+  direction: ltr;
 }
-.wordmark__en {
+.lockup--ar {
+  direction: rtl;
+  --ar-k: 1;
+}
+.lockup__en {
   font-family: var(--font-serif), serif;
-  font-size: 1.625rem;
-  letter-spacing: 0.06em;
+  font-size: 1em;
+  letter-spacing: 0.01em;
 }
-.wordmark__sun {
-  inline-size: 9px;
-  block-size: 9px;
-  border-radius: 50%;
-  background: var(--detail);
-  transition: background-color var(--slow) var(--ease);
-}
-.wordmark__ar {
+.lockup__ar {
   font-family: var(--font-ar-display), serif;
   font-weight: 700;
-  font-size: 1.5rem;
-  line-height: 1.6;
-  margin-block-start: -0.35em;
+  font-size: calc(var(--ar-k) * 1em);
+  letter-spacing: 0;
+}
+.lockup--ar .lockup__en {
+  font-size: 0.82em;
+}
+.lockup__arc {
+  position: absolute;
+  left: 0;
+  top: 0.12em;
+  width: calc(100% - var(--bead-right));
+  height: var(--arc-rise);
+  overflow: visible;
+  pointer-events: none;
+}
+.lockup__arc path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5px;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.lockup__bead {
+  position: absolute;
+  right: var(--bead-right);
+  top: calc(0.12em + var(--arc-rise));
+  width: var(--bead-d);
+  height: var(--bead-d);
+  border-radius: 50%;
+  background: var(--detail);
+  transform: translate(50%, -50%);
+  transition: background-color var(--slow) var(--ease);
 }
 .masthead__nav {
   display: flex;
@@ -507,9 +614,6 @@ main:focus {
   line-height: 1;
 }
 @media (min-width: 700px) {
-  .masthead {
-    min-block-size: 64px;
-  }
   .nav-link--wide {
     display: inline-flex;
   }
@@ -518,77 +622,67 @@ main:focus {
   }
 }
 
-/* Hero */
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "cities" "figure" "times" "head" "body" "cta";
-  padding-block-end: var(--s-7);
-}
-.cities {
-  grid-area: cities;
-  padding-inline: var(--gutter);
-}
-.cities ul {
+/* Opening: the Light Arc.
+   One photograph fills the stage; one flat scrim panel holds the city, the edition title, the light arc
+   (the hour control) and the route action. Phone first: photograph on top, the panel below overlapping it
+   by 24px so no subject sits under text. From 900px the panel floats low on the side the photograph leaves
+   free (data-side, set per photograph). Photographs are cropped only, never filtered. */
+.stage {
+  position: relative;
   display: flex;
-  gap: var(--s-5);
+  flex-direction: column;
+  min-block-size: calc(100svh - var(--mast));
+  background: var(--stage);
+  isolation: isolate;
 }
-.cities a {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 48px;
-  font-family: var(--font-display);
-  font-size: var(--t-xl);
-  line-height: 1.2;
-  color: var(--muted);
-  text-decoration: none;
-  transition: color var(--base) var(--ease);
+/* The photograph gets a fixed share of the screen, sized to leave room for the panel at its tallest.
+   It must not take "whatever is left": then a late web font that rewraps the title would move the panel. */
+.stage__photo {
+  --panel-room: 25.5rem;
+  position: relative;
+  flex: none;
+  block-size: max(15rem, calc(100svh - var(--mast) - var(--panel-room) + 1.5rem));
+  overflow: hidden;
+  background: var(--surface-2);
 }
-:lang(ar) .cities a {
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-.cities a:hover {
-  color: var(--ink);
-}
-.cities a[aria-current] {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: var(--detail);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.4em;
-}
-.hero__figure {
-  grid-area: figure;
-  min-inline-size: 0;
-}
-.frame--hero {
-  aspect-ratio: 8 / 9;
-  max-block-size: 40svh;
-  inline-size: 100%;
-}
-.frame__layer {
+.stage__layer {
   position: absolute;
   inset: 0;
   transition: opacity var(--slow) var(--ease);
 }
-.frame__layer[data-state="wait"] {
+.stage__layer[data-state="wait"] {
   opacity: 0;
+}
+.stage__layer picture,
+.stage__layer img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.stage__layer img {
+  object-fit: cover;
+  object-position: var(--pm);
+}
+@media (min-width: 700px) {
+  .stage__layer img {
+    object-position: var(--pd);
+  }
 }
 .frame__progress {
   position: absolute;
   inset-inline: 0;
-  inset-block-end: 0;
+  inset-block-start: 0;
   block-size: 3px;
   background: var(--detail);
   transform: scaleX(0);
   transform-origin: 0 50%;
   opacity: 0;
+  z-index: 2;
 }
 [dir="rtl"] .frame__progress {
   transform-origin: 100% 50%;
 }
-.frame[data-loading] .frame__progress {
+[data-loading] > .frame__progress {
   opacity: 1;
   /* Only runs while a photograph is loading. */
   animation: progress 1.6s var(--ease) infinite;
@@ -604,115 +698,6 @@ main:focus {
     transform: scaleX(0.95);
   }
 }
-.hero .caption {
-  padding-inline: var(--gutter);
-  min-block-size: 4.5em;
-}
-
-/* Time control: three large choices, the active one carried by a sliding block. */
-.times {
-  grid-area: times;
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-inline: var(--gutter);
-  margin-block-start: var(--s-2);
-  border: 1px solid var(--ink);
-  border-radius: var(--r-sm);
-  background: var(--raised);
-  isolation: isolate;
-}
-.times__bead {
-  position: absolute;
-  z-index: -1;
-  inset-block: 0;
-  inset-inline-start: 0;
-  inline-size: calc(100% / 3);
-  background: var(--ink);
-  transform: translateX(calc(var(--i) * 100%));
-  transition: transform 420ms var(--ease);
-}
-[dir="rtl"] .times__bead {
-  transform: translateX(calc(var(--i) * -100%));
-}
-.times__opt {
-  display: flex;
-  /* Phones: icon above the word, so the longest label never clips at 360px. */
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  min-block-size: 64px;
-  padding: var(--s-2) var(--s-1);
-  cursor: pointer;
-  color: var(--ink);
-  transition: color var(--base) var(--ease), background-color var(--base) var(--ease);
-  -webkit-tap-highlight-color: transparent;
-}
-.times__opt + .times__opt {
-  border-inline-start: 1px solid var(--line);
-}
-.times__opt:hover:not([data-active]) {
-  background: var(--wash);
-}
-.times__opt[data-active] {
-  color: var(--page);
-  border-inline-start-color: transparent;
-}
-.times__opt[data-active] + .times__opt {
-  border-inline-start-color: transparent;
-}
-.times__opt[data-active] .sun-icon circle {
-  fill: color-mix(in oklab, var(--detail) 55%, #fff);
-}
-.times__opt input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-.times__opt:has(input:focus-visible) {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-  border-radius: var(--r-sm);
-  z-index: 1;
-}
-.times__text {
-  display: grid;
-  min-inline-size: 0;
-}
-.times__name {
-  font-weight: 600;
-  font-size: var(--t-base);
-  line-height: 1.3;
-}
-.times__line {
-  display: none;
-}
-
-.hero__head {
-  grid-area: head;
-  padding-inline: var(--gutter);
-  padding-block-start: var(--s-5);
-}
-.hero__headline {
-  margin-block-start: var(--s-3);
-  max-inline-size: 13ch;
-}
-:lang(ar) .hero__headline {
-  max-inline-size: 15ch;
-}
-/* Phones and tablets: the primary action rides the bottom edge while the hero is on screen. */
-.hero__cta {
-  grid-area: cta;
-  position: sticky;
-  inset-block-end: 0;
-  z-index: 4;
-  margin-block-start: var(--s-5);
-  padding: var(--s-3) var(--gutter) calc(var(--s-3) + env(safe-area-inset-bottom, 0px));
-  background: var(--page);
-  border-block-start: 1px solid var(--line);
-}
-/* Text that only reserves height: every edition of the city shares one grid cell. */
 .stack {
   display: grid;
 }
@@ -725,152 +710,361 @@ main:focus {
   pointer-events: none;
   user-select: none;
 }
-.hero__cta .btn {
-  inline-size: 100%;
+
+/* Photo credit: one tap away, in the top corner of the photograph, never between the controls. */
+.credit {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: var(--s-3);
+  inset-inline-end: var(--s-3);
+  max-inline-size: min(28rem, calc(100% - 2 * var(--s-3)));
+  background: var(--scrim);
+  color: var(--on-photo);
+  border-radius: var(--r-sm);
+  font-size: var(--t-xs);
 }
-.hero__body {
-  grid-area: body;
-  padding-inline: var(--gutter);
-  padding-block-start: var(--s-6);
-  display: grid;
-  gap: var(--s-5);
-}
-.hero__excerpt {
-  font-size: var(--t-lg);
-  line-height: 1.5;
-  max-inline-size: var(--measure);
-  text-wrap: pretty;
-}
-:lang(ar) .hero__excerpt {
-  line-height: 1.85;
-}
-.preview .label {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--s-1) var(--s-3);
-}
-.preview__meta {
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--muted);
-  font-size: var(--t-sm);
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0 var(--s-2);
-}
-.preview__meta span + span::before {
-  content: "·";
-  margin-inline-end: var(--s-2);
-}
-.preview ol {
-  margin-block-start: var(--s-3);
-  display: grid;
-  gap: var(--s-2);
-  /* Room for the longest stop list of this city, so the list never changes the height. */
-  min-block-size: calc(var(--rows, 3) * 2.0833rem + (var(--rows, 3) - 1) * var(--s-2));
-  align-content: start;
-}
-.preview li {
+.credit summary {
   display: flex;
   align-items: center;
+  gap: var(--s-2);
+  min-block-size: 44px;
+  padding-inline: var(--s-3);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.credit summary::-webkit-details-marker {
+  display: none;
+}
+.credit summary::after {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  margin-inline-start: var(--s-1);
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.credit[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+.credit p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--s-4);
+  padding: 0 var(--s-3) var(--s-2);
+  line-height: 1.5;
+}
+.credit p span {
+  flex: 1 0 100%;
+}
+.credit a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+/* The panel: always the dark scrim of the hour, so its contrast never depends on the photograph. */
+.panel {
+  --ink: var(--on-photo);
+  --muted: color-mix(in oklch, var(--on-photo) 80%, transparent);
+  --line: color-mix(in oklch, var(--on-photo) 40%, transparent);
+  --edge: color-mix(in oklch, var(--on-photo) 70%, transparent);
+  position: relative;
+  z-index: 4;
+  margin-block-start: -1.5rem;
+  display: grid;
   gap: var(--s-3);
+  padding: var(--s-4) var(--gutter) var(--s-5);
+  background: var(--stage);
+  color: var(--on-photo);
+}
+.panel :focus-visible {
+  outline-color: var(--on-photo);
+}
+.cities ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--s-1);
+  margin-inline-start: calc(-1 * var(--s-2));
+  list-style: none;
+}
+.cities a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: var(--s-2);
+  color: var(--muted);
+  font-size: var(--t-sm);
   font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--r-sm);
+  transition: color var(--base) var(--ease);
+}
+.cities a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.cities a[aria-current] {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.1;
+  text-decoration: underline;
+  text-decoration-color: var(--detail);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+}
+:lang(ar) .cities a[aria-current] {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.panel__headline {
+  font-size: clamp(1.875rem, 8.4vw, 2.25rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+:lang(ar) .panel__headline {
+  font-size: clamp(1.625rem, 7.2vw, 1.875rem);
+  line-height: 1.4;
+}
+.panel__control {
+  display: grid;
+  gap: var(--s-3);
+  max-inline-size: 23rem;
 }
 
-@media (min-width: 700px) {
-  .frame--hero {
-    aspect-ratio: 3 / 2;
-    max-block-size: none;
-  }
-  .times__opt {
-    flex-direction: row;
-    justify-content: flex-start;
-    align-items: flex-start;
-    gap: var(--s-3);
-    min-block-size: 88px;
-    padding: var(--s-3) var(--s-4);
-  }
-  .times__line {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    font-size: var(--t-sm);
-    line-height: 1.35;
-    opacity: 0.82;
-    overflow: hidden;
-    text-wrap: balance;
-  }
-  :lang(ar) .times__line {
-    line-height: 1.7;
-  }
-  .hero__cta .btn {
-    inline-size: auto;
-  }
+/* The arc: the shared drawing with three radio buttons on it. */
+.arc {
+  min-inline-size: 0;
+  border: 0;
+}
+.arc__figure {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 356 / 80;
+}
+.arc__figure svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+[dir="rtl"] .arc__figure svg {
+  transform: scaleX(-1);
+}
+.arc__figure path,
+.arc__figure circle {
+  vector-effect: non-scaling-stroke;
+}
+.arc__horizon {
+  stroke: var(--line);
+  stroke-width: 1px;
+  fill: none;
+}
+.arc__track {
+  stroke: var(--edge);
+  stroke-width: 1.5px;
+  fill: none;
+}
+.arc__lit {
+  stroke: var(--ink);
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  fill: none;
+}
+.arc__route {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5px;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 7;
+}
+.arc__end {
+  fill: var(--stage);
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+.arc__end-dot,
+.arc__bead {
+  fill: var(--detail);
+}
+.arc__bead {
+  stroke: var(--stage);
+  stroke-width: 3px;
+  paint-order: stroke;
+  transition: fill var(--slow) var(--ease);
+}
+.arc__stop {
+  fill: var(--stage);
+  stroke: var(--edge);
+  stroke-width: 1.5px;
+}
+.arc__hit {
+  position: absolute;
+  inset-inline-start: calc(var(--x) * 1%);
+  inset-block-start: calc(var(--y) * 1%);
+  inline-size: 48px;
+  block-size: 48px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  cursor: pointer;
+}
+[dir="rtl"] .arc__hit {
+  translate: 50% -50%;
+}
+.arc__labels {
+  position: relative;
+  block-size: 44px;
+  margin-block-start: var(--s-1);
+}
+.arc__label {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: calc(var(--x) * 1%);
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 56px;
+  block-size: 44px;
+  padding-inline: var(--s-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: var(--r-sm);
+}
+[dir="rtl"] .arc__label {
+  translate: 50% 0;
+}
+/* Dawn sits at the very start of the arc: keep its label inside the panel. */
+.arc__label:first-child {
+  translate: -30% 0;
+}
+[dir="rtl"] .arc__label:first-child {
+  translate: 30% 0;
+}
+.arc__label input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.arc__label:has(:checked) span {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--detail);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.35em;
+}
+.arc__label:has(:focus-visible) {
+  outline: 2px solid var(--on-photo);
+  outline-offset: 0;
+}
+:lang(ar) .arc__label {
+  font-size: 1rem;
 }
 
-@media (min-width: 1100px) {
-  .hero {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
-    grid-template-areas:
-      "cities figure"
-      "head   figure"
-      "body   figure"
-      "cta    times";
-    column-gap: var(--s-7);
-    padding-inline-start: var(--gutter);
-    padding-block: var(--s-4) var(--s-8);
+.panel__go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-4);
+}
+.first-stop {
+  display: grid;
+  min-inline-size: 0;
+}
+.first-stop__label {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--muted);
+}
+.first-stop__name {
+  font-weight: 500;
+  line-height: 1.35;
+}
+.btn--photo {
+  background: var(--on-photo);
+  color: var(--stage);
+}
+.btn--photo:hover {
+  background: color-mix(in oklch, var(--on-photo) 85%, var(--detail));
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@media (min-width: 640px) {
+  .stage__photo {
+    --panel-room: 18.5rem;
   }
-  .cities,
-  .hero__head,
-  .hero__body,
-  .hero__cta {
-    padding-inline: 0;
-  }
-  .hero__head {
-    padding-block-start: var(--s-4);
-  }
-  .hero__headline {
-    font-size: clamp(3.25rem, 1rem + 3.9vw, 4.75rem);
-  }
-  :lang(ar) .hero__headline {
-    font-size: clamp(2.75rem, 0.9rem + 3.3vw, 4rem);
-  }
-  /* The headline holds the top, the summary and stops sit on the button: one gap, not three. */
-  .hero__body {
+  .panel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    column-gap: var(--s-6);
+    align-items: end;
     padding-block: var(--s-5);
-    gap: var(--s-4);
-    align-content: end;
   }
-  .hero__excerpt {
-    font-size: var(--t-base);
-    line-height: 1.55;
+  .panel__headline {
+    font-size: 2.5rem;
   }
-  .hero__cta {
-    position: static;
-    display: grid;
-    align-self: stretch;
+  :lang(ar) .panel__headline {
+    font-size: 2.125rem;
+  }
+}
+
+/* Wide screens: the photograph is the whole stage and the panel floats low on its free side.
+   Below 1200px the panel would cover most of the frame, so the stacked layout holds until then. */
+@media (min-width: 1200px) {
+  .stage {
+    display: block;
+    block-size: calc(100svh - var(--mast));
+    min-block-size: 36rem;
+  }
+  .stage__photo {
+    position: absolute;
+    inset: 0;
+    block-size: auto;
+  }
+  .credit {
+    inset-block-start: var(--s-4);
+    inset-inline-end: var(--s-4);
+  }
+  .panel {
+    position: absolute;
     margin: 0;
-    padding: 0;
-    border: 0;
-    background: none;
+    inset-block-end: var(--s-5);
+    inline-size: min(46rem, calc(100% - 2 * var(--s-5)));
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    padding: var(--s-5);
+    background: var(--scrim);
+    border-radius: var(--r-md);
   }
-  .hero__cta .btn {
-    block-size: 100%;
-    min-block-size: 76px;
-    inline-size: 100%;
-    justify-content: space-between;
-    font-size: var(--t-lg);
+  /* Physical sides on purpose: the photograph is not mirrored in Arabic, so neither is the space it leaves. */
+  .stage[data-side="left"] .panel {
+    left: var(--s-5);
   }
-  .hero .caption {
-    padding-inline: 0 var(--gutter);
-    min-block-size: 3.2em;
+  .stage[data-side="right"] .panel {
+    right: var(--s-5);
   }
-  .times {
-    margin-inline: 0 var(--gutter);
-    margin-block-start: 0;
+  .stage[data-side="right"] .credit {
+    inset-inline-end: auto;
+    left: var(--s-4);
+  }
+  .panel__headline {
+    font-size: 3rem;
+  }
+  :lang(ar) .panel__headline {
+    font-size: 2.25rem;
   }
 }
 
@@ -1126,6 +1320,39 @@ main:focus {
   gap: var(--s-3);
   margin-block-end: var(--s-5);
 }
+.route__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-5);
+}
+
+/* The city drawing: line work in the page ink, the accent on the one thing the route is about. */
+.city-mark {
+  flex: none;
+  inline-size: 7.5rem;
+  block-size: auto;
+  color: var(--ink);
+  overflow: visible;
+}
+[dir="rtl"] .city-mark {
+  transform: scaleX(-1);
+}
+.city-mark__ink {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.city-mark__accent {
+  fill: var(--detail);
+  stroke: none;
+}
+.city-mark__accent-line {
+  stroke: var(--detail);
+}
 .route__meta {
   display: flex;
   flex-wrap: wrap;
@@ -1146,18 +1373,29 @@ main:focus {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--s-4);
 }
-/* Phones: the map sticks to the top while the list scrolls under it, so the selection is always in view. */
+/* Phones: the map and the selected stop stick to the top while the list scrolls under them,
+   so the selection and its close-up are always in view. */
 .map {
   display: contents;
 }
-.map__canvas {
+.map__sticky {
   order: 1;
   position: sticky;
   inset-block-start: 0;
   z-index: 5;
+  display: grid;
+  gap: var(--s-2);
+  padding-block: var(--s-2);
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  background: var(--raised);
+  border-block-end: 1px solid var(--line);
+}
+.map__canvas {
+  position: relative;
   aspect-ratio: 4 / 3;
   /* Always exactly 4:3 so pins sit on the right spot of the tiles; on short screens it narrows instead of cropping. */
-  inline-size: min(100%, calc(42svh * 4 / 3));
+  inline-size: min(100%, calc(30svh * 4 / 3));
   justify-self: center;
   overflow: hidden;
   background: var(--wash);
@@ -1179,6 +1417,13 @@ main:focus {
   mix-blend-mode: multiply;
   opacity: 0.62;
   filter: contrast(0.95);
+}
+/* Dusk is a dark page: multiply would sink the tiles into it, so the map is drawn light-on-dark instead.
+   (This is the generated street map, not a photograph; photographs are never filtered.) */
+[data-time="dusk"] .map__tiles {
+  mix-blend-mode: screen;
+  opacity: 0.5;
+  filter: invert(1) hue-rotate(180deg) contrast(0.9);
 }
 .map__canvas[data-failed] {
   background-image: repeating-linear-gradient(135deg, color-mix(in oklab, var(--ink) 7%, transparent) 0 1px, transparent 1px 10px);
@@ -1279,7 +1524,90 @@ main:focus {
   gap: var(--s-3);
 }
 .stop {
-  scroll-margin-block-start: calc(min(42svh, 75vw) + var(--s-5));
+  scroll-margin-block-start: calc(min(30svh, 75vw) + 8rem);
+}
+
+/* The selected stop up close. Phones: one compact row under the map. Wide screens: a card under the map. */
+.focus {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-3);
+  margin: 0;
+}
+.focus__photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+}
+.focus__photo img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  animation: focus-in var(--base) var(--ease);
+}
+@keyframes focus-in {
+  from {
+    opacity: 0;
+  }
+}
+.focus__text {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.focus__count {
+  font-size: var(--t-xs);
+  font-weight: 600;
+  color: var(--muted);
+}
+.focus__name {
+  font-weight: 600;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.focus__credit {
+  font-size: var(--t-xs);
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.focus__credit a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+.focus__nav {
+  display: flex;
+  gap: var(--s-1);
+}
+.focus__step {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: var(--page);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color var(--base) var(--ease), opacity var(--base) var(--ease);
+}
+.focus__step:hover:not(:disabled) {
+  background: var(--wash);
+}
+.focus__step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.focus__step--prev .icon-dir {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .focus__step--prev .icon-dir {
+  transform: none;
 }
 .stop__leg {
   display: flex;
@@ -1388,9 +1716,37 @@ main:focus {
     position: sticky;
     inset-block-start: var(--s-5);
   }
+  .map__sticky {
+    position: static;
+    gap: var(--s-3);
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
   .map__canvas {
-    position: relative;
     inline-size: 100%;
+  }
+  .focus {
+    grid-template-columns: 9rem minmax(0, 1fr) auto;
+    padding: var(--s-3);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    background: var(--page);
+  }
+  .focus__name {
+    font-family: var(--font-display);
+    font-size: 1.375rem;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+  :lang(ar) .focus__name {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .focus__nav {
+    flex-direction: column;
   }
   .stop {
     scroll-margin-block-start: var(--s-5);
@@ -1547,12 +1903,8 @@ main:focus {
   align-items: center;
   gap: var(--s-3);
 }
-.fieldbook__group h2::before {
-  content: "";
-  inline-size: 10px;
-  block-size: 10px;
-  border-radius: 50%;
-  background: var(--detail);
+.fieldbook__group h2 .city-mark {
+  inline-size: 5.5rem;
 }
 .fieldbook__group ul {
   display: grid;
@@ -1560,8 +1912,8 @@ main:focus {
 }
 .saved {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--s-3);
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: var(--s-3) var(--s-4);
   padding: var(--s-4);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
@@ -1587,14 +1939,38 @@ main:focus {
   color: var(--ink-2);
   max-inline-size: var(--measure);
 }
+.saved__photo {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--r-sm);
+}
+.saved__photo img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.saved__edition {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+}
 .saved__remove {
+  grid-column: 2;
   justify-self: start;
 }
 @media (min-width: 700px) {
   .saved {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: 10rem minmax(0, 1fr) auto;
     align-items: start;
     padding: var(--s-5);
+  }
+  .saved__remove {
+    grid-column: 3;
   }
 }
 
@@ -1853,8 +2229,3 @@ main:focus {
   display: block;
 }
 
-@media (min-width: 1100px) {
-  .hero__figure {
-    padding-block-end: var(--s-2);
-  }
-}

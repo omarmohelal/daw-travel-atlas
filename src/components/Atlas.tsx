@@ -5,13 +5,29 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CityId, EditionKey, Locale, TimeId } from "@/content/types";
 import { ui } from "@/content/ui";
-import { atlasPath, parseAtlasPath, routePath } from "@/lib/paths";
+import { atlasPath, parseAtlasPath, routePath, withBase } from "@/lib/paths";
 import { editionTitle } from "@/lib/meta";
 import type { AtlasView } from "@/lib/view";
-import { ArrowIcon, SunIcon } from "./Icons";
+import { ArcControl } from "./ArcControl";
+import { SunIcon } from "./Icons";
 import { Photo } from "./Photo";
 
-const HERO_SIZES = "(max-width: 1099px) 100vw, 62vw";
+/**
+ * Art direction per photograph. `d` is the object-position of the landscape crop, `m` of the phone crop.
+ * `side` is the physical side the panel takes on wide screens: the photographs are never mirrored, so in
+ * Arabic the panel stays on the same side and never covers the subject.
+ */
+const CROP: Record<EditionKey, { d: string; m: string; side: "left" | "right" }> = {
+  "istanbul-dawn": { d: "50% 62%", m: "88% 70%", side: "left" },
+  "istanbul-afternoon": { d: "50% 40%", m: "28% 50%", side: "right" },
+  "istanbul-dusk": { d: "50% 52%", m: "58% 50%", side: "left" },
+  "cairo-dawn": { d: "50% 70%", m: "50% 75%", side: "left" },
+  "cairo-afternoon": { d: "50% 30%", m: "34% 30%", side: "right" },
+  "cairo-dusk": { d: "50% 40%", m: "62% 45%", side: "left" },
+  "siwa-dawn": { d: "50% 50%", m: "50% 55%", side: "left" },
+  "siwa-afternoon": { d: "50% 45%", m: "54% 55%", side: "right" },
+  "siwa-dusk": { d: "50% 60%", m: "60% 60%", side: "left" },
+};
 
 interface Layers {
   /** The selection these layers were computed for. */
@@ -25,8 +41,9 @@ interface Layers {
 }
 
 /**
- * The atlas hero. Destination and time are read from the address (/ar/cairo/dusk), so every state is a
- * real, shareable URL and the browser's back and forward buttons work without extra code.
+ * The opening: one photograph, and one panel where the city, the edition title, the light arc (the hour
+ * control) and the route action sit together. Destination and hour are read from the address
+ * (/ar/cairo/dusk), so every state is a real, shareable URL and back and forward work without extra code.
  */
 export function Atlas({ locale, view, children }: { locale: Locale; view: AtlasView; children?: React.ReactNode }) {
   const t = ui[locale];
@@ -58,7 +75,7 @@ export function Atlas({ locale, view, children }: { locale: Locale; view: AtlasV
   const select = useCallback(
     (nextCity: CityId, nextTime: TimeId) => {
       if (nextCity === city && nextTime === time) return;
-      window.history.pushState(null, "", atlasPath(locale, nextCity, nextTime));
+      window.history.pushState(null, "", withBase(atlasPath(locale, nextCity, nextTime)));
     },
     [city, time, locale],
   );
@@ -80,8 +97,8 @@ export function Atlas({ locale, view, children }: { locale: Locale; view: AtlasV
     setLayers((prev) => (prev.incoming === k && prev.ready ? { ...prev, shown: k, incoming: null, ready: false } : prev));
   }, []);
 
-  // A photograph that is already in memory (seen before, or cached) never fires a load event, so check for it
-  // after each change. Waiting one frame lets the hidden state paint first, which keeps the crossfade.
+  // A photograph that is already in memory never fires a load event, so check for it after each change.
+  // Waiting one frame lets the hidden state paint first, which keeps the crossfade.
   const pending = layers.incoming !== null && !layers.ready ? layers.incoming : null;
   useEffect(() => {
     if (!pending) return;
@@ -98,172 +115,142 @@ export function Atlas({ locale, view, children }: { locale: Locale; view: AtlasV
     };
   }, [pending, settle]);
 
-  // Reserve room for the longest headline, excerpt and stop list among this city's three editions.
-  const siblings = view.times.map((x) => view.editions[`${city}-${x.id}` as EditionKey]);
-  const others = siblings.filter((e) => e !== edition);
-  const rows = Math.max(...siblings.map((e) => e.stops.length));
-
+  // The words change with the photograph, not before it: photo, title and first stop arrive together.
+  // The arc answers the press at once, so the visitor always sees that the choice was taken.
   const visibleKey = layers.incoming && layers.ready ? layers.incoming : layers.shown;
   const visible = view.editions[visibleKey];
   const loading = layers.incoming !== null && !layers.ready;
   const stack = layers.incoming ? [layers.shown, layers.incoming] : [layers.shown];
+  const crop = CROP[visibleKey];
+
+  // Every edition of this city shares one grid cell, so the panel keeps the height of the longest title.
+  const siblings = view.times.map((x) => view.editions[`${city}-${x.id}` as EditionKey]);
+  const ghosts = siblings.filter((e) => e !== visible);
 
   return (
     <div className="theme atlas" data-city={city} data-time={time}>
-      <section className="hero" aria-labelledby="hero-headline">
-        <nav className="cities" aria-label={t.chooseCity}>
-          <ul>
-            {view.cities.map((c) => (
-              <li key={c.id}>
-                <a
-                  href={atlasPath(locale, c.id, time)}
-                  aria-current={c.id === city ? "page" : undefined}
-                  onClick={(e) => {
-                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                    e.preventDefault();
-                    select(c.id, time);
-                  }}
-                >
-                  {c.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+      <section className="stage" aria-labelledby="hero-headline" data-side={crop.side}>
+        <div className="stage__photo" data-loading={loading || undefined}>
+          {stack.map((k, i) => {
+            const top = i === 1;
+            const e = view.editions[k];
+            return (
+              <div
+                key={k}
+                className="stage__layer"
+                data-state={top ? (layers.ready ? "in" : "wait") : "base"}
+                style={
+                  {
+                    backgroundColor: e.photo.wide.color,
+                    "--pd": CROP[k].d,
+                    "--pm": CROP[k].m,
+                  } as React.CSSProperties
+                }
+                onTransitionEnd={top ? (ev) => ev.propertyName === "opacity" && commit(k) : undefined}
+              >
+                {failed.has(k) ? (
+                  <div className="frame__fallback" role="img" aria-label={e.caption}>
+                    <SunIcon time={e.time} />
+                    <p>{t.photoFailed}</p>
+                  </div>
+                ) : (
+                  <Photo
+                    photo={e.photo}
+                    alt={e.caption}
+                    sizes="100vw"
+                    priority
+                    imgRef={(img) => {
+                      if (img) imgs.current.set(k, img);
+                      else imgs.current.delete(k);
+                    }}
+                    onLoad={() => settle(k, true)}
+                    onError={() => settle(k, false)}
+                  />
+                )}
+              </div>
+            );
+          })}
+          <span className="frame__progress" aria-hidden="true" />
+        </div>
 
-        <figure className="hero__figure">
-          <div className="frame frame--hero" data-loading={loading || undefined}>
-            {stack.map((k, i) => {
-              const top = i === 1;
-              const e = view.editions[k];
-              return (
-                <div
-                  key={k}
-                  className="frame__layer"
-                  data-state={top ? (layers.ready ? "in" : "wait") : "base"}
-                  style={{ backgroundColor: e.photo.wide.color }}
-                  onTransitionEnd={top ? (ev) => ev.propertyName === "opacity" && commit(k) : undefined}
-                >
-                  {failed.has(k) ? (
-                    <div className="frame__fallback" role="img" aria-label={e.caption}>
-                      <SunIcon time={e.time} />
-                      <p>{t.photoFailed}</p>
-                    </div>
-                  ) : (
-                    <Photo
-                      photo={e.photo}
-                      alt={e.caption}
-                      sizes={HERO_SIZES}
-                      priority
-                      imgRef={(img) => {
-                        if (img) imgs.current.set(k, img);
-                        else imgs.current.delete(k);
+        <details className="credit">
+          <summary>
+            {t.photoBy} <bdi>{visible.credit.creator}</bdi>
+          </summary>
+          <p>
+            <span>{visible.caption}</span>
+            <a href={visible.credit.licenseUrl} rel="noreferrer">
+              {t.license} <bdi>{visible.credit.license}</bdi>
+            </a>
+            <a href={visible.credit.source} rel="noreferrer">
+              {t.viewSource}
+            </a>
+          </p>
+        </details>
+
+        <div className="panel">
+          <div className="panel__title">
+            <nav className="cities" aria-label={t.chooseCity}>
+              <ul>
+                {view.cities.map((c) => (
+                  <li key={c.id}>
+                    <a
+                      href={withBase(atlasPath(locale, c.id, time))}
+                      aria-current={c.id === city ? "page" : undefined}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                        e.preventDefault();
+                        select(c.id, time);
                       }}
-                      onLoad={() => settle(k, true)}
-                      onError={() => settle(k, false)}
-                    />
-                  )}
-                </div>
-              );
-            })}
-            <span className="frame__progress" aria-hidden="true" />
-          </div>
-          <figcaption className="caption">
-            <span>{visible.caption}</span>{" "}
-            <span className="caption__credit">
-              {t.photoBy}:{" "}
-              <a href={visible.credit.source} rel="noreferrer">
-                <bdi>{visible.credit.creator}</bdi>
-              </a>
-              {locale === "ar" ? "، " : ", "}
-              <bdi>{visible.credit.license}</bdi>
-            </span>
-          </figcaption>
-          <p className="sr-only" role="status" aria-live="polite">
-            {loading ? t.loadingPhoto(timeName) : ""}
-          </p>
-        </figure>
-
-        <fieldset className="times" style={{ "--i": view.times.findIndex((x) => x.id === time) } as React.CSSProperties}>
-          <legend className="sr-only">{t.chooseTime}</legend>
-          <span className="times__bead" aria-hidden="true" />
-          {view.times.map((x) => (
-            <label key={x.id} className="times__opt" data-active={x.id === time || undefined}>
-              <input
-                type="radio"
-                name="time-of-day"
-                value={x.id}
-                checked={x.id === time}
-                onChange={() => select(city, x.id)}
-              />
-              <SunIcon time={x.id} />
-              <span className="times__text">
-                <span className="times__name">{x.name}</span>
-                <span className="times__line">{view.editions[`${city}-${x.id}`].headline}</span>
-              </span>
-            </label>
-          ))}
-        </fieldset>
-
-        <div className="hero__head">
-          <p className="kicker">
-            <span>
-              {cityInfo.name}
-              {locale === "ar" ? "، " : ", "}
-              {cityInfo.country}
-            </span>
-            <span className="kicker__dot" aria-hidden="true" />
-            <span>{t.edition(timeName)}</span>
-          </p>
-          {/* The other hours of this city sit invisibly in the same cell, so the tallest one sets the height. */}
-          <div className="stack">
-            <h1 id="hero-headline" className="display hero__headline">
-              {edition.headline}
-            </h1>
-            {others.map((e) => (
-              <span key={e.headline} className="display hero__headline stack__ghost" aria-hidden="true">
-                {e.headline}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        <div className="hero__body">
-          <div className="stack">
-            <p className="hero__excerpt">{edition.excerpt}</p>
-            {others.map((e) => (
-              <span key={e.headline} className="hero__excerpt stack__ghost" aria-hidden="true">
-                {e.excerpt}
-              </span>
-            ))}
-          </div>
-          <div className="preview" style={{ "--rows": rows } as React.CSSProperties}>
-            <p className="label">
-              {t.routePreview}
-              <span className="preview__meta">
-                <span>{t.stopsCount(edition.stops.length)}</span>
-                <span>{t.totalDistance(edition.total)}</span>
-              </span>
-            </p>
-            <ol>
-              {edition.stops.map((name, i) => (
-                <li key={name}>
-                  <span className="num" aria-hidden="true">
-                    {i + 1}
-                  </span>
-                  {name}
-                </li>
+                    >
+                      {c.name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="stack">
+              <h1 id="hero-headline" className="display panel__headline">
+                {visible.headline}
+              </h1>
+              {ghosts.map((e) => (
+                <span key={e.headline} className="display panel__headline stack__ghost" aria-hidden="true">
+                  {e.headline}
+                </span>
               ))}
-            </ol>
+            </div>
+          </div>
+
+          <div className="panel__control">
+            <ArcControl
+              locale={locale}
+              times={view.times}
+              time={time}
+              legend={t.chooseTime}
+              onSelect={(next) => select(city, next)}
+            />
+            <div className="panel__go">
+              <p className="first-stop">
+                <span className="first-stop__label">{t.firstStop}</span>
+                <span className="stack">
+                  <bdi className="first-stop__name">{visible.stops[0]}</bdi>
+                  {ghosts.map((e) => (
+                    <bdi key={e.headline} className="first-stop__name stack__ghost" aria-hidden="true">
+                      {e.stops[0]}
+                    </bdi>
+                  ))}
+                </span>
+              </p>
+              <Link className="btn btn--photo" href={routePath(locale, city, time)}>
+                {t.explore}
+              </Link>
+            </div>
           </div>
         </div>
 
-        <div className="hero__cta">
-          <Link className="btn btn--primary" href={routePath(locale, city, time)}>
-            {t.explore}
-            <ArrowIcon />
-          </Link>
-        </div>
+        <p className="sr-only" role="status" aria-live="polite">
+          {loading ? t.loadingPhoto(timeName) : ""}
+        </p>
       </section>
       {children}
     </div>

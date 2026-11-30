@@ -5,13 +5,17 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "postbuild": "node scripts/postexport.mjs",
+    "start": "node scripts/serve-out.mjs",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "photos:fetch": "node scripts/fetch-photos.mjs",
     "photos:build": "node scripts/build-images.mjs",
+    "photos:stops": "node scripts/build-stops.mjs",
     "maps:build": "node scripts/build-maps.mjs",
-    "check": "npm run lint && npm run typecheck && npm run build"
+    "check": "npm run lint && npm run typecheck && npm run build",
+    "shot": "node scripts/shot.mjs",
+    "test": "playwright test"
   },
   "dependencies": {
     "next": "16.4.6",
@@ -19,6 +23,7 @@
     "react-dom": "19.3.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

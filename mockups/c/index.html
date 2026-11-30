@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-time="dawn" data-city="istanbul">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAW, the moving map</title>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="../shared/favicon.svg" type="image/svg+xml">
+<script src="../shared/brand.js"></script>
+<script src="../shared/content.js"></script>
+</head>
+<body>
+<header class="mast">
+  <a class="mast__brand" href="#" id="brand" aria-label="DAW"></a>
+  <nav class="mast__nav" aria-label="Main">
+    <a href="#" id="nav-fieldbook"></a>
+    <a href="#" id="nav-colophon"></a>
+    <a href="#" id="nav-lang" hreflang="ar"></a>
+  </nav>
+</header>
+
+<main class="main">
+  <section class="stage" aria-label="Route map" id="stage">
+    <div class="map" id="map">
+      <svg id="svg" role="img" aria-labelledby="map-title" preserveAspectRatio="xMidYMid slice">
+        <title id="map-title"></title>
+        <g id="land"></g>
+        <g id="waterlabels"></g>
+        <g id="ghosts"></g>
+        <g id="routes"></g>
+        <g id="stops"></g>
+      </svg>
+      <div class="scale" id="scale" aria-hidden="true"><span class="scale__bar" id="scale-bar"></span><span id="scale-t"></span></div>
+      <svg class="north" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 3 19 27 12 22 5 27Z"/><text x="12" y="31" text-anchor="middle">N</text></svg>
+      <div class="mini" aria-hidden="true"><svg id="mini" viewBox="0 0 1000 702"></svg></div>
+      <svg class="leader" id="leader" aria-hidden="true"><path id="leader-path"/><circle id="leader-dot" r="4"/></svg>
+    </div>
+    <div class="dock">
+      <fieldset class="city" id="city"><legend class="t-label" id="city-legend"></legend><div class="city__row" id="city-row"></div></fieldset>
+      <fieldset class="hours" id="hours"><legend class="t-label" id="hours-legend"></legend><div class="hours__row" id="hours-row"></div></fieldset>
+    </div>
+  </section>
+
+  <article class="card" id="card" aria-live="polite">
+    <figure class="shot" id="shot">
+      <img class="photo" id="photo" alt="" width="1536" height="1024" decoding="async">
+      <div class="scrim shot__scrim"><h1 class="t-title" id="title"></h1></div>
+      <button class="credit-btn scrim" id="credit-btn" type="button" aria-expanded="false" aria-controls="credit"></button>
+      <div class="credit scrim" id="credit" hidden></div>
+    </figure>
+    <div class="card__foot">
+      <p class="first"><span class="first__k t-label" id="first-k"></span><span class="first__v" id="first-v"></span></p>
+      <a class="go" id="go" href="#"></a>
+    </div>
+  </article>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

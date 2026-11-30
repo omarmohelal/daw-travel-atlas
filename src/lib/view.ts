@@ -4,8 +4,9 @@ import placesJson from "@/content/places.json";
 import mapManifest from "@/content/map-manifest.json";
 import photoManifest from "@/content/photo-manifest.json";
 import creditsJson from "@/content/photo-credits.json";
+import stopPhotosJson from "@/content/stop-photos.json";
 import { formatDistance, haversine } from "./geo";
-import { routePath } from "./paths";
+import { asset, routePath } from "./paths";
 
 /*
   View models: plain serialisable objects built on the server for one language,
@@ -21,6 +22,16 @@ const photos = photoManifest as Record<string, Record<"wide" | "tall", { widths:
 const rawCredits = creditsJson as Record<
   string,
   { creator: string; license: string; licenseUrl: string; source: string; title: string }
+>;
+
+const stopPhotos = stopPhotosJson as Record<
+  string,
+  {
+    w: number[];
+    color: string;
+    alt: Record<Locale, string>;
+    credit: { creator: string; license: string; licenseUrl: string; source: string };
+  }
 >;
 
 /** Display names where the Commons user name needs tidying. Licence and source come from the file page. */
@@ -117,6 +128,15 @@ export interface StopView {
   fromPrevious?: string;
   x: number;
   y: number;
+  photo?: StopPhotoView;
+}
+/** A close-up of one stop: 4:3, cropped around its subject, in two widths. */
+export interface StopPhotoView {
+  base: string;
+  widths: number[];
+  color: string;
+  alt: string;
+  credit: { creator: string; license: string; licenseUrl: string; source: string };
 }
 export interface RouteViewModel {
   city: CityId;
@@ -136,6 +156,12 @@ export interface RouteViewModel {
   map: { src: string; metersPerPx: number };
   sources: { label: string; url: string }[];
   others: { time: TimeId; timeName: string; headline: string; href: string; photo: PhotoView }[];
+}
+
+function stopPhoto(key: EditionKey, place: string, locale: Locale): StopPhotoView | undefined {
+  const p = stopPhotos[`${key}__${place}`];
+  if (!p) return undefined;
+  return { base: asset(`/stops/${key}__${place}`), widths: p.w, color: p.color, alt: p.alt[locale], credit: p.credit };
 }
 
 export function routeView(locale: Locale, city: CityId, time: TimeId): RouteViewModel {
@@ -171,8 +197,9 @@ export function routeView(locale: Locale, city: CityId, time: TimeId): RouteView
       fromPrevious: i > 0 ? formatDistance(d[i - 1], locale) : undefined,
       x: map.stops[s.place].x,
       y: map.stops[s.place].y,
+      photo: stopPhoto(key, s.place, locale),
     })),
-    map: { src: `/maps/${key}.webp`, metersPerPx: map.metersPerPx },
+    map: { src: asset(`/maps/${key}.webp`), metersPerPx: map.metersPerPx },
     sources: e.sources,
     others: TIMES.filter((t) => t !== time).map((t) => ({
       time: t,
@@ -187,7 +214,10 @@ export function routeView(locale: Locale, city: CityId, time: TimeId): RouteView
 /** Everything the fieldbook needs to label a saved entry in one language. */
 export interface FieldbookIndex {
   cities: { id: CityId; name: string }[];
-  entries: Record<string, { name: string; detail: string; cityName: string; timeName: string; href: string }>;
+  entries: Record<
+    string,
+    { name: string; detail: string; cityName: string; time: TimeId; timeName: string; href: string; photo?: StopPhotoView }
+  >;
   starters: { href: string; cityName: string; timeName: string; headline: string; photo: PhotoView }[];
 }
 export function fieldbookIndex(locale: Locale): FieldbookIndex {
@@ -199,8 +229,10 @@ export function fieldbookIndex(locale: Locale): FieldbookIndex {
           name: s.name[locale],
           detail: s.detail[locale],
           cityName: cities[city].name[locale],
+          time,
           timeName: timeNames[time][locale],
-          href: `${routePath(locale, city, time)}#${s.place}`,
+          href: `${routePath(locale, city, time)}?stop=${s.place}`,
+          photo: stopPhoto(editionKey(city, time), s.place, locale),
         };
   const starters = (
     [

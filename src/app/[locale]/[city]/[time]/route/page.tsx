@@ -8,7 +8,7 @@ import { ShareBar } from "@/components/ShareBar";
 import { LOCALES, isCity, isLocale, isTime, type Locale } from "@/content/types";
 import { ui } from "@/content/ui";
 import { editionTitle } from "@/lib/meta";
-import { allEditionParams, atlasPath, routePath } from "@/lib/paths";
+import { allEditionParams, asset, atlasPath, routePath } from "@/lib/paths";
 import { routeView } from "@/lib/view";
 
 export const generateStaticParams = () => LOCALES.flatMap((locale) => allEditionParams().map((p) => ({ locale, ...p })));
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/[city]/[
       description: m.excerpt,
       url: routePath(locale, city, time),
       type: "article",
-      images: [{ url: `/photos/${city}-${time}-og.jpg`, width: 1200, height: 630, alt: m.caption }],
+      images: [{ url: asset(`/photos/${city}-${time}-og.jpg`), width: 1200, height: 630, alt: m.caption }],
     },
   };
 }
