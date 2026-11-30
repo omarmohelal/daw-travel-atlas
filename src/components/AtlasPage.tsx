@@ -4,13 +4,14 @@ import type { CityId, EditionKey, Locale, TimeId } from "@/content/types";
 import { editionTitle } from "@/lib/meta";
 import { asset, atlasPath } from "@/lib/paths";
 import { atlasView, photoView } from "@/lib/view";
-import { DESIGN } from "@/lib/design";
+import { DESIGN, GUIDE_SIZES } from "@/lib/design";
 import { Atlas as AtlasCinema } from "./Atlas";
+import { AtlasGuide } from "./AtlasGuide";
 import { AtlasHours } from "./AtlasHours";
 import { EditionIndex } from "./EditionIndex";
 
 /** Shared by the home page (Istanbul at dawn) and every /[city]/[time] address. */
-const Atlas = DESIGN === "hours" ? AtlasHours : AtlasCinema;
+const Atlas = DESIGN === "hours" ? AtlasHours : DESIGN === "guide" ? AtlasGuide : AtlasCinema;
 
 export function AtlasPage({ locale }: { locale: Locale }) {
   const view = atlasView(locale);
@@ -46,6 +47,18 @@ export function HeroPreload({ city, time }: { city: CityId; time: TimeId }) {
   const id = `${city}-${time}`;
   // Same widths as the <picture> sources, read from the same manifest, so the preload always matches the image.
   const { wide, tall } = photoView(id as EditionKey);
+  // Guide shows the portrait crop as a poster at every width.
+  if (DESIGN === "guide")
+    return (
+      <link
+        rel="preload"
+        as="image"
+        type="image/avif"
+        imageSrcSet={tall.widths.map((w) => `${asset(`/photos/${id}-tall-${w}.avif`)} ${w}w`).join(", ")}
+        imageSizes={GUIDE_SIZES}
+        fetchPriority="high"
+      />
+    );
   return (
     <>
       <link

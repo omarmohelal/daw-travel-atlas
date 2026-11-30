@@ -12,21 +12,29 @@ Arabic are written and art-directed as two editions of the same atlas, not as a 
 |---|---|---|
 | ![](docs/screenshots/02-hero-phone-ar.jpg) | ![](docs/screenshots/03-route-detail.jpg) | ![](docs/screenshots/04-fieldbook.jpg) |
 
-## Two art directions
+## Three art directions
 
-The same content and behaviour are built twice, so the two looks can be compared live:
+The same content and behaviour are built three times, so the looks can be compared live:
 
 - **Cinema** (default): https://omarmohelal.github.io/daw-travel-atlas/
 - **Three Hours**: https://omarmohelal.github.io/daw-travel-atlas/hours/ . Three rows: the city’s three photographs
   side by side (the chosen hour is wide), the three city names as poster words, then the edition and the
   way in. The page takes a flat colour per hour (coral, cobalt, indigo).
+- **Guide**: https://omarmohelal.github.io/daw-travel-atlas/guide/ . A printed guide on dotted cream paper (dark
+  at dusk): the three hours are a deck of posters with a tab each, beside the city in black Fraunces, the
+  destinations as pills and the route as a table. The way into the route rides in a bar at the foot of the screen.
 
 | Three Hours, desktop | Three Hours, Arabic phone |
 |---|---|
 | ![](docs/screenshots/05-hours-desktop-en.jpg) | ![](docs/screenshots/06-hours-phone-ar.jpg) |
 
-`NEXT_PUBLIC_DESIGN=hours` picks the second one at build time (`src/lib/design.ts`); `npm run build:both` writes
-both into one export, with the second under `/hours/`. Its styles are scoped in `src/app/hours.css`.
+| Guide, desktop | Guide, Arabic phone |
+|---|---|
+| ![](docs/screenshots/07-guide-desktop-en.jpg) | ![](docs/screenshots/08-guide-phone-ar.jpg) |
+
+`NEXT_PUBLIC_DESIGN=hours` or `guide` picks the direction at build time (`src/lib/design.ts`); `npm run build:both`
+writes all three into one export, with the other two under `/hours/` and `/guide/`. Their styles are scoped in
+`src/app/hours.css` and `src/app/guide.css`.
 
 ## How it works
 

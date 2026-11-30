@@ -1,6 +1,7 @@
-// Builds both art directions into one export, so they can be compared at two addresses:
+// Builds the three art directions into one export, so they can be compared at three addresses:
 //   <base>/        Cinema (the default)
 //   <base>/hours/  Three Hours
+//   <base>/guide/  Guide
 //
 //   NEXT_PUBLIC_BASE_PATH=/daw-travel-atlas NEXT_PUBLIC_SITE_URL=https://omarmohelal.github.io node scripts/build-both.mjs
 
@@ -10,8 +11,9 @@ import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
 const out = path.join(root, "out");
-const held = path.join(root, ".out-hours");
 const base = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
+const extras = ["hours", "guide"];
+const held = (design) => path.join(root, `.out-${design}`);
 
 const build = (design, basePath) =>
   execSync("npm run build", {
@@ -20,9 +22,11 @@ const build = (design, basePath) =>
     env: { ...process.env, NEXT_PUBLIC_DESIGN: design, NEXT_PUBLIC_COMPARE: "1", NEXT_PUBLIC_BASE_PATH: basePath },
   });
 
-fs.rmSync(held, { recursive: true, force: true });
-build("hours", `${base}/hours`);
-fs.renameSync(out, held);
+for (const design of extras) {
+  fs.rmSync(held(design), { recursive: true, force: true });
+  build(design, `${base}/${design}`);
+  fs.renameSync(out, held(design));
+}
 build("cinema", base);
-fs.renameSync(held, path.join(out, "hours"));
-console.log("built: cinema at", base || "/", "and hours at", `${base}/hours`);
+for (const design of extras) fs.renameSync(held(design), path.join(out, design));
+console.log("built: cinema at", base || "/", "and", extras.map((d) => `${d} at ${base}/${d}`).join(", "));

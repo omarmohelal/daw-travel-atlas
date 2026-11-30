@@ -4,21 +4,29 @@ import { Masthead } from "@/components/Masthead";
 import { LOCALES, isLocale, type Locale } from "@/content/types";
 import { ui } from "@/content/ui";
 import { colophonPath, fieldbookPath } from "@/lib/paths";
-import { DESIGN } from "@/lib/design";
+import { DESIGN, DESIGN_PATH, type Design } from "@/lib/design";
 import { siteUrl } from "@/lib/meta";
 import { fontVariables } from "../fonts";
 import "../globals.css";
 import "../hours.css";
+import "../guide.css";
 
-// When both art directions are published side by side (scripts/build-both.mjs), the footer links to the other one.
+// When the art directions are published side by side (scripts/build-both.mjs), the footer links to the others.
 const BASE = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
-const OTHER_DESIGN = process.env.NEXT_PUBLIC_COMPARE
-  ? { href: DESIGN === "hours" ? BASE.replace(/\/hours$/, "") : `${BASE}/hours`, en: "See the other design", ar: "شاهد التصميم الآخر" }
-  : null;
+const ROOT = DESIGN_PATH[DESIGN] && BASE.endsWith(DESIGN_PATH[DESIGN]) ? BASE.slice(0, -DESIGN_PATH[DESIGN].length) : BASE;
+const DESIGN_NAME: Record<Design, Record<Locale, string>> = {
+  cinema: { en: "Cinema design", ar: "تصميم سينما" },
+  hours: { en: "Three Hours design", ar: "تصميم ثلاث ساعات" },
+  guide: { en: "Guide design", ar: "تصميم الدليل" },
+};
+const OTHER_DESIGNS = process.env.NEXT_PUBLIC_COMPARE
+  ? (Object.keys(DESIGN_PATH) as Design[]).filter((d) => d !== DESIGN).map((d) => ({ href: `${ROOT}${DESIGN_PATH[d]}`, name: DESIGN_NAME[d] }))
+  : [];
+const THEME_COLOR: Record<Design, string> = { cinema: "#1a1412", hours: "#ff5b3a", guide: "#f3eee5" };
 
 export const generateStaticParams = () => LOCALES.map((locale) => ({ locale }));
 
-export const viewport: Viewport = { themeColor: DESIGN === "hours" ? "#ff5b3a" : "#1a1412", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: THEME_COLOR[DESIGN], width: "device-width", initialScale: 1 };
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale: raw } = await params;
@@ -60,7 +68,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             <Link href={`/${locale}`}>{t.navAtlas}</Link>
             <Link href={fieldbookPath(locale)}>{t.navFieldbook}</Link>
             <Link href={colophonPath(locale)}>{t.navColophon}</Link>
-            {OTHER_DESIGN && <a href={`${OTHER_DESIGN.href}/${locale}/`}>{OTHER_DESIGN[locale]}</a>}
+            {OTHER_DESIGNS.map((d) => (
+              <a key={d.href} href={`${d.href}/${locale}/`}>
+                {d.name[locale]}
+              </a>
+            ))}
           </nav>
         </footer>
       </body>
