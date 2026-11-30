@@ -1,10 +1,11 @@
-:HL["/daw-travel-atlas/_next/static/chunks/25502gc7qdh9m.css","style"]
-:HL["/daw-travel-atlas/_next/static/media/4cf231d25563e07b-s.p.2874ccu1_u7jf.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/daw-travel-atlas/_next/static/media/62f37606a5bd6f6f-s.p.0klc_mi0-5f4_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/daw-travel-atlas/_next/static/media/d902bc2bfdd0a4cb-s.p.1g73gv09-xcb6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/daw-travel-atlas/_next/static/chunks/1f0gxk0iq_44-.css","style"]
+:HL["/daw-travel-atlas/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/daw-travel-atlas/_next/static/media/77814b00d5ca94a4-s.p.21jp631_3pja2.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/daw-travel-atlas/_next/static/media/d236bb4c0caf68e4-s.p.14og3_uq6yls0.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/daw-travel-atlas/_next/static/media/faf223fcebdab05f-s.p.0rrr4v4rsoo3q.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 5:[["children",{"s":"__PAGE__","h":160}]]
 4:[["children",{"s":"route","h":96,"c":"$Q5"}]]
 3:[["children",{"s":{"n":"time","t":"d","k":"afternoon","s":[]},"h":96,"c":"$Q4"}]]
 2:[["children",{"s":{"n":"city","t":"d","k":"cairo","s":["colophon","fieldbook"]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":{"n":"locale","t":"d","k":"en","s":[]},"h":112,"c":"$Q2"}]]
-0:{"b":"xWclKzg4Y9rYpmIh9ggRr","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"uaYymtFzfyEvDdT90Dktb","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
