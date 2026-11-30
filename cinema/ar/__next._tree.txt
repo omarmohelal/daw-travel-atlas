@@ -5,4 +5,4 @@
 :HL["/daw-travel-atlas/cinema/_next/static/media/faf223fcebdab05f-s.p.0rrr4v4rsoo3q.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"locale","t":"d","k":"ar","s":[]},"h":112,"c":"$Q2"}]]
-0:{"b":"WbgS7pJ9k8bOvC6ttxcqL","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"CmgSlmOM-Awae5Hncl1wy","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

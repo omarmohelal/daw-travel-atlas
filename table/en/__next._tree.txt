@@ -5,4 +5,4 @@
 :HL["/daw-travel-atlas/table/_next/static/media/fe68a48bcbeff111-s.p.1jake7ccbq8_p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"locale","t":"d","k":"en","s":[]},"h":112,"c":"$Q2"}]]
-0:{"b":"dPPNJBGSjLJ6lV3ziBf7-","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"xhz5Wrc7TZCpQwmXHiA6z","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
