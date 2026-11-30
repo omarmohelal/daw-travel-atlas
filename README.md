@@ -12,9 +12,9 @@ Arabic are written and art-directed as two editions of the same atlas, not as a 
 |---|---|---|
 | ![](docs/screenshots/02-hero-phone-ar.jpg) | ![](docs/screenshots/03-route-detail.jpg) | ![](docs/screenshots/04-fieldbook.jpg) |
 
-## Three art directions
+## Four art directions
 
-The same content and behaviour are built three times, so the looks can be compared live:
+The same content and behaviour are built four times, so the looks can be compared live:
 
 - **Cinema** (default): https://omarmohelal.github.io/daw-travel-atlas/
 - **Three Hours**: https://omarmohelal.github.io/daw-travel-atlas/hours/ . Three rows: the city’s three photographs
@@ -23,6 +23,10 @@ The same content and behaviour are built three times, so the looks can be compar
 - **Guide**: https://omarmohelal.github.io/daw-travel-atlas/guide/ . A printed guide on dotted cream paper (dark
   at dusk): the three hours are a deck of posters with a tab each, beside the city in black Fraunces, the
   destinations as pills and the route as a table. The way into the route rides in a bar at the foot of the screen.
+- **Horizon**: https://omarmohelal.github.io/daw-travel-atlas/horizon/ . The photograph fills the screen inside a thin
+  viewfinder frame, with the city’s name across it in giant hairline letters that drift apart as the page scrolls.
+  Frosted pills for the destination and the hour, a black button with its arrow in a white box, and the stops of
+  the route on a line in a frosted panel.
 
 | Three Hours, desktop | Three Hours, Arabic phone |
 |---|---|
@@ -32,9 +36,13 @@ The same content and behaviour are built three times, so the looks can be compar
 |---|---|
 | ![](docs/screenshots/07-guide-desktop-en.jpg) | ![](docs/screenshots/08-guide-phone-ar.jpg) |
 
-`NEXT_PUBLIC_DESIGN=hours` or `guide` picks the direction at build time (`src/lib/design.ts`); `npm run build:both`
-writes all three into one export, with the other two under `/hours/` and `/guide/`. Their styles are scoped in
-`src/app/hours.css` and `src/app/guide.css`.
+| Horizon, desktop | Horizon, Arabic phone |
+|---|---|
+| ![](docs/screenshots/09-horizon-desktop-en.jpg) | ![](docs/screenshots/10-horizon-phone-ar.jpg) |
+
+`NEXT_PUBLIC_DESIGN=hours`, `guide` or `horizon` picks the direction at build time (`src/lib/design.ts`); `npm run build:both`
+writes all four into one export, with the other three under `/hours/`, `/guide/` and `/horizon/`. Their styles are
+scoped in `src/app/hours.css`, `src/app/guide.css` and `src/app/horizon.css`.
 
 ## How it works
 

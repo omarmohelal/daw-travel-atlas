@@ -1,7 +1,8 @@
-// Builds the three art directions into one export, so they can be compared at three addresses:
+// Builds the four art directions into one export, so they can be compared at four addresses:
 //   <base>/        Cinema (the default)
 //   <base>/hours/  Three Hours
 //   <base>/guide/  Guide
+//   <base>/horizon/  Horizon
 //
 //   NEXT_PUBLIC_BASE_PATH=/daw-travel-atlas NEXT_PUBLIC_SITE_URL=https://omarmohelal.github.io node scripts/build-both.mjs
 
@@ -12,7 +13,7 @@ import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 const out = path.join(root, "out");
 const base = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
-const extras = ["hours", "guide"];
+const extras = ["hours", "guide", "horizon"];
 const held = (design) => path.join(root, `.out-${design}`);
 
 const build = (design, basePath) =>

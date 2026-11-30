@@ -18,6 +18,7 @@
 /out/
 /.out-hours/
 /.out-guide/
+/.out-horizon/
 
 # production
 /build

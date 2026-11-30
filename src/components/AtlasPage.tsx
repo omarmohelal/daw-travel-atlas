@@ -7,11 +7,12 @@ import { atlasView, photoView } from "@/lib/view";
 import { DESIGN, GUIDE_SIZES } from "@/lib/design";
 import { Atlas as AtlasCinema } from "./Atlas";
 import { AtlasGuide } from "./AtlasGuide";
+import { AtlasHorizon } from "./AtlasHorizon";
 import { AtlasHours } from "./AtlasHours";
 import { EditionIndex } from "./EditionIndex";
 
 /** Shared by the home page (Istanbul at dawn) and every /[city]/[time] address. */
-const Atlas = DESIGN === "hours" ? AtlasHours : DESIGN === "guide" ? AtlasGuide : AtlasCinema;
+const Atlas = { cinema: AtlasCinema, hours: AtlasHours, guide: AtlasGuide, horizon: AtlasHorizon }[DESIGN];
 
 export function AtlasPage({ locale }: { locale: Locale }) {
   const view = atlasView(locale);

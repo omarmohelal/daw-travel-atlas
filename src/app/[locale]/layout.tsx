@@ -10,6 +10,7 @@ import { fontVariables } from "../fonts";
 import "../globals.css";
 import "../hours.css";
 import "../guide.css";
+import "../horizon.css";
 
 // When the art directions are published side by side (scripts/build-both.mjs), the footer links to the others.
 const BASE = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
@@ -18,11 +19,12 @@ const DESIGN_NAME: Record<Design, Record<Locale, string>> = {
   cinema: { en: "Cinema design", ar: "تصميم سينما" },
   hours: { en: "Three Hours design", ar: "تصميم ثلاث ساعات" },
   guide: { en: "Guide design", ar: "تصميم الدليل" },
+  horizon: { en: "Horizon design", ar: "تصميم الأفق" },
 };
 const OTHER_DESIGNS = process.env.NEXT_PUBLIC_COMPARE
   ? (Object.keys(DESIGN_PATH) as Design[]).filter((d) => d !== DESIGN).map((d) => ({ href: `${ROOT}${DESIGN_PATH[d]}`, name: DESIGN_NAME[d] }))
   : [];
-const THEME_COLOR: Record<Design, string> = { cinema: "#1a1412", hours: "#ff5b3a", guide: "#f3eee5" };
+const THEME_COLOR: Record<Design, string> = { cinema: "#1a1412", hours: "#ff5b3a", guide: "#f3eee5", horizon: "#0c0e12" };
 
 export const generateStaticParams = () => LOCALES.map((locale) => ({ locale }));
 

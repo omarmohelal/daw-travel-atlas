@@ -12,7 +12,9 @@ const nextConfig: NextConfig = {
           ? "./src/app/fonts-hours.ts"
           : process.env.NEXT_PUBLIC_DESIGN === "guide"
             ? "./src/app/fonts-guide.ts"
-            : "./src/app/fonts-cinema.ts",
+            : process.env.NEXT_PUBLIC_DESIGN === "horizon"
+              ? "./src/app/fonts-horizon.ts"
+              : "./src/app/fonts-cinema.ts",
     },
   },
   // The whole site is a static export: `next build` writes plain files to out/, which any file host can serve.
