@@ -122,6 +122,10 @@ One row per skill or tool actually used. A row without evidence is removed, not 
 - A prototype that cannot perform the main actions is a poster. It does not enter the comparison.
 - Never state a contrast ratio, a performance number or a browser result that was not measured in this run.
 
+- A scroll-driven scene is justified only when the product has a real ordered axis to put under the scroll
+  (time, steps, a route). Build it from the scroll scene recipe in `references/motion-recipes.md` and read its
+  traps first.
+
 ## Completion criteria
 
 - Ten or more references recorded with tags, at least five in category, substitutions disclosed.

@@ -5,6 +5,7 @@ import { LOCALES, isLocale, type Locale } from "@/content/types";
 import { ui } from "@/content/ui";
 import { colophonPath, fieldbookPath } from "@/lib/paths";
 import { DESIGN, DESIGN_PATH, type Design } from "@/lib/design";
+import { PageMotion, SmoothScroll } from "@/components/Motion";
 import { siteUrl } from "@/lib/meta";
 import { fontVariables } from "../fonts";
 import "daw-styles";
@@ -13,6 +14,7 @@ import "daw-styles";
 const BASE = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
 const ROOT = DESIGN_PATH[DESIGN] && BASE.endsWith(DESIGN_PATH[DESIGN]) ? BASE.slice(0, -DESIGN_PATH[DESIGN].length) : BASE;
 const DESIGN_NAME: Record<Design, Record<Locale, string>> = {
+  day: { en: "Day design", ar: "تصميم اليوم" },
   cinema: { en: "Cinema design", ar: "تصميم سينما" },
   hours: { en: "Three Hours design", ar: "تصميم ثلاث ساعات" },
   guide: { en: "Guide design", ar: "تصميم الدليل" },
@@ -22,7 +24,7 @@ const DESIGN_NAME: Record<Design, Record<Locale, string>> = {
 const OTHER_DESIGNS = process.env.NEXT_PUBLIC_COMPARE
   ? (Object.keys(DESIGN_PATH) as Design[]).filter((d) => d !== DESIGN).map((d) => ({ href: `${ROOT}${DESIGN_PATH[d]}`, name: DESIGN_NAME[d] }))
   : [];
-const THEME_COLOR: Record<Design, string> = { cinema: "#1a1412", hours: "#ff5b3a", guide: "#f3eee5", horizon: "#0c0e12", table: "#f3f1ee" };
+const THEME_COLOR: Record<Design, string> = { day: "#f3f1ee", cinema: "#1a1412", hours: "#ff5b3a", guide: "#f3eee5", horizon: "#0c0e12", table: "#f3f1ee" };
 
 export const generateStaticParams = () => LOCALES.map((locale) => ({ locale }));
 
@@ -59,6 +61,12 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           {t.skip}
         </a>
         <Masthead locale={locale} />
+        {DESIGN === "day" && (
+          <>
+            <SmoothScroll />
+            <PageMotion />
+          </>
+        )}
         <main id="main" tabIndex={-1}>
           {children}
         </main>

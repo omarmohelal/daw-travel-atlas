@@ -17,7 +17,7 @@ import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 const out = path.join(root, "out");
 const base = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
-const extras = ["hours", "guide", "horizon", "table"];
+const extras = ["cinema", "hours", "guide", "horizon", "table"];
 const held = (design) => path.join(root, `.out-${design}`);
 
 const build = (design, basePath) => {
@@ -30,11 +30,11 @@ const build = (design, basePath) => {
 };
 
 for (const design of extras) build(design, `${base}/${design}`);
-build("cinema", base);
+build("day", base);
 
 fs.mkdirSync(out, { recursive: true });
 for (const entry of fs.readdirSync(out)) fs.rmSync(path.join(out, entry), { recursive: true, force: true });
-fs.cpSync(held("cinema"), out, { recursive: true });
+fs.cpSync(held("day"), out, { recursive: true });
 for (const design of extras) fs.cpSync(held(design), path.join(out, design), { recursive: true });
-for (const design of ["cinema", ...extras]) fs.rmSync(held(design), { recursive: true, force: true });
-console.log("built: cinema at", base || "/", "and", extras.map((d) => `${d} at ${base}/${d}`).join(", "));
+for (const design of ["day", ...extras]) fs.rmSync(held(design), { recursive: true, force: true });
+console.log("built: day at", base || "/", "and", extras.map((d) => `${d} at ${base}/${d}`).join(", "));

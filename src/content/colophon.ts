@@ -105,3 +105,21 @@ export const tableStudy = {
     ],
   },
 } as const;
+
+/** Shown only in the Day art direction: how the scroll became the time of day. */
+export const dayStudy = {
+  en: {
+    title: "How the Day direction was made",
+    body: [
+      "The sixth direction answers one criticism of the first five: they stood still. Here the scroll is the clock. The photograph sits inside a round window that rises and crosses the city name like the sun, the picture changes from dawn to afternoon to dusk as you go, and at the end the window opens to fill the screen. The address in the browser follows the hour under the scroll, so a shared link opens at the same moment.",
+      "Three moving openings were built and recorded before this one was chosen. The motion is GSAP with ScrollTrigger, loaded after the first paint, with eased wheel scrolling on desktop only. On a route the line on the map draws itself as the stops scroll past. With reduced motion switched on the scene stays still and every hour is still one press away.",
+    ],
+  },
+  ar: {
+    title: "كيف صُنع تصميم اليوم",
+    body: [
+      "يجيب هذا التصميم السادس عن ملاحظة واحدة على الخمسة السابقة: أنها ثابتة. هنا التمرير هو الساعة. الصورة داخل نافذة مستديرة ترتفع وتعبر اسم المدينة كالشمس، وتتبدل الصورة من الفجر إلى العصر إلى الغروب مع النزول، وفي النهاية تنفتح النافذة لتملأ الشاشة. وعنوان الصفحة في المتصفح يتبع الساعة التي وصل إليها التمرير، فيفتح الرابط المُشارَك على اللحظة نفسها.",
+      "بُنيت ثلاث افتتاحيات متحركة وسُجّلت قبل اختيار هذه. الحركة مكتوبة بمكتبة GSAP مع ScrollTrigger وتُحمَّل بعد ظهور الصفحة، والتمرير الناعم يعمل على الحاسوب فقط. وفي صفحة المسار يرسم الخط نفسه على الخريطة مع مرور المحطات. ومع تفعيل تقليل الحركة تبقى الصفحة ساكنة وكل ساعة على بُعد ضغطة واحدة.",
+    ],
+  },
+} as const;

@@ -62,8 +62,41 @@ degrades without its own media query. A test can then read `--slow` and assert i
 - **Performance**: do not animate the largest image's opacity from 0 if it is the largest paint; fade the
   text and controls instead.
 
+## Scroll scene: one pinned stage driven by the scroll
+
+Use when the owner asks for a page that moves with the scroll and the product has a real ordered axis to put
+under it (time of day, steps of a process, a route). Without such an axis, do not build one.
+
+- **Trigger**: scroll position inside one tall section (about 340svh for three beats).
+- **Elements**: a `position: sticky` stage of 100svh; one clipped media layer whose `clip-path` reads CSS
+  variables (`--x --y --r`); the layers of the next beats stacked above with an inset clip that wipes open.
+- **Sequence**: beat by beat on one scrubbed GSAP timeline (`scrub: 0.5`); the last beat opens the clip to
+  the full stage and swaps the text to its on-photo colours.
+- **State**: the scroll writes the current beat to the address with `history.replaceState`; controls for the
+  same beats scroll the stage to that beat. One source of truth, two ways to move it.
+- **Loading**: `import("gsap")` inside an effect, after first paint. The CSS start values must equal the
+  timeline's first frame, or the scene jumps when the script arrives.
+- **Cleanup**: `gsap.context()` and `ctx.revert()` on unmount.
+- **Mobile**: same scene, native touch scroll, no smooth-scroll library. Give the phone its own positions
+  and radius and check that the moving media never covers the text block in either language.
+- **Reduced motion**: do not load the scene; the controls switch beats with a plain cross-fade.
+
+Traps met while building it, each caught by a test or a screenshot:
+
+1. A scroll callback that writes the address keeps running while the next page is opening, because the
+   router resets the scroll before the old page unmounts. It overwrote the new address. Guard the callback:
+   stop when the component is unmounting or the address already belongs to another page.
+2. Reveals that start from `visibility: hidden` (GSAP `autoAlpha`) leave content unreachable until a scroll
+   event arrives, and automated clicks wait forever. Start reveals from `opacity` only.
+3. An SVG line with `vector-effect: non-scaling-stroke` measures its dashes in screen pixels, so
+   `pathLength="1"` does not work for a draw-on effect. Measure the line on screen through
+   `getScreenCTM()` and recompute on refresh.
+4. A fixed header with no background collides with scrolled content on inner pages. Give it a surface there.
+5. Decorative guides (a dotted arc for the path of the moving element) read as broken when other layers
+   cover parts of them. Remove them.
+
 ## What was left out on purpose
 
-Scroll-linked dials, marquees and parallax appeared in references and were not taken: each needs a scroll
+In the first round, scroll-linked dials, marquees and parallax appeared in references and were not taken: each needs a scroll
 listener or long content to pay for itself, and none helped the product's main action. A motion idea that
 does not serve an action stays in the research notes.

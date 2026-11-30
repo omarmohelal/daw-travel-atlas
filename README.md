@@ -12,11 +12,17 @@ Arabic are written and art-directed as two editions of the same atlas, not as a 
 |---|---|---|
 | ![](docs/screenshots/02-hero-phone-ar.jpg) | ![](docs/screenshots/03-route-detail.jpg) | ![](docs/screenshots/04-fieldbook.jpg) |
 
-## Five art directions
+## Six art directions
 
-The same content and behaviour are built five times, so the looks can be compared live:
+The same content and behaviour are built six times, so the looks can be compared live:
 
-- **Cinema** (default): https://omarmohelal.github.io/daw-travel-atlas/
+- **Day** (default): https://omarmohelal.github.io/daw-travel-atlas/ . The scroll is the time of day. The photograph sits in
+  a round window that rises and crosses the city name like the sun; scrolling wipes it from dawn to afternoon to
+  dusk and then opens it to fill the screen, and the address follows the hour under the scroll. The three cities
+  follow as stacked cards, and on a route the line on the map draws itself as the stops pass. Motion is GSAP with
+  ScrollTrigger and Lenis, loaded after the first paint (`src/components/AtlasDay.tsx`, `src/components/Motion.tsx`,
+  `src/app/day.css`); with reduced motion the scene stays still and every control still works.
+- **Cinema**: https://omarmohelal.github.io/daw-travel-atlas/cinema/
 - **Three Hours**: https://omarmohelal.github.io/daw-travel-atlas/hours/ . Three rows: the city’s three photographs
   side by side (the chosen hour is wide), the three city names as poster words, then the edition and the
   way in. The page takes a flat colour per hour (coral, cobalt, indigo).
@@ -42,6 +48,14 @@ The same content and behaviour are built five times, so the looks can be compare
 |---|---|
 | ![](docs/screenshots/07-guide-desktop-en.jpg) | ![](docs/screenshots/08-guide-phone-ar.jpg) |
 
+| Day, dawn | Day, dusk (the window opened) |
+|---|---|
+| ![](docs/screenshots/15-day-desktop-dawn-en.jpg) | ![](docs/screenshots/16-day-desktop-dusk-en.jpg) |
+
+| Day, Arabic phone | Day, route with the drawn line |
+|---|---|
+| ![](docs/screenshots/17-day-phone-ar.jpg) | ![](docs/screenshots/18-day-route-en.jpg) |
+
 | Horizon, desktop | Horizon, Arabic phone |
 |---|---|
 | ![](docs/screenshots/09-horizon-desktop-en.jpg) | ![](docs/screenshots/10-horizon-phone-ar.jpg) |
@@ -54,8 +68,8 @@ The same content and behaviour are built five times, so the looks can be compare
 |---|---|
 | ![](docs/screenshots/13-table-route.jpg) | ![](docs/screenshots/14-table-fieldbook.jpg) |
 
-`NEXT_PUBLIC_DESIGN=hours`, `guide`, `horizon` or `table` picks the direction at build time (`src/lib/design.ts`); `npm run build:both`
-writes all five into one export, with the other four under `/hours/`, `/guide/`, `/horizon/` and `/table/`
+`NEXT_PUBLIC_DESIGN=cinema`, `hours`, `guide`, `horizon` or `table` picks the direction at build time (`src/lib/design.ts`); `npm run build:both`
+writes all six into one export, with the other five under `/cinema/`, `/hours/`, `/guide/`, `/horizon/` and `/table/`
 (`node scripts/build-one.mjs table` rebuilds one of them inside an existing export). Their styles are
 scoped in `src/app/hours.css`, `src/app/guide.css` and `src/app/horizon.css`.
 

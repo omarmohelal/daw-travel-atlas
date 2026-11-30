@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cities, editions, timeNames } from "@/content/atlas";
-import { colophon, tableStudy } from "@/content/colophon";
+import { colophon, tableStudy, dayStudy } from "@/content/colophon";
 import { DESIGN } from "@/lib/design";
 import { CITIES, TIMES, isLocale, type EditionKey } from "@/content/types";
 import { ui } from "@/content/ui";
@@ -29,7 +29,9 @@ export default async function ColophonPage({
   const c = colophon[locale];
   // Light Table adds its own chapter to the case study and shows its own screens.
   const table = DESIGN === "table";
-  const study = table ? [...c.caseStudy, tableStudy[locale]] : c.caseStudy;
+  const day = DESIGN === "day";
+  const study = day ? [...c.caseStudy, dayStudy[locale]] : table ? [...c.caseStudy, tableStudy[locale]] : c.caseStudy;
+  const shot = day ? "day" : table ? "table" : "hero";
   const keys = CITIES.flatMap((city) =>
     TIMES.map((time) => `${city}-${time}` as EditionKey),
   );
@@ -79,7 +81,7 @@ export default async function ColophonPage({
               <figure>
                 {/* eslint-disable-next-line @next/next/no-img-element -- real screenshot of this build, fixed size */}
                 <img
-                  src={asset(table ? "/case/table-desktop-en.webp" : "/case/hero-desktop-en.webp")}
+                  src={asset(`/case/${shot}-desktop-en.webp`)}
                   alt={c.shots.desktop}
                   width={1440}
                   height={900}
@@ -91,7 +93,7 @@ export default async function ColophonPage({
               <figure>
                 {/* eslint-disable-next-line @next/next/no-img-element -- real screenshot of this build, fixed size */}
                 <img
-                  src={asset(table ? "/case/table-phone-ar.webp" : "/case/hero-phone-ar.webp")}
+                  src={asset(`/case/${shot}-phone-ar.webp`)}
                   alt={c.shots.phone}
                   width={390}
                   height={844}

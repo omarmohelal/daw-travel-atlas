@@ -34,7 +34,7 @@ export function localeOf(pathname: string): Locale {
   // The host serves one not-found page for every art direction, so an address under /hours, /guide, /horizon or /table
   // reaches it too.
   const parts = segments(pathname);
-  const first = ["hours", "guide", "horizon", "table"].includes(parts[0]) ? parts[1] : parts[0];
+  const first = ["day", "cinema", "hours", "guide", "horizon", "table"].includes(parts[0]) ? parts[1] : parts[0];
   return first && isLocale(first) ? first : "en";
 }
 

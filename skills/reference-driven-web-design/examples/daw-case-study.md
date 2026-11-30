@@ -115,3 +115,28 @@ the table on desktop.
 
 Not available or not done: no Figma file; paid GetLayers prompts and source were not opened; Safari, Firefox
 and real phones were not tested; contrast and loading speed were not measured.
+
+
+## Second use: the Day direction (scroll-driven)
+
+The owner rejected the still directions and asked for a site that moves with the scroll, at the level of
+current template galleries, using free tools only. The skill was run again from step 1.
+
+- **References**: template gallery pages were read for their written descriptions of motion (their live
+  previews could not be operated headless), and four live travel demos were scrolled by script to count
+  screens, scroll libraries and what changed. Vocabulary taken: a giant name behind the subject, a media
+  window that moves, stacked cards, one beat per screen. No layout, copy or asset was taken.
+- **Prototypes**: three moving openings in one HTML file with the real photographs: A the sun as a window,
+  B a stack of magazine cards per hour, C cursor reveal with a sideways gallery. Each was recorded as video
+  and as a contact sheet on desktop and phone. A won; B's stacked cards became the cities section.
+- **Interior page**: the same method was used on the route page: the order line on the map draws itself as
+  the list of stops scrolls and each pin appears when the line reaches it.
+- **Review**: two passes at 360, 390, 768, 1024 and 1440 in both languages, with a script that also reports
+  controls outside the screen and text overlapping controls. Pass 1 found the Arabic kicker sitting on the
+  sun on phones; pass 2 was clean after the phone positions changed.
+- **What the skill gained**: the scroll scene recipe and its five traps in `references/motion-recipes.md`,
+  and the rule in SKILL.md that a scroll scene needs a real ordered axis.
+- **Measured**: throttled phone profile (CPU x4, 1.6 Mbps), local build: opening LCP 1.9 to 4.0 s over three
+  runs (median 2.1 s), route 3.8 s; Light Table opening on the same machine 3.9 s.
+- **Not done**: Figma was not used; paid template source and prompts were not opened; Safari, Firefox and
+  real phones were not tested; no WebGL.

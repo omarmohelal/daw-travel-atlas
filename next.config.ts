@@ -14,11 +14,16 @@ const nextConfig: NextConfig = {
             ? "./src/app/fonts-guide.ts"
             : process.env.NEXT_PUBLIC_DESIGN === "horizon"
               ? "./src/app/fonts-horizon.ts"
-              : process.env.NEXT_PUBLIC_DESIGN === "table"
-                ? "./src/app/fonts-table.ts"
-                : "./src/app/fonts-cinema.ts",
+              : process.env.NEXT_PUBLIC_DESIGN === "cinema"
+                ? "./src/app/fonts-cinema.ts"
+                : "./src/app/fonts-table.ts",
       // Light Table has a stylesheet of its own; the other four share the original one and their overrides.
-      "daw-styles": process.env.NEXT_PUBLIC_DESIGN === "table" ? "./src/app/styles-table.ts" : "./src/app/styles-classic.ts",
+      "daw-styles":
+        process.env.NEXT_PUBLIC_DESIGN === "table"
+          ? "./src/app/styles-table.ts"
+          : ["cinema", "hours", "guide", "horizon"].includes(process.env.NEXT_PUBLIC_DESIGN ?? "")
+            ? "./src/app/styles-classic.ts"
+            : "./src/app/styles-day.ts",
     },
   },
   // The whole site is a static export: `next build` writes plain files to out/, which any file host can serve.

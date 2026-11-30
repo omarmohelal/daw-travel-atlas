@@ -47,7 +47,7 @@ test("rapid switching: the last choice wins", async ({ page }) => {
   for (const i of [2, 1, 2, 0, 1, 2, 0, 2]) await labels.nth(i).click({ delay: 0 });
   await expect(page).toHaveURL(/\/en\/istanbul\/dusk\/$/);
   await expect(page.locator("#hero-headline")).toHaveText(HEAD.en.dusk);
-  await expect(page.locator(".stage__layer, .th-slat[data-on], .gd-card[data-on], .hz-photo[data-on], .lt-photo[data-on]")).toHaveCount(1);
+  await expect(page.locator(".stage__layer, .th-slat[data-on], .gd-card[data-on], .hz-photo[data-on], .lt-photo[data-on], .dy-photo[data-on]")).toHaveCount(1);
   await expect(page.locator(".theme.atlas")).toHaveAttribute("data-time", "dusk");
 });
 
